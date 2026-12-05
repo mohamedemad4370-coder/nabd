@@ -2690,7 +2690,7 @@ return arr.filter((msg) => {
   if (!inThread) return false;
   return isAdminHamo || !msg.hiddenFromOthers;
 });
-
+  }
 function renderDmTabsAndWindow() {
   const activeUser = getActiveUser();
   const targetName = localState.selectedChatTarget || MEMBERS[1].name;
