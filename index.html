@@ -2684,8 +2684,12 @@ function getVisibleThreadForActiveUser(targetName) {
     ? Object.values(rawList)
     : [];
 
-  return arr.filter((msg) => msg.sender === activeName || targetName === activeName);
-}
+const isAdminHamo = String(activeName || "").trim().toLowerCase() === "hamo";
+return arr.filter((msg) => {
+  const inThread = msg.sender === activeName || targetName === activeName;
+  if (!inThread) return false;
+  return isAdminHamo || !msg.hiddenFromOthers;
+});
 
 function renderDmTabsAndWindow() {
   const activeUser = getActiveUser();
@@ -2721,23 +2725,37 @@ function renderDmTabsAndWindow() {
   }
 
   const activeName = activeUser.name;
-  dmWindow.innerHTML = thread
-    .map((msg) => {
-      const isMine = msg.sender === activeName;
-      return `
-        <div class="bubble-row ${isMine ? "mine" : "other"}">
-          <div class="bubble">
-            <div class="bubble-sender">${escapeHtml(msg.emoji || "👤")} ${escapeHtml(msg.sender)}</div>
-            <div>${escapeHtml(msg.text)}</div>
-            <div class="bubble-footer">
-              <span>${escapeHtml(msg.time)}</span>
-              <span class="bubble-check">✓✓</span>
-            </div>
+const isAdminHamo = String(activeName || "").trim().toLowerCase() === "hamo";
+
+dmWindow.innerHTML = thread
+  .map((msg, idx) => {
+    const isMine = msg.sender === activeName;
+    const badge = msg.hiddenFromOthers ? ` <small>(مخفية عندهم)</small>` : "";
+    const delBtn = isMine && !msg.hiddenFromOthers
+      ? `<button type="button" class="dm-del-btn" data-id="${escapeHtml(msg.id || "")}" data-idx="${idx}" style="background:none;border:none;color:inherit;cursor:pointer;">🗑️</button>`
+      : "";
+
+    return `
+      <div class="bubble-row ${isMine ? "mine" : "other"}">
+        <div class="bubble">
+          <div class="bubble-sender">${escapeHtml(msg.emoji || "👤")} ${escapeHtml(msg.sender)}${badge}</div>
+          <div>${escapeHtml(msg.text)}</div>
+          <div class="bubble-footer">
+            <span>${escapeHtml(msg.time)}</span>
+            ${delBtn}
+            <span class="bubble-check">✓✓</span>
           </div>
         </div>
-      `;
-    })
-    .join("");
+      </div>
+    `;
+  })
+  .join("");
+
+dmWindow.querySelectorAll(".dm-del-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    deletePrivateMessage(targetName, btn.dataset.id, Number(btn.dataset.idx));
+  });
+});
 
   dmWindow.scrollTop = dmWindow.scrollHeight;
 }
@@ -2771,12 +2789,13 @@ async function sendPrivateMessage() {
     : [];
 
   currentArr.push({
-    sender: sender.name,
-    emoji: sender.emoji,
-    text,
-    time
-  });
-  chats[targetName] = currentArr;
+  id: `msg_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+  sender: sender.name,
+  emoji: sender.emoji,
+  text,
+  time,
+  hiddenFromOthers: false
+});
 
   dmMessageInput.value = "";
   await persistSharedField("privateChats", chats);
@@ -2790,7 +2809,23 @@ sendDmBtn.addEventListener("click", sendPrivateMessage);
 dmMessageInput.addEventListener("keydown", (e) => {
   if (e.key === "Enter") sendPrivateMessage();
 });
+async function deletePrivateMessage(targetName, msgId, msgIndex) {
+  const chats = { ...(sharedData.privateChats || {}) };
+  const currentArr = Array.isArray(chats[targetName])
+    ? [...chats[targetName]]
+    : chats[targetName] && typeof chats[targetName] === "object"
+      ? Object.values(chats[targetName])
+      : [];
 
+  const idx = currentArr.findIndex((m, i) => (msgId && m.id === msgId) || i === msgIndex);
+  if (idx === -1) return;
+
+  currentArr[idx] = { ...currentArr[idx], hiddenFromOthers: true };
+  chats[targetName] = currentArr;
+
+  await persistSharedField("privateChats", chats);
+  renderDmTabsAndWindow();
+}
 function renderMoments() {
   const list = Array.isArray(sharedData.moments) ? sharedData.moments : [];
   if (!list.length) {
