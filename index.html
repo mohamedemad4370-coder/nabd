@@ -1,0 +1,3439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نبض | عالم الستة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b101d;
+  --surface: #121c30;
+  --surface2: #19263f;
+  --text: #f4f7ff;
+  --muted: #9eaec5;
+  --red: #ff456d;
+  --cyan: #52e0d0;
+  --gold: #ffd36a;
+  --wa-mine: #123b34;
+  --wa-mine-border: #1e6357;
+  --wa-other: #17243a;
+  --secret-border: rgba(255, 69, 109, 0.35);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Cairo', sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 80% 10%, rgba(255, 69, 109, 0.14), transparent 36%),
+    radial-gradient(circle at 15% 75%, rgba(82, 224, 208, 0.08), transparent 40%),
+    var(--bg);
+  min-height: 100vh;
+}
+
+.wrap {
+  max-width: 1120px;
+  margin: auto;
+  padding: 20px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 32px;
+  font-weight: 900;
+  cursor: pointer;
+  user-select: none;
+}
+
+.pulse {
+  width: 56px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #27152c, #18132d);
+  border: 1px solid rgba(255, 69, 109, 0.4);
+  border-radius: 14px;
+  box-shadow: 0 0 22px rgba(255, 69, 109, 0.45);
+}
+
+.heartbeat {
+  width: 44px;
+  height: 26px;
+  overflow: visible;
+}
+
+.heartbeat polyline {
+  fill: none;
+  stroke: url(#ecgGrad);
+  stroke-width: 3.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 130;
+  stroke-dashoffset: 130;
+  filter: drop-shadow(0 0 6px rgba(255, 69, 109, 0.85));
+  animation: ecgDraw 2.1s ease-in-out infinite;
+}
+
+@keyframes ecgDraw {
+  0% { stroke-dashoffset: 130; opacity: 0.45; }
+  15% { opacity: 1; }
+  65% { stroke-dashoffset: 0; opacity: 1; }
+  85% { stroke-dashoffset: 0; opacity: 0.85; }
+  100% { stroke-dashoffset: -130; opacity: 0.25; }
+}
+
+.tag {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.topright {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.pill {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+.mini-btn {
+  background: #1a2842;
+  color: var(--cyan);
+  border: 1px solid rgba(82, 224, 208, 0.35);
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mini-btn:hover {
+  background: #213457;
+}
+
+.mini-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.avatar-mini {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  background: linear-gradient(135deg, var(--red), #7d45ff);
+  box-shadow: 0 6px 20px rgba(255, 69, 109, 0.35);
+}
+
+.login-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255, 69, 109, 0.18), transparent 45%),
+    rgba(6, 10, 19, 0.94);
+  backdrop-filter: blur(10px);
+}
+
+.login-screen.show {
+  display: flex;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 450px;
+  background: linear-gradient(155deg, #15223b, #0e1729);
+  border: 1px solid #2d4163;
+  border-radius: 26px;
+  padding: 24px;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.7);
+}
+
+.login-head {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.login-badge {
+  display: inline-block;
+  background: rgba(255, 69, 109, 0.16);
+  border: 1px solid rgba(255, 69, 109, 0.4);
+  color: #ff9ab0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.login-box h2 {
+  margin: 4px 0;
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.login-presets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.preset-chip {
+  background: #17243a;
+  border: 1px solid #2b3e5e;
+  color: #e6eefc;
+  border-radius: 14px;
+  padding: 10px 8px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.preset-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--cyan);
+}
+
+.preset-chip.selected {
+  background: linear-gradient(135deg, rgba(82, 224, 208, 0.24), rgba(255, 69, 109, 0.2));
+  border-color: var(--cyan);
+  color: #fff;
+}
+
+.login-field {
+  margin-top: 14px;
+}
+
+.login-field label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.login-field input {
+  width: 100%;
+  background: #0a1120;
+  border: 1px solid #2e4263;
+  color: #fff;
+  border-radius: 14px;
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.login-field input:focus {
+  border-color: var(--cyan);
+}
+
+.login-error {
+  margin-top: 10px;
+  background: rgba(255, 69, 109, 0.15);
+  border: 1px solid rgba(255, 69, 109, 0.45);
+  color: #ff9cb1;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: none;
+}
+
+.login-error.show {
+  display: block;
+}
+
+.login-enter-btn {
+  width: 100%;
+  margin-top: 14px;
+  border: 0;
+  border-radius: 15px;
+  padding: 12px 18px;
+  background: linear-gradient(90deg, var(--red), #ff765d);
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(255, 69, 109, 0.35);
+}
+
+.hero {
+  border: 1px solid #293854;
+  border-radius: 26px;
+  padding: 26px;
+  background: linear-gradient(115deg, #182744, #10192c 65%, #291a35);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero:after {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: #ff456d16;
+  left: 5%;
+  top: -120px;
+}
+
+.hero h1 {
+  font-size: clamp(25px, 3.8vw, 40px);
+  margin: 0 0 8px;
+  font-weight: 900;
+}
+
+.hero p {
+  margin: 0;
+  color: #b8c5dc;
+  line-height: 1.85;
+}
+
+.hero .welcome {
+  color: var(--cyan);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.hero-art {
+  font-size: 74px;
+  filter: drop-shadow(0 8px 25px #ff456d55);
+  z-index: 1;
+}
+
+.vibe-strip {
+  margin-top: 16px;
+  background: rgba(17, 27, 48, 0.9);
+  border: 1px solid #283956;
+  border-radius: 20px;
+  padding: 14px 18px;
+}
+
+.vibe-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.vibe-options {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.vibe-chip {
+  background: #17243a;
+  border: 1px solid #2c3f5f;
+  color: #dce6fa;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vibe-chip.active {
+  background: linear-gradient(90deg, var(--cyan), #46a8e8);
+  color: #061322;
+  border-color: transparent;
+}
+
+.vibe-compose {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.vibe-compose input {
+  flex: 1;
+  min-width: 170px;
+  background: #0b1323;
+  border: 1px solid #2c3f5f;
+  color: #fff;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 12.5px;
+  outline: none;
+}
+
+.vibe-feed {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.vibe-pill {
+  background: #152238;
+  border: 1px solid #293b59;
+  border-radius: 12px;
+  padding: 6px 11px;
+  font-size: 12px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.35fr .85fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.card {
+  background: linear-gradient(145deg, #131f35, #0f182a);
+  border: 1px solid #263651;
+  border-radius: 22px;
+  padding: 20px;
+  margin-top: 18px;
+}
+
+.grid main > .card:first-child,
+.grid aside > .card:first-child {
+  margin-top: 0;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.section-head h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.members {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.member {
+  background: #17243a;
+  border: 1px solid #2a3b58;
+  border-radius: 17px;
+  padding: 14px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.member:hover {
+  transform: translateY(-2px);
+  border-color: var(--cyan);
+}
+
+.face {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 8px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 27px;
+  background: linear-gradient(135deg, #405f9f, #8c63a9);
+}
+
+.member:nth-child(2) .face { background: linear-gradient(135deg, #d17b65, #8b4d78); }
+.member:nth-child(3) .face { background: linear-gradient(135deg, #288e88, #4c71ae); }
+.member:nth-child(4) .face { background: linear-gradient(135deg, #bb8b35, #a9536d); }
+.member:nth-child(5) .face { background: linear-gradient(135deg, #b85d8d, #d08b55); }
+.member:nth-child(6) .face { background: linear-gradient(135deg, #7955b7, #4d72b0); }
+
+.member b {
+  font-size: 13.5px;
+  display: block;
+}
+
+.member span {
+  font-size: 11px;
+  color: var(--gold);
+}
+
+.dm-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+
+.dm-tab {
+  background: #17243a;
+  border: 1px solid #2b3e5e;
+  color: #dce6fa;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dm-tab.active {
+  background: linear-gradient(90deg, #25d366, #16a34a);
+  color: #05140b;
+  border-color: transparent;
+}
+
+.dm-badge {
+  background: rgba(0, 0, 0, 0.25);
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+}
+
+.dm-room-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: #142138;
+  border: 1px solid #2c4062;
+  border-radius: 14px;
+  padding: 9px 13px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--cyan);
+}
+
+.quick-starters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.starter-chip {
+  background: #152238;
+  border: 1px solid #2c3f5f;
+  color: #cfe0fc;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.starter-chip:hover {
+  border-color: var(--cyan);
+  color: #fff;
+}
+
+.chat-window {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(82, 224, 208, 0.04), transparent 45%),
+    #0a111e;
+  border: 1px solid #263651;
+  border-radius: 18px;
+  padding: 14px;
+  min-height: 175px;
+  max-height: 260px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.empty-state {
+  margin: auto;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 16px;
+}
+
+.bubble-row {
+  display: flex;
+  flex-direction: column;
+  max-width: 80%;
+}
+
+.bubble-row.mine {
+  align-self: flex-start;
+}
+
+.bubble-row.other {
+  align-self: flex-end;
+}
+
+.bubble {
+  padding: 9px 13px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  background: var(--wa-other);
+  border: 1px solid #2b3e5e;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.bubble-row.mine .bubble {
+  background: var(--wa-mine);
+  border-color: var(--wa-mine-border);
+  border-top-right-radius: 4px;
+}
+
+.bubble-row.other .bubble {
+  border-top-left-radius: 4px;
+}
+
+.bubble-sender {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--cyan);
+  margin-bottom: 3px;
+}
+
+.bubble-row.other .bubble-sender {
+  color: var(--gold);
+}
+
+.bubble-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  font-size: 10.5px;
+  color: rgba(244, 247, 255, 0.65);
+}
+
+.bubble-check {
+  color: #52e0d0;
+  font-weight: 800;
+}
+
+.chat-compose {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.chat-compose input {
+  flex: 1;
+  min-width: 180px;
+  background: #17243a;
+  border: 1px solid #293a56;
+  color: #fff;
+  border-radius: 22px;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.chat-send-btn {
+  border: 0;
+  background: linear-gradient(90deg, #25d366, #16a34a);
+  color: #05140b;
+  font-family: inherit;
+  font-weight: 800;
+  padding: 10px 18px;
+  border-radius: 22px;
+  cursor: pointer;
+}
+
+.study-card {
+  background: linear-gradient(150deg, rgba(18, 38, 62, 0.94), rgba(12, 22, 39, 0.98));
+  border-color: rgba(82, 224, 208, 0.35);
+}
+
+.study-grade-badge {
+  display: inline-block;
+  background: rgba(82, 224, 208, 0.14);
+  border: 1px solid rgba(82, 224, 208, 0.35);
+  color: var(--cyan);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.subjects-grid {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.subject-chip {
+  background: #152339;
+  border: 1px solid #2c4163;
+  color: #e6eefc;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.subject-chip.active {
+  background: linear-gradient(90deg, #25d366, #16a34a);
+  color: #05140b;
+  border-color: transparent;
+}
+
+.study-timer-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: #0c1628;
+  border: 1px solid #2a4164;
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.timer-digits {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--cyan);
+  letter-spacing: 1px;
+}
+
+.study-modes {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.study-mode-btn {
+  background: #17243a;
+  border: 1px solid #2d4264;
+  color: #dce6fa;
+  border-radius: 10px;
+  padding: 5px 10px;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.study-mode-btn.active {
+  background: linear-gradient(90deg, var(--cyan), #46a8e8);
+  color: #061322;
+  border-color: transparent;
+}
+
+.study-task-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.study-task-row input,
+.study-notes-box textarea {
+  width: 100%;
+  background: #0c1628;
+  border: 1px solid #2d4264;
+  color: #fff;
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.study-notes-box textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+
+.study-tasks-list {
+  display: grid;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.study-task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: #152339;
+  border: 1px solid #293e5e;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.study-task-item.done {
+  opacity: 0.65;
+  text-decoration: line-through;
+}
+
+.challenge {
+  background: linear-gradient(135deg, #243c5d, #42233f);
+  border: 1px solid #465078;
+  border-radius: 18px;
+  padding: 18px;
+}
+
+.challenge .emoji { font-size: 28px; }
+.challenge h3 { margin: 6px 0 4px; }
+.challenge p {
+  margin: 0;
+  color: #c0cbe0;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.quick-games-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.quick-game-btn {
+  background: rgba(13, 21, 38, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border-radius: 12px;
+  padding: 9px 10px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+}
+
+.quick-game-btn:hover {
+  border-color: var(--cyan);
+}
+
+.btn {
+  border: 0;
+  background: linear-gradient(90deg, var(--red), #ff765d);
+  color: white;
+  font-family: inherit;
+  font-weight: 800;
+  padding: 10px 18px;
+  border-radius: 12px;
+  margin-top: 12px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  border: 1px solid #30425f;
+  background: #17243a;
+  color: #dce6fa;
+  font-family: inherit;
+  font-weight: 700;
+  padding: 7px 13px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.tile {
+  background: #17243a;
+  border: 1px solid #293a56;
+  border-radius: 17px;
+  padding: 15px;
+  min-height: 92px;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--cyan);
+}
+
+.tile .ico { font-size: 24px; }
+.tile b { display: block; margin-top: 5px; }
+.tile small { color: var(--muted); }
+
+.poll-option-btn {
+  width: 100%;
+  background: #17243a;
+  border: 1px solid #2c3f5f;
+  border-radius: 13px;
+  padding: 9px 12px;
+  color: #eef4ff;
+  font-family: inherit;
+  text-align: right;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.poll-option-btn:hover {
+  border-color: var(--cyan);
+}
+
+.poll-bar-wrap {
+  height: 6px;
+  background: #0b1323;
+  border-radius: 999px;
+  margin-top: 6px;
+  overflow: hidden;
+}
+
+.poll-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--cyan), #6b9dff);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.leaderboard-list {
+  display: grid;
+  gap: 8px;
+}
+
+.leader-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #17243a;
+  border: 1px solid #293a56;
+  border-radius: 13px;
+  padding: 9px 12px;
+  font-size: 13px;
+}
+
+.leader-pts {
+  color: var(--gold);
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.postbox {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: #17243a;
+  border: 1px solid #293a56;
+  padding: 13px;
+  border-radius: 16px;
+}
+
+.postbox input {
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: white;
+  font: inherit;
+  width: 100%;
+}
+
+.post-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.post-actions button {
+  background: #1b2a44;
+  color: #cbd8ef;
+  border: 1px solid #30425f;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.post-actions button.primary-post {
+  background: linear-gradient(90deg, var(--cyan), #46a8e8);
+  color: #061322;
+  border: 0;
+}
+
+.vault-card {
+  background: linear-gradient(150deg, rgba(28, 22, 54, 0.92), rgba(14, 22, 40, 0.96));
+  border-color: rgba(167, 139, 250, 0.35);
+}
+
+.prompt-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.prompt-chip {
+  background: rgba(23, 36, 58, 0.95);
+  border: 1px solid rgba(167, 139, 250, 0.32);
+  color: #e9e2ff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.prompt-chip:hover {
+  border-color: #f472b6;
+  color: #fff;
+}
+
+.mood-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.mood-btn {
+  background: #17243a;
+  border: 1px solid #2b3e5e;
+  color: #dce6fa;
+  border-radius: 10px;
+  padding: 6px 11px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mood-btn.active {
+  background: linear-gradient(90deg, #8b5cf6, #ec4899);
+  border-color: transparent;
+  color: #fff;
+}
+
+.vault-compose {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.vault-compose input {
+  flex: 1;
+  min-width: 190px;
+  background: #0d1527;
+  border: 1px solid #324669;
+  color: #fff;
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.vault-send-btn {
+  border: 0;
+  background: linear-gradient(90deg, #8b5cf6, #ec4899);
+  color: #fff;
+  font-family: inherit;
+  font-weight: 800;
+  padding: 10px 16px;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.moments-list,
+.confessions-list {
+  margin-top: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.moment-item,
+.confession-item {
+  background: #142035;
+  border: 1px solid #263754;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.confession-item {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.13), rgba(18, 28, 48, 0.96));
+  border-color: rgba(167, 139, 250, 0.35);
+}
+
+.moment-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 5px;
+  gap: 8px;
+}
+
+.moment-author {
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+.anon-tag {
+  color: #f472b6;
+  font-weight: 800;
+}
+
+.progress {
+  height: 8px;
+  border-radius: 20px;
+  background: #26344c;
+  margin-top: 12px;
+  overflow: hidden;
+}
+
+.progress i {
+  display: block;
+  width: 71%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--cyan), #6b9dff);
+  border-radius: 20px;
+  transition: width 0.35s ease;
+}
+
+#secretRoom {
+  display: none;
+  margin-top: 18px;
+  border: 1px solid var(--secret-border);
+  border-radius: 24px;
+  padding: 22px;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(255, 69, 109, 0.14), transparent 42%),
+    linear-gradient(155deg, #16182e, #0c1222);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+#secretRoom.open {
+  display: block;
+}
+
+.owner-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: rgba(17, 27, 48, 0.9);
+  border: 1px solid rgba(255, 211, 106, 0.3);
+  border-radius: 16px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+}
+
+.secret-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.stat-box {
+  background: rgba(17, 27, 48, 0.85);
+  border: 1px solid #2a3b58;
+  border-radius: 16px;
+  padding: 13px;
+  text-align: center;
+}
+
+.stat-box b {
+  font-size: 20px;
+  color: var(--cyan);
+  display: block;
+}
+
+.stat-box span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.secret-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 16px;
+}
+
+.pairs-box,
+.pair-messages-box,
+.radar-list,
+.dossier-box,
+.activity-box {
+  background: rgba(12, 20, 36, 0.88);
+  border: 1px solid #263651;
+  border-radius: 16px;
+  padding: 14px;
+  max-height: 290px;
+  overflow-y: auto;
+}
+
+.pair-chip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: #17243a;
+  border: 1px solid transparent;
+  margin-bottom: 8px;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.pair-chip:hover,
+.pair-chip.active {
+  border-color: var(--cyan);
+  background: #1b2c47;
+}
+
+.person-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #17243a;
+  border: 1px solid transparent;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.person-row:hover,
+.person-row.active {
+  border-color: var(--cyan);
+  background: #1b2c47;
+}
+
+.person-row:last-child { margin-bottom: 0; }
+
+.log-entry {
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(158, 172, 197, 0.12);
+  font-size: 12px;
+}
+
+.log-entry:last-child { border-bottom: 0; }
+
+.log-time {
+  color: var(--gold);
+  font-size: 11px;
+  margin-left: 6px;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 8, 16, 0.78);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 90;
+  padding: 16px;
+}
+
+.modal-backdrop.show { display: flex; }
+
+.modal-card {
+  width: 100%;
+  max-width: 440px;
+  background: #111b30;
+  border: 1px solid #2e4163;
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  max-height: 88vh;
+  overflow-y: auto;
+}
+
+.modal-card h3 { margin: 0 0 6px; }
+
+.modal-card input {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #30425f;
+  background: #091020;
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+.choice-btn {
+  width: 100%;
+  text-align: right;
+  background: #17243a;
+  border: 1px solid #2d4061;
+  color: #eef4ff;
+  border-radius: 12px;
+  padding: 10px 13px;
+  margin-top: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.choice-btn:hover {
+  border-color: var(--cyan);
+  background: #1c2d4a;
+}
+
+.info-row {
+  background: #162339;
+  border: 1px solid #293b59;
+  border-radius: 12px;
+  padding: 11px 13px;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.game-status-box {
+  background: #162339;
+  border: 1px solid #2d4264;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  justify-content: flex-end;
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background: #16243e;
+  color: #fff;
+  border: 1px solid var(--cyan);
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  z-index: 100;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width:800px) {
+  .grid, .secret-grid { grid-template-columns: 1fr; }
+  .hero { padding: 22px; }
+  .hero-art { font-size: 55px; }
+  .members { grid-template-columns: repeat(3, 1fr); }
+  .bubble-row { max-width: 92%; }
+}
+
+@media(max-width:480px) {
+  .wrap { padding: 14px; }
+  .top { align-items: flex-start; }
+  .brand { font-size: 25px; }
+  .pill { display: none; }
+  .members { grid-template-columns: repeat(2, 1fr); }
+  .login-presets { grid-template-columns: repeat(2, 1fr); }
+  .secret-stats { grid-template-columns: 1fr; }
+  .hero-art { display: none; }
+  .hero h1 { font-size: 27px; }
+}
+</style>
+</head>
+
+<body>
+
+<svg width="0" height="0" style="position:absolute;visibility:hidden;" aria-hidden="true">
+  <defs>
+    <linearGradient id="ecgGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#52e0d0"/>
+      <stop offset="45%" stop-color="#ff456d"/>
+      <stop offset="100%" stop-color="#ffd36a"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div id="loginScreen" class="login-screen show" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <div class="login-box">
+    <div class="login-head">
+      <div class="login-badge">🔐 دخول أعضاء الشلة فقط · نبض</div>
+      <h2 id="loginTitle">اختار اسمك واكتب الباسورد</h2>
+      <div class="small">الدخول متاح لأسماء الشلة فقط بالباسورد الخاص بكل عضو</div>
+    </div>
+
+    <div id="loginPresets" class="login-presets"></div>
+
+    <div class="login-field">
+      <label for="customNameInput">أو اكتب اسمك من أسماء الشلة:</label>
+      <input id="customNameInput" maxlength="28" placeholder="مثال: ★𝓗𝓐𝓜𝓞★، ابراهيم، أدهم، محمد، جنى، سما">
+    </div>
+
+    <div class="login-field">
+      <label for="userPasswordInput">الباسورد الخاص بحسابك:</label>
+      <input type="password" id="userPasswordInput" maxlength="32" placeholder="اكتب الباسورد هنا">
+    </div>
+
+    <div id="loginErrorBox" class="login-error"></div>
+
+    <button type="button" class="login-enter-btn" id="enterAppBtn">دخول إلى نبض 🚀</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+<header class="top">
+  <div>
+    <div id="brandLogo" class="brand" title="نبض">
+      <span class="pulse">
+        <svg class="heartbeat" viewBox="0 0 64 40">
+          <polyline points="2,21 15,21 21,21 27,7 34,33 41,15 46,21 62,21"/>
+        </svg>
+      </span>
+      نبض
+    </div>
+    <div class="tag" id="syncStatusTag">عالم خاص · لعب ومذاكرة وذكريات</div>
+  </div>
+
+  <div class="topright">
+    <span class="pill">الاسم: <strong id="activeUserLabel">★𝓗𝓐𝓜𝓞★</strong></span>
+    <button type="button" class="mini-btn" id="lockSessionBtn">🔒 قفل الجلسة</button>
+    <div class="avatar-mini" id="activeUserAvatar">👑</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="welcome" id="heroWelcomeText">أهلاً بيك في عالم نبض</div>
+    <h1>هنا كل لحظة ليها حكاية ❤️</h1>
+    <p>
+      تحديات، ألعاب، مذاكرة وتركيز، وذكريات مع أقرب ناس ليك.<br>
+      اختار مكانك وابدأ يومك!
+    </p>
+  </div>
+  <div class="hero-art">💫</div>
+</section>
+
+<section class="vibe-strip" aria-label="نبض اللحظة">
+  <div class="vibe-top">
+    <strong style="font-size:14px;">⚡ نبض اللحظة (حالة الشلة دلوقتي)</strong>
+    <span class="small">حدّث حالتك بكلمة أو مود سريع</span>
+  </div>
+  <div class="vibe-options" id="vibeMoodChips">
+    <button type="button" class="vibe-chip active" data-vibe="رايق ☕">رايق ☕</button>
+    <button type="button" class="vibe-chip" data-vibe="بذاكر 📚">بذاكر 📚</button>
+    <button type="button" class="vibe-chip" data-vibe="جاهز للعب 🎮">جاهز للعب 🎮</button>
+    <button type="button" class="vibe-chip" data-vibe="محتاج فضفضة 💭">محتاج فضفضة 💭</button>
+  </div>
+  <div class="vibe-compose">
+    <input id="vibeNoteInput" placeholder="اكتب جملة قصيرة عن مودك أو مذاكرتك دلوقتي...">
+    <button type="button" class="mini-btn" id="updateVibeBtn">تحديث حالتي</button>
+  </div>
+  <div class="vibe-feed" id="vibeFeedList"></div>
+</section>
+
+<section id="secretRoom" aria-label="الغرفة السرية">
+  <div class="section-head">
+    <div>
+      <h2>🕶️ الغرفة السرية · لوحة المالك</h2>
+      <div class="small">كشف كامل لمحادثات كل الثنائيات (محمد وسما، ابراهيم وجنى، وغيرها)، صندوق الأسرار، وتحركات الأعضاء</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="btn-ghost" id="openLoginFromSecretBtn">شاشة تسجيل الدخول</button>
+      <button type="button" class="btn-ghost" id="clearAllDataBtn">تصفير الكل</button>
+      <button type="button" class="btn-ghost" id="closeSecretBtn">إغلاق الغرفة</button>
+    </div>
+  </div>
+
+  <div class="owner-toolbar">
+    <span class="small">تحكم المالك في هوية الإرسال:</span>
+    <button type="button" class="mini-btn" id="switchMemberBtn">تبديل العضو</button>
+  </div>
+
+  <div class="secret-stats">
+    <div class="stat-box">
+      <b id="statActivePeople">0</b>
+      <span>أشخاص تحركوا فعلاً</span>
+    </div>
+    <div class="stat-box">
+      <b id="statTotalDms">0</b>
+      <span>رسائل خاصة مسجلة</span>
+    </div>
+    <div class="stat-box">
+      <b id="statTotalActions">0</b>
+      <span>حركات مسجلة</span>
+    </div>
+  </div>
+
+  <div class="secret-grid" style="margin-bottom:16px;">
+    <div>
+      <div class="small" style="margin-bottom:8px;">محادثات الثنائيات بين الأعضاء:</div>
+      <div id="pairsListBox" class="pairs-box"></div>
+    </div>
+
+    <div>
+      <div class="small" style="margin-bottom:8px;" id="selectedPairTitle">رسائل الثنائي المحدد:</div>
+      <div id="pairMessagesBox" class="pair-messages-box">
+        <div class="small">اختر أي ثنائي من القائمة لعرض رسائلهما.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="secret-grid">
+    <div>
+      <div class="small" style="margin-bottom:8px;">الأشخاص اللي ظهروا أو كتبوا:</div>
+      <div id="radarPeopleList" class="radar-list"></div>
+    </div>
+
+    <div>
+      <div class="small" style="margin-bottom:8px;">ملف الشخص المحدد (رسائله الخاصة، أسراره، وتحركاته):</div>
+      <div id="personDossier" class="dossier-box">
+        <div class="small">لا يوجد نشاط مسجل بعد.</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:16px;">
+    <div class="small" style="margin-bottom:8px;">سجل الرسائل الخاصة والتحركات:</div>
+    <div id="secretActivityLog" class="activity-box"></div>
+  </div>
+</section>
+
+<div class="grid">
+
+<main>
+
+<section class="card">
+  <div class="section-head">
+    <h2>🪄 شخصيات عالم نبض</h2>
+    <span class="small">اضغط على أي اسم لفتح شاته الخاص</span>
+  </div>
+
+  <div class="members">
+    <div class="member" data-member="★𝓗𝓐𝓜𝓞★"><div class="face">👑</div><b>★𝓗𝓐𝓜𝓞★</b><span>المستوى 7</span></div>
+    <div class="member" data-member="ابراهيم"><div class="face">🦊</div><b>ابراهيم</b><span>3 إعدادي</span></div>
+    <div class="member" data-member="أدهم"><div class="face">🐯</div><b>أدهم</b><span>3 إعدادي</span></div>
+    <div class="member" data-member="محمد"><div class="face">🐼</div><b>محمد</b><span>3 إعدادي</span></div>
+    <div class="member" data-member="جنى"><div class="face">✨</div><b>جنى</b><span>3 إعدادي</span></div>
+    <div class="member" data-member="سما"><div class="face">🌸</div><b>سما</b><span>1 إعدادي</span></div>
+  </div>
+</section>
+
+<section class="card" id="privateChatSection">
+  <div class="section-head">
+    <h2>💬 رسائل الأعضاء الخاصة</h2>
+    <span class="small" id="dmTargetLabel">شات خاص بين ★𝓗𝓐𝓜𝓞★ و ابراهيم</span>
+  </div>
+
+  <div id="dmTabs" class="dm-tabs" role="tablist" aria-label="أسماء الأعضاء"></div>
+
+  <div class="dm-room-banner" id="dmRoomBanner">
+    <span id="dmPairTitle">💬 شات خاص بين ★𝓗𝓐𝓜𝓞★ و ابراهيم</span>
+    <span class="small" id="dmPrivacyNote">🔒 خاص بك</span>
+  </div>
+
+  <div class="quick-starters" id="chatStarters">
+    <button type="button" class="starter-chip" data-starter="إيه الأخبار؟ وحشتنا القعدة 👋">إيه الأخبار؟ 👋</button>
+    <button type="button" class="starter-chip" data-starter="دخلت نبض وقلت أبدأ بالكلام معاك ✨">ابدأ كلام ✨</button>
+    <button type="button" class="starter-chip" data-starter="جاهز للتحدي النهارده؟ 🔥">جاهز للتحدي؟ 🔥</button>
+  </div>
+
+  <div id="dmWindow" class="chat-window"></div>
+
+  <div class="chat-compose">
+    <input id="dmMessageInput" placeholder="اكتب رسالة في شات خاص بين ★𝓗𝓐𝓜𝓞★ و ابراهيم...">
+    <button type="button" class="chat-send-btn" id="sendDmBtn">إرسال خاص</button>
+  </div>
+</section>
+
+<section class="card study-card" id="studySection">
+  <div class="section-head">
+    <div>
+      <h2>📚 ركن المذاكرة والتركيز</h2>
+      <div class="small">مواد كل عضو حسب مرحلته، مؤقت تركيز، مهام دروس، وملخصات</div>
+    </div>
+    <span class="small" style="color:var(--cyan);">🎯 تركيز + XP</span>
+  </div>
+
+  <div class="study-grade-badge" id="studyGradeBadge">المرحلة: ثانوي وبرمجة · مواد ★𝓗𝓐𝓜𝓞★</div>
+
+  <div class="subjects-grid" id="studySubjectsChips"></div>
+
+  <div class="study-modes" id="studyModes">
+    <button type="button" class="study-mode-btn active" data-mins="25">جلسة 25 دقيقة</button>
+    <button type="button" class="study-mode-btn" data-mins="45">جلسة 45 دقيقة</button>
+    <button type="button" class="study-mode-btn" data-mins="10">راحة 10 دقائق</button>
+  </div>
+
+  <div class="study-timer-box">
+    <div>
+      <div class="small">الوقت المتبقي للجلسة</div>
+      <div class="timer-digits" id="studyTimerDisplay">25:00</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="mini-btn" id="toggleStudyTimerBtn">▶ بدء</button>
+      <button type="button" class="mini-btn" id="resetStudyTimerBtn">↺ إعادة</button>
+      <button type="button" class="mini-btn" id="finishStudySessionBtn">✓ إتمام جلسة (+35 XP)</button>
+    </div>
+  </div>
+
+  <div class="study-task-row">
+    <input id="studyTaskInput" placeholder="اكتب درس أو مهمة مذاكرة للمادة المختارة...">
+    <button type="button" class="mini-btn" id="addStudyTaskBtn">إضافة</button>
+  </div>
+
+  <div id="studyTasksList" class="study-tasks-list"></div>
+
+  <div class="study-notes-box">
+    <div class="small" style="margin-bottom:6px;" id="studyNotesLabel">📝 ملخص المادة المختارة:</div>
+    <textarea id="studyNotesInput" placeholder="اكتب القواعد، التواريخ، أو النقاط اللي عايز تفتكرها..."></textarea>
+    <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+      <button type="button" class="mini-btn" id="saveStudyNotesBtn">حفظ الملخص</button>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="section-head">
+    <h2>📸 لحظات نبض</h2>
+    <span class="small">شارك ذكرى حلوة مع أصحابك</span>
+  </div>
+
+  <div class="postbox">
+    <div class="avatar-mini" id="postBoxAvatar">👑</div>
+    <input id="momentInput" placeholder="إيه الحكاية الحلوة اللي عايز تشاركها؟">
+  </div>
+
+  <div class="post-actions">
+    <button type="button" class="primary-post" id="publishMomentBtn">🚀 نشر الحكاية</button>
+    <button type="button" id="tagPhotoBtn">📷 صورة</button>
+    <button type="button" id="tagVideoBtn">🎥 فيديو</button>
+    <button type="button" id="tagStoryBtn">✨ حكاية</button>
+  </div>
+
+  <div id="momentsList" class="moments-list"></div>
+</section>
+
+<section class="card vault-card" id="secretsBoxCard">
+  <div class="section-head">
+    <div>
+      <h2>📦 صندوق الأسرار</h2>
+      <div class="small">المحتوى يظهر فقط لصاحب الحساب اللي كتبه وللمالك</div>
+    </div>
+    <span class="small" style="color:#f472b6;">🔒 خصوصية تامة</span>
+  </div>
+
+  <div class="prompt-chips" id="secretPromptChips">
+    <button type="button" class="prompt-chip" data-prompt="أكتر حاجة شاغلاني الفترة دي ومش بحكيها بسهولة هي: ">💭 حاجة شاغلاني</button>
+    <button type="button" class="prompt-chip" data-prompt="كلمة نفسي أقولها لحد من أصحابي من غير كسوف: ">💌 كلمة لحد</button>
+    <button type="button" class="prompt-chip" data-prompt="بصراحة أكتر موقف فرّق معايا الفترة الأخيرة: ">⚡ موقف فرّق معايا</button>
+    <button type="button" class="prompt-chip" data-prompt="سر خفيف أو اعتراف على الماشي: ">🗝️ سر خفيف</button>
+  </div>
+
+  <div class="mood-row" id="secretMoodRow">
+    <button type="button" class="mood-btn active" data-mood="فضفضة">🌊 فضفضة</button>
+    <button type="button" class="mood-btn" data-mood="اعتراف">🔥 اعتراف</button>
+    <button type="button" class="mood-btn" data-mood="عتاب">🌙 عتاب</button>
+    <button type="button" class="mood-btn" data-mood="شكر">💛 شكر</button>
+  </div>
+
+  <div class="vault-compose">
+    <input id="secretBoxInput" placeholder="اكتب كل اللي جواك هنا.. مش هيشوفه غيرك والمالك">
+    <button type="button" class="vault-send-btn" id="sendSecretBoxBtn">حط في الصندوق</button>
+  </div>
+
+  <div id="confessionsList" class="confessions-list"></div>
+</section>
+
+</main>
+
+<aside>
+
+<section class="card">
+  <div class="section-head">
+    <h2>🔥 ألعاب وتحديات</h2>
+    <span class="small">العب واكسب XP</span>
+  </div>
+
+  <div class="challenge">
+    <div class="emoji">🧠⚡</div>
+    <h3>مين يعرف التاني أكتر؟</h3>
+    <p>
+      تحديات سريعة وألعاب تفاعلية تخلي القعدة فيها منافسة وضحك.
+    </p>
+    <button type="button" class="btn" id="startChallengeBtn">
+      ابدأ التحدي الرئيسي
+    </button>
+    <div class="quick-games-grid">
+      <button type="button" class="quick-game-btn" id="quickGuessGameBtn">🔢 تخمين الرقم (+40)</button>
+      <button type="button" class="quick-game-btn" id="quickReflexGameBtn">⚡ سرعة البديهة (+30)</button>
+      <button type="button" class="quick-game-btn" id="quickLuckyGameBtn">🎲 حظ اليوم (+25)</button>
+      <button type="button" class="quick-game-btn" id="quickMissionsBtn">🎯 مهام اليوم</button>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="pollCard">
+  <div class="section-head">
+    <h2>📊 استطلاع الشلة</h2>
+    <span class="small" id="pollTotalVotes">0 صوت</span>
+  </div>
+  <div style="font-weight:800;font-size:13.5px;margin-bottom:6px;">نعمل إيه القعدة الجاية؟</div>
+  <div id="pollOptionsContainer"></div>
+</section>
+
+<section class="card">
+  <div class="section-head">
+    <h2>🏆 إنجازاتك</h2>
+    <span class="small">ملفك الشخصي</span>
+  </div>
+
+  <div style="display:flex;justify-content:space-between">
+    <b>جامع النقاط</b>
+    <span style="color:var(--gold)" id="xpText">710 XP</span>
+  </div>
+
+  <div class="progress">
+    <i id="xpBarFill"></i>
+  </div>
+
+  <div class="small" style="margin-top:8px" id="xpRemainingText">
+    باقي 290 نقطة للمستوى التالي
+  </div>
+
+  <div class="tiles">
+    <div class="tile" data-tile="المذاكرة"><div class="ico">📚</div><b>المذاكرة</b><small>مواد وجلسات</small></div>
+    <div class="tile" data-tile="الألعاب"><div class="ico">🎮</div><b>الألعاب</b><small>كل الألعاب</small></div>
+    <div class="tile" data-tile="الغرف"><div class="ico">💬</div><b>الغرف</b><small>شات الأعضاء</small></div>
+    <div class="tile" data-tile="الفعاليات"><div class="ico">🎉</div><b>الفعاليات</b><small>مواعيد الشلة</small></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="section-head">
+    <h2>⭐ نجوم الشلة</h2>
+    <span class="small">الأعلى تفاعلاً</span>
+  </div>
+  <div id="leaderboardList" class="leaderboard-list"></div>
+</section>
+
+</aside>
+</div>
+</div>
+
+<div id="pinModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+  <div class="modal-card">
+    <h3 id="pinModalTitle">رمز الدخول للغرفة السرية</h3>
+    <div class="small">أدخل رمز PIN للمتابعة</div>
+    <input type="password" id="pinCodeInput" inputmode="numeric" maxlength="8" placeholder="••••">
+    <div class="modal-actions">
+      <button type="button" class="btn-ghost" id="cancelPinBtn">إلغاء</button>
+      <button type="button" class="btn" style="margin-top:0;padding:7px 15px;" id="confirmPinBtn">دخول</button>
+    </div>
+  </div>
+</div>
+
+<div id="featureModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="featureModalTitle">
+  <div class="modal-card">
+    <h3 id="featureModalTitle">نافذة تفاعلية</h3>
+    <div id="featureModalSub" class="small"></div>
+    <div id="featureModalBody" style="margin-top:12px;"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-ghost" id="closeFeatureModalBtn">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {
+  getDatabase,
+  ref,
+  set,
+  onValue,
+  remove
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyC0xkQPnMjFUhkB3VvwcUnOOCGSXQvB7t0",
+  authDomain: "madar-elqemma-113b2.firebaseapp.com",
+  databaseURL: "https://madar-elqemma-113b2-default-rtdb.firebaseio.com",
+  projectId: "madar-elqemma-113b2",
+  storageBucket: "madar-elqemma-113b2.firebasestorage.app",
+  messagingSenderId: "469359584624",
+  appId: "1:469359584624:web:0a5783ba6c7c459ddd9bb5",
+  measurementId: "G-8573KBXF29"
+};
+
+const SECRET_PIN = "2010";
+const LOCAL_STORAGE_KEY = "nabd_six_friends_v6";
+const DB_ROOT_PATH = "nabd_world_v6";
+
+const PREP3_SUBJECTS = ["عربي", "إنجليزي", "رياضيات", "علوم", "دراسات"];
+const PREP1_SUBJECTS = ["عربي", "إنجليزي", "رياضيات", "علوم", "دراسات"];
+const OWNER_SUBJECTS = ["عربي", "إنجليزي", "تاريخ", "برمجة"];
+
+const MEMBERS = [
+  { name: "HAMO", emoji: "👑", pass: "1010", basePts: 710, grade: "ثانوي وبرمجة", subjects: OWNER_SUBJECTS },
+  { name: "ابراهيم", emoji: "🦊", pass: "7777", basePts: 450, grade: "3 إعدادي", subjects: PREP3_SUBJECTS },
+  { name: "أدهم", emoji: "🐯", pass: "3333", basePts: 520, grade: "3 إعدادي", subjects: PREP3_SUBJECTS },
+  { name: "محمد", emoji: "🐼", pass: "5555", basePts: 640, grade: "3 إعدادي", subjects: PREP3_SUBJECTS },
+  { name: "جنى", emoji: "✨", pass: "2020", basePts: 430, grade: "3 إعدادي", subjects: PREP3_SUBJECTS },
+  { name: "سما", emoji: "🌸", pass: "1234", basePts: 360, grade: "1 إعدادي", subjects: PREP1_SUBJECTS }
+];
+
+const STARTER_MOMENTS = [
+  {
+    id: "seed-m1",
+    author: "★𝓗𝓐𝓜𝓞★",
+    type: "✨ حكاية",
+    text: "فتحنا نبض من جديد.. مساحة فيها لعب وضحك ومذاكرة وذكريات مع أقرب ناس لينا.",
+    time: "منذ قليل"
+  },
+  {
+    id: "seed-m2",
+    author: "محمد",
+    type: "📷 صورة",
+    text: "أحلى حاجة في القعدة إننا بنضحك من القلب حتى وسط المذاكرة والضغط.",
+    time: "اليوم"
+  }
+];
+
+const STARTER_VIBES = [
+  { author: "★𝓗𝓐𝓜𝓞★", mood: "رايق ☕", note: "مظبطين المكان ومستعدين للقعدة" },
+  { author: "محمد", mood: "بذاكر 📚", note: "مراجع درس النهارده وهدخل ألعب" },
+  { author: "ابراهيم", mood: "جاهز للعب 🎮", note: "مين هيلاعبني دلوقتي؟" }
+];
+
+const POLL_CHOICES = [
+  { id: "p1", label: "☕ قعدة قهوة وحكايات رايقة" },
+  { id: "p2", label: "🎮 ليلة ألعاب وتحديات" },
+  { id: "p3", label: "📚 جلسة مذاكرة مشتركة وبعدها خروجة" }
+];
+
+const CHALLENGE_QUESTIONS = [
+  {
+    q: "مين أكتر واحد في الشلة بيبدأ ضحك أو هزار في القعدة؟",
+    options: ["★𝓗𝓐𝓜𝓞★", "ابراهيم", "أدهم", "محمد"],
+    points: 35
+  },
+  {
+    q: "لو هنعمل خروجة سريعة بالليل، إيه أكتر حاجة تظبط المزاج؟",
+    options: ["كوباية قهوة أو عصير رايق", "جولة تمشية طويلة", "لعب وجيمز", "قعدة تصوير وحكايات"],
+    points: 30
+  },
+  {
+    q: "مين أكتر واحد بتلجأله لما تحب تحكي حاجة مهمة؟",
+    options: ["جنى", "سما", "ابراهيم", "★𝓗𝓐𝓜𝓞★"],
+    points: 35
+  }
+];
+
+const DAILY_MISSIONS = [
+  { id: "m1", title: "ابعت رسالة خاصة لحد من أصحابك", reward: 20 },
+  { id: "m2", title: "أضف مهمة مذاكرة أو احفظ ملخص درس", reward: 25 },
+  { id: "m3", title: "خلّص جولة في تحدي اليوم أو الألعاب", reward: 30 }
+];
+
+const EVENTS_LIST = [
+  { title: "سهرة «صندوق الأسرار»", time: "الخميس 9:30 مساءً", note: "كل واحد يطلع اللي جواه بخصوصية كاملة." },
+  { title: "بطولة ألعاب الشلة", time: "الجمعة 8:00 مساءً", note: "أعلى نقاط بتاخد لقب نجم الأسبوع." },
+  { title: "تصفية الذكريات والمذاكرة", time: "السبت 7:00 مساءً", note: "نراجع دروسنا ونجمع أحلى لحظات الأسبوع." }
+];
+
+const hasFirebaseConfig = Boolean(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.databaseURL);
+let db = null;
+if (hasFirebaseConfig) {
+  const app = initializeApp(FIREBASE_CONFIG);
+  db = getDatabase(app);
+}
+
+const defaultLocalState = {
+  hasLoggedIn: false,
+  currentUserName: "★𝓗𝓐𝓜𝓞★",
+  currentUserEmoji: "👑",
+  selectedChatTarget: "ابراهيم",
+  selectedSecretPairKey: null,
+  xp: 710,
+  selectedPerson: null,
+  completedMissions: [],
+  studyByUser: {}
+};
+
+const defaultSharedData = {
+  seeded: true,
+  privateChats: {},
+  moments: structuredClone(STARTER_MOMENTS),
+  confessions: [],
+  vibes: structuredClone(STARTER_VIBES),
+  pollVotes: { p1: 2, p2: 3, p3: 1 },
+  logs: []
+};
+
+function loadLocalState() {
+  try {
+    const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+    if (!raw) return structuredClone(defaultLocalState);
+    return { ...structuredClone(defaultLocalState), ...JSON.parse(raw) };
+  } catch {
+    return structuredClone(defaultLocalState);
+  }
+}
+
+function loadLocalSharedFallback() {
+  try {
+    const raw = localStorage.getItem(`${LOCAL_STORAGE_KEY}_shared`);
+    if (raw) return normalizeShared(JSON.parse(raw));
+  } catch {}
+  return structuredClone(defaultSharedData);
+}
+
+let localState = loadLocalState();
+let sharedData = loadLocalSharedFallback();
+let isSecretUnlocked = false;
+let selectedAttachment = "✨ حكاية";
+let selectedMood = "فضفضة";
+let selectedVibeMood = "رايق ☕";
+let logoClicks = 0;
+let logoClickTimer = null;
+let draftLoginName = localState.currentUserName || MEMBERS[0].name;
+let draftLoginEmoji = localState.currentUserEmoji || MEMBERS[0].emoji;
+
+let studySecondsLeft = 25 * 60;
+let studyInterval = null;
+
+const loginScreen = document.getElementById("loginScreen");
+const loginPresets = document.getElementById("loginPresets");
+const customNameInput = document.getElementById("customNameInput");
+const userPasswordInput = document.getElementById("userPasswordInput");
+const loginErrorBox = document.getElementById("loginErrorBox");
+const enterAppBtn = document.getElementById("enterAppBtn");
+const lockSessionBtn = document.getElementById("lockSessionBtn");
+const openLoginFromSecretBtn = document.getElementById("openLoginFromSecretBtn");
+
+const brandLogo = document.getElementById("brandLogo");
+const syncStatusTag = document.getElementById("syncStatusTag");
+const activeUserLabel = document.getElementById("activeUserLabel");
+const activeUserAvatar = document.getElementById("activeUserAvatar");
+const heroWelcomeText = document.getElementById("heroWelcomeText");
+const postBoxAvatar = document.getElementById("postBoxAvatar");
+const switchMemberBtn = document.getElementById("switchMemberBtn");
+
+const vibeNoteInput = document.getElementById("vibeNoteInput");
+const updateVibeBtn = document.getElementById("updateVibeBtn");
+const vibeFeedList = document.getElementById("vibeFeedList");
+
+const pollTotalVotes = document.getElementById("pollTotalVotes");
+const pollOptionsContainer = document.getElementById("pollOptionsContainer");
+
+const dmTabs = document.getElementById("dmTabs");
+const dmWindow = document.getElementById("dmWindow");
+const dmTargetLabel = document.getElementById("dmTargetLabel");
+const dmPairTitle = document.getElementById("dmPairTitle");
+const dmPrivacyNote = document.getElementById("dmPrivacyNote");
+const dmMessageInput = document.getElementById("dmMessageInput");
+const sendDmBtn = document.getElementById("sendDmBtn");
+
+const studyGradeBadge = document.getElementById("studyGradeBadge");
+const studySubjectsChips = document.getElementById("studySubjectsChips");
+const studyTimerDisplay = document.getElementById("studyTimerDisplay");
+const toggleStudyTimerBtn = document.getElementById("toggleStudyTimerBtn");
+const resetStudyTimerBtn = document.getElementById("resetStudyTimerBtn");
+const finishStudySessionBtn = document.getElementById("finishStudySessionBtn");
+const studyTaskInput = document.getElementById("studyTaskInput");
+const addStudyTaskBtn = document.getElementById("addStudyTaskBtn");
+const studyTasksList = document.getElementById("studyTasksList");
+const studyNotesLabel = document.getElementById("studyNotesLabel");
+const studyNotesInput = document.getElementById("studyNotesInput");
+const saveStudyNotesBtn = document.getElementById("saveStudyNotesBtn");
+
+const pinModal = document.getElementById("pinModal");
+const pinCodeInput = document.getElementById("pinCodeInput");
+const cancelPinBtn = document.getElementById("cancelPinBtn");
+const confirmPinBtn = document.getElementById("confirmPinBtn");
+
+const featureModal = document.getElementById("featureModal");
+const featureModalTitle = document.getElementById("featureModalTitle");
+const featureModalSub = document.getElementById("featureModalSub");
+const featureModalBody = document.getElementById("featureModalBody");
+const closeFeatureModalBtn = document.getElementById("closeFeatureModalBtn");
+
+const secretRoom = document.getElementById("secretRoom");
+const closeSecretBtn = document.getElementById("closeSecretBtn");
+const clearAllDataBtn = document.getElementById("clearAllDataBtn");
+const pairsListBox = document.getElementById("pairsListBox");
+const selectedPairTitle = document.getElementById("selectedPairTitle");
+const pairMessagesBox = document.getElementById("pairMessagesBox");
+const radarPeopleList = document.getElementById("radarPeopleList");
+const personDossier = document.getElementById("personDossier");
+const secretActivityLog = document.getElementById("secretActivityLog");
+
+const statActivePeople = document.getElementById("statActivePeople");
+const statTotalDms = document.getElementById("statTotalDms");
+const statTotalActions = document.getElementById("statTotalActions");
+
+const momentInput = document.getElementById("momentInput");
+const publishMomentBtn = document.getElementById("publishMomentBtn");
+const secretBoxInput = document.getElementById("secretBoxInput");
+const sendSecretBoxBtn = document.getElementById("sendSecretBoxBtn");
+const momentsList = document.getElementById("momentsList");
+const confessionsList = document.getElementById("confessionsList");
+const startChallengeBtn = document.getElementById("startChallengeBtn");
+const xpText = document.getElementById("xpText");
+const xpBarFill = document.getElementById("xpBarFill");
+const xpRemainingText = document.getElementById("xpRemainingText");
+const leaderboardList = document.getElementById("leaderboardList");
+const toastEl = document.getElementById("toast");
+
+function saveLocalState() {
+  localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(localState));
+}
+
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2400);
+}
+
+function nowTime() {
+  return new Date().toLocaleTimeString("ar-EG", {
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+}
+
+function escapeHtml(str) {
+  const div = document.createElement("div");
+  div.textContent = str || "";
+  return div.innerHTML;
+}
+
+function normalizeShared(raw) {
+  if (!raw || typeof raw !== "object") return structuredClone(defaultSharedData);
+  const hasSeedFlag = raw.seeded === true;
+  const momentsArr = Array.isArray(raw.moments) ? raw.moments : Object.values(raw.moments || {});
+  const confessionsArr = Array.isArray(raw.confessions)
+    ? raw.confessions
+    : Object.values(raw.confessions || {});
+  const vibesArr = Array.isArray(raw.vibes) ? raw.vibes : Object.values(raw.vibes || {});
+  return {
+    seeded: true,
+    privateChats: raw.privateChats && typeof raw.privateChats === "object" ? raw.privateChats : {},
+    moments: hasSeedFlag || momentsArr.length ? momentsArr : structuredClone(STARTER_MOMENTS),
+    confessions: confessionsArr,
+    vibes: hasSeedFlag || vibesArr.length ? vibesArr : structuredClone(STARTER_VIBES),
+    pollVotes: raw.pollVotes && typeof raw.pollVotes === "object" ? raw.pollVotes : { p1: 2, p2: 3, p3: 1 },
+    logs: Array.isArray(raw.logs) ? raw.logs : Object.values(raw.logs || {})
+  };
+}
+
+async function persistSharedField(fieldName, value) {
+  sharedData[fieldName] = value;
+  localStorage.setItem(`${LOCAL_STORAGE_KEY}_shared`, JSON.stringify(sharedData));
+  if (db) {
+    try {
+      await set(ref(db, `${DB_ROOT_PATH}/${fieldName}`), value);
+    } catch {
+      syncStatusTag.textContent = "عالم خاص · وضع محلي (راجع قواعد Firebase)";
+    }
+  }
+}
+
+function startSharedSync() {
+  if (db) {
+    syncStatusTag.textContent = "عالم خاص · متصل أونلاين بـ Firebase";
+    onValue(
+      ref(db, DB_ROOT_PATH),
+      (snap) => {
+        syncStatusTag.textContent = "عالم خاص · متصل أونلاين بـ Firebase";
+        sharedData = normalizeShared(snap.val());
+        localStorage.setItem(`${LOCAL_STORAGE_KEY}_shared`, JSON.stringify(sharedData));
+        renderVibes();
+        renderPoll();
+        renderDmTabsAndWindow();
+        renderMoments();
+        renderConfessions();
+        renderLeaderboard();
+        if (isSecretUnlocked) renderSecretRoom();
+      },
+      () => {
+        syncStatusTag.textContent = "عالم خاص · وضع محلي (تعذرت المزامنة)";
+      }
+    );
+  } else {
+    syncStatusTag.textContent = "عالم خاص · وضع محلي (أضف FIREBASE_CONFIG للمزامنة)";
+  }
+}
+
+function getActiveUser() {
+  const found = MEMBERS.find((m) => m.name === localState.currentUserName) || MEMBERS[0];
+  return {
+    name: localState.currentUserName || found.name,
+    emoji: localState.currentUserEmoji || found.emoji,
+    grade: found.grade || "3 إعدادي",
+    subjects: found.subjects || PREP3_SUBJECTS
+  };
+}
+
+function getUserStudyRecord(userName) {
+  const member = MEMBERS.find((m) => m.name === userName) || MEMBERS[0];
+  const subjects = member.subjects || PREP3_SUBJECTS;
+  if (!localState.studyByUser) localState.studyByUser = {};
+  if (!localState.studyByUser[userName]) {
+    localState.studyByUser[userName] = {
+      activeSubject: subjects[0],
+      tasksBySubject: {},
+      notesBySubject: {}
+    };
+  }
+  const rec = localState.studyByUser[userName];
+  if (!subjects.includes(rec.activeSubject)) {
+    rec.activeSubject = subjects[0];
+  }
+  return rec;
+}
+
+function getAllDmMessages() {
+  const all = [];
+  Object.entries(sharedData.privateChats || {}).forEach(([targetName, list]) => {
+    const arr = Array.isArray(list) ? list : Object.values(list || {});
+    arr.forEach((m) => all.push({ ...m, targetName }));
+  });
+  return all;
+}
+
+function buildPairKey(a, b) {
+  return [String(a || "").trim(), String(b || "").trim()].sort().join(" ⇄ ");
+}
+
+function buildAllPairConversations() {
+  const pairMap = new Map();
+  getAllDmMessages().forEach((dm) => {
+    const a = dm.sender;
+    const b = dm.targetName;
+    if (!a || !b) return;
+    const key = buildPairKey(a, b);
+    if (!pairMap.has(key)) {
+      pairMap.set(key, {
+        key,
+        label: key,
+        messages: []
+      });
+    }
+    pairMap.get(key).messages.push(dm);
+  });
+  return Array.from(pairMap.values()).sort((x, y) => y.messages.length - x.messages.length);
+}
+
+async function recordAction(actionText, actorOverride = null) {
+  const actor = actorOverride || getActiveUser().name;
+  const nextLogs = [
+    { actor, action: actionText, time: nowTime() },
+    ...(sharedData.logs || [])
+  ].slice(0, 250);
+  await persistSharedField("logs", nextLogs);
+  if (isSecretUnlocked) renderSecretRoom();
+}
+
+function addXp(amount) {
+  localState.xp += amount;
+  saveLocalState();
+  renderXp();
+  renderLeaderboard();
+}
+
+function renderXp() {
+  const levelSpan = 1000;
+  const modXp = localState.xp % levelSpan;
+  const pct = Math.max(8, Math.min(100, Math.round((modXp / levelSpan) * 100)));
+  const remaining = levelSpan - modXp;
+  xpText.textContent = `${localState.xp} XP`;
+  xpBarFill.style.width = `${pct}%`;
+  xpRemainingText.textContent = `باقي ${remaining} نقطة للمستوى التالي`;
+}
+
+function renderLeaderboard() {
+  const activeName = getActiveUser().name;
+  const rows = MEMBERS.map((m) => {
+    const pts = m.name === activeName ? localState.xp : m.basePts;
+    return { ...m, pts };
+  }).sort((a, b) => b.pts - a.pts);
+
+  leaderboardList.innerHTML = rows
+    .map(
+      (r, idx) => `
+      <div class="leader-row">
+        <span><strong>#${idx + 1}</strong> ${r.emoji} ${escapeHtml(r.name)}</span>
+        <span class="leader-pts">${r.pts} XP</span>
+      </div>
+    `
+    )
+    .join("");
+}
+
+function renderActiveUser() {
+  const user = getActiveUser();
+  activeUserLabel.textContent = user.name;
+  activeUserAvatar.textContent = user.emoji;
+  postBoxAvatar.textContent = user.emoji;
+  heroWelcomeText.textContent = `أهلاً بيك يا ${user.name} في عالم نبض`;
+  renderStudySection();
+}
+
+function setLoginError(msg = "") {
+  if (!msg) {
+    loginErrorBox.textContent = "";
+    loginErrorBox.classList.remove("show");
+    return;
+  }
+  loginErrorBox.textContent = msg;
+  loginErrorBox.classList.add("show");
+}
+
+function renderLoginPresets() {
+  loginPresets.innerHTML = MEMBERS.map((m) => {
+    const isSelected = draftLoginName === m.name;
+    return `
+      <button type="button" class="preset-chip ${isSelected ? "selected" : ""}" data-name="${escapeHtml(m.name)}" data-emoji="${m.emoji}">
+        ${m.emoji} ${escapeHtml(m.name)}
+      </button>
+    `;
+  }).join("");
+
+  loginPresets.querySelectorAll(".preset-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      draftLoginName = chip.dataset.name;
+      draftLoginEmoji = chip.dataset.emoji;
+      customNameInput.value = draftLoginName;
+      userPasswordInput.value = "";
+      setLoginError("");
+      renderLoginPresets();
+      userPasswordInput.focus();
+    });
+  });
+}
+
+function openLoginScreen(lockOnly = false) {
+  if (lockOnly) {
+    localState.hasLoggedIn = false;
+    saveLocalState();
+  }
+  draftLoginName = getActiveUser().name;
+  draftLoginEmoji = getActiveUser().emoji;
+  customNameInput.value = draftLoginName;
+  userPasswordInput.value = "";
+  setLoginError("");
+  renderLoginPresets();
+  loginScreen.classList.add("show");
+  setTimeout(() => userPasswordInput.focus(), 50);
+}
+
+function findAuthorizedMember(candidateName) {
+  const clean = String(candidateName || "").trim().toLowerCase();
+  if (!clean) return null;
+  return MEMBERS.find((m) => m.name.trim().toLowerCase() === clean) || null;
+}
+
+async function completeLogin() {
+  const typed = customNameInput.value.trim();
+  const chosenMember = findAuthorizedMember(typed || draftLoginName);
+  const password = userPasswordInput.value.trim();
+
+  if (!chosenMember) {
+    return setLoginError("الاسم ده مش من أسماء الشلة المعتمدة.. اختار اسمك من الأزرار فوق.");
+  }
+
+  if (!password) {
+    userPasswordInput.focus();
+    return setLoginError(`اكتب الباسورد الخاص بحساب ${chosenMember.name} أولاً.`);
+  }
+
+  if (password !== chosenMember.pass) {
+    userPasswordInput.value = "";
+    userPasswordInput.focus();
+    return setLoginError(`الباسورد غلط لحساب ${chosenMember.name}.. غيرك مش هيعرف يدخل.`);
+  }
+
+  setLoginError("");
+  localState.currentUserName = chosenMember.name;
+  localState.currentUserEmoji = chosenMember.emoji;
+  localState.hasLoggedIn = true;
+  saveLocalState();
+
+  renderActiveUser();
+  renderDmTabsAndWindow();
+  renderConfessions();
+  renderLeaderboard();
+  loginScreen.classList.remove("show");
+  await recordAction("سجّل دخوله إلى نبض", chosenMember.name);
+  showToast(`أهلاً بيك يا ${chosenMember.name}`);
+}
+
+enterAppBtn.addEventListener("click", completeLogin);
+customNameInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") userPasswordInput.focus();
+});
+userPasswordInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") completeLogin();
+});
+
+lockSessionBtn.addEventListener("click", () => {
+  openLoginScreen(true);
+  showToast("تم قفل الجلسة");
+});
+
+openLoginFromSecretBtn.addEventListener("click", () => openLoginScreen(false));
+
+function formatSeconds(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function renderStudyTimer() {
+  studyTimerDisplay.textContent = formatSeconds(studySecondsLeft);
+  toggleStudyTimerBtn.textContent = studyInterval ? "⏸ إيقاف" : "▶ بدء";
+}
+
+function stopStudyTimer() {
+  if (studyInterval) {
+    clearInterval(studyInterval);
+    studyInterval = null;
+  }
+  renderStudyTimer();
+}
+
+function renderStudySection() {
+  const user = getActiveUser();
+  const rec = getUserStudyRecord(user.name);
+  const subj = rec.activeSubject;
+
+  studyGradeBadge.textContent = `${user.name} · ${user.grade}`;
+  studyNotesLabel.textContent = `📝 ملخص مادة (${subj}):`;
+  studyTaskInput.placeholder = `اكتب درس أو مهمة مذاكرة في مادة ${subj}...`;
+
+  studySubjectsChips.innerHTML = user.subjects
+    .map((s) => {
+      const isAct = s === subj;
+      return `<button type="button" class="subject-chip ${isAct ? "active" : ""}" data-subj="${escapeHtml(s)}">${escapeHtml(s)}</button>`;
+    })
+    .join("");
+
+  studySubjectsChips.querySelectorAll("[data-subj]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      rec.activeSubject = btn.dataset.subj;
+      saveLocalState();
+      renderStudySection();
+    });
+  });
+
+  const tasks = Array.isArray(rec.tasksBySubject[subj]) ? rec.tasksBySubject[subj] : [];
+  if (!tasks.length) {
+    studyTasksList.innerHTML = `<div class="small">مفيش مهام مذاكرة مضافة في مادة ${escapeHtml(subj)} دلوقتي.</div>`;
+  } else {
+    studyTasksList.innerHTML = tasks
+      .map(
+        (t) => `
+        <div class="study-task-item ${t.done ? "done" : ""}" data-task-id="${escapeHtml(t.id)}">
+          <span>${t.done ? "✓ " : "• "}${escapeHtml(t.text)}</span>
+          <span class="small" style="color:var(--cyan);">${t.done ? "مكتمل" : "اضغط للإتمام"}</span>
+        </div>
+      `
+      )
+      .join("");
+
+    studyTasksList.querySelectorAll("[data-task-id]").forEach((el) => {
+      el.addEventListener("click", async () => {
+        const tid = el.dataset.taskId;
+        const list = rec.tasksBySubject[subj] || [];
+        const item = list.find((x) => x.id === tid);
+        if (!item) return;
+        const nextDone = !item.done;
+        rec.tasksBySubject[subj] = list.map((x) => (x.id === tid ? { ...x, done: nextDone } : x));
+        saveLocalState();
+        renderStudySection();
+        if (nextDone) {
+          addXp(15);
+          await recordAction(`أتم مهمة في (${subj}): "${item.text}" (+15 XP)`, user.name);
+          showToast(`أحسنت في ${subj}! +15 XP`);
+        }
+      });
+    });
+  }
+
+  studyNotesInput.value = rec.notesBySubject[subj] || "";
+}
+
+document.querySelectorAll("#studyModes .study-mode-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    stopStudyTimer();
+    document.querySelectorAll("#studyModes .study-mode-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    const mins = Number(btn.dataset.mins) || 25;
+    studySecondsLeft = mins * 60;
+    renderStudyTimer();
+    showToast(`تم ضبط المؤقت على ${mins} دقيقة`);
+  });
+});
+
+toggleStudyTimerBtn.addEventListener("click", () => {
+  if (studyInterval) {
+    stopStudyTimer();
+    showToast("تم إيقاف مؤقت المذاكرة مؤقتاً");
+    return;
+  }
+  studyInterval = setInterval(async () => {
+    if (studySecondsLeft > 1) {
+      studySecondsLeft -= 1;
+      renderStudyTimer();
+    } else {
+      studySecondsLeft = 0;
+      stopStudyTimer();
+      const rec = getUserStudyRecord(getActiveUser().name);
+      addXp(35);
+      await recordAction(`أتم جلسة مذاكرة في (${rec.activeSubject}) (+35 XP)`);
+      showToast("عاش! خلصت جلسة المذاكرة +35 XP");
+    }
+  }, 1000);
+  renderStudyTimer();
+  showToast("بدأت جلسة المذاكرة.. ركّز!");
+});
+
+resetStudyTimerBtn.addEventListener("click", () => {
+  stopStudyTimer();
+  const activeMode = document.querySelector("#studyModes .study-mode-btn.active");
+  const mins = Number(activeMode?.dataset.mins) || 25;
+  studySecondsLeft = mins * 60;
+  renderStudyTimer();
+  showToast("تمت إعادة ضبط المؤقت");
+});
+
+finishStudySessionBtn.addEventListener("click", async () => {
+  stopStudyTimer();
+  const rec = getUserStudyRecord(getActiveUser().name);
+  addXp(35);
+  await recordAction(`سجّل إتمام جلسة مذاكرة في (${rec.activeSubject}) (+35 XP)`);
+  showToast(`تم احتساب جلسة ${rec.activeSubject} +35 XP`);
+});
+
+function addStudyTaskItem() {
+  const text = studyTaskInput.value.trim();
+  if (!text) return showToast("اكتب درس أو مهمة مذاكرة الأول");
+  const user = getActiveUser();
+  const rec = getUserStudyRecord(user.name);
+  const subj = rec.activeSubject;
+  const prev = Array.isArray(rec.tasksBySubject[subj]) ? rec.tasksBySubject[subj] : [];
+  rec.tasksBySubject[subj] = [{ id: "st-" + Date.now(), text, done: false }, ...prev];
+  studyTaskInput.value = "";
+  saveLocalState();
+  renderStudySection();
+  showToast(`تمت إضافة مهمة في ${subj}`);
+}
+
+addStudyTaskBtn.addEventListener("click", addStudyTaskItem);
+studyTaskInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") addStudyTaskItem();
+});
+
+saveStudyNotesBtn.addEventListener("click", async () => {
+  const user = getActiveUser();
+  const rec = getUserStudyRecord(user.name);
+  const subj = rec.activeSubject;
+  rec.notesBySubject[subj] = studyNotesInput.value;
+  saveLocalState();
+  await recordAction(`حفظ ملخص مادة (${subj})`, user.name);
+  showToast(`تم حفظ ملخص ${subj}`);
+});
+
+document.querySelectorAll("#vibeMoodChips .vibe-chip").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    document.querySelectorAll("#vibeMoodChips .vibe-chip").forEach((c) => c.classList.remove("active"));
+    chip.classList.add("active");
+    selectedVibeMood = chip.dataset.vibe || "رايق ☕";
+  });
+});
+
+async function handleVibeUpdate() {
+  const user = getActiveUser();
+  const note = vibeNoteInput.value.trim() || "موجود في نبض";
+  const others = (sharedData.vibes || []).filter((v) => v.author !== user.name);
+  const nextVibes = [{ author: user.name, mood: selectedVibeMood, note }, ...others].slice(0, 6);
+  vibeNoteInput.value = "";
+  await persistSharedField("vibes", nextVibes);
+  renderVibes();
+  addXp(10);
+  await recordAction(`حدّث حالته إلى (${selectedVibeMood}): "${note}"`, user.name);
+  showToast("تم تحديث حالتك +10 XP");
+}
+
+updateVibeBtn.addEventListener("click", handleVibeUpdate);
+vibeNoteInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") handleVibeUpdate();
+});
+
+function renderVibes() {
+  const list = Array.isArray(sharedData.vibes) ? sharedData.vibes : [];
+  if (!list.length) {
+    vibeFeedList.innerHTML = `<div class="small">مفيش حالات محدثة دلوقتي.</div>`;
+    return;
+  }
+  vibeFeedList.innerHTML = list
+    .map(
+      (v) => `
+      <div class="vibe-pill">
+        <strong style="color:var(--cyan);">${escapeHtml(v.author)}</strong> ·
+        <span style="color:var(--gold);">${escapeHtml(v.mood)}</span>
+        <span class="small"> — ${escapeHtml(v.note)}</span>
+      </div>
+    `
+    )
+    .join("");
+}
+
+function renderPoll() {
+  const votes = sharedData.pollVotes || { p1: 2, p2: 3, p3: 1 };
+  const total = POLL_CHOICES.reduce((sum, c) => sum + Number(votes[c.id] || 0), 0);
+  pollTotalVotes.textContent = `${total} صوت`;
+
+  pollOptionsContainer.innerHTML = POLL_CHOICES.map((choice) => {
+    const count = Number(votes[choice.id] || 0);
+    const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+    return `
+      <button type="button" class="poll-option-btn" data-poll-id="${choice.id}">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;">
+          <span>${escapeHtml(choice.label)}</span>
+          <span style="color:var(--cyan);">${pct}% (${count})</span>
+        </div>
+        <div class="poll-bar-wrap">
+          <div class="poll-bar-fill" style="width:${pct}%;"></div>
+        </div>
+      </button>
+    `;
+  }).join("");
+
+  pollOptionsContainer.querySelectorAll("[data-poll-id]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const id = btn.dataset.pollId;
+      const choice = POLL_CHOICES.find((x) => x.id === id);
+      const nextVotes = {
+        ...(sharedData.pollVotes || {}),
+        [id]: Number((sharedData.pollVotes || {})[id] || 0) + 1
+      };
+      await persistSharedField("pollVotes", nextVotes);
+      renderPoll();
+      addXp(10);
+      await recordAction(`صوّت في الاستطلاع لصالح: "${choice ? choice.label : id}"`);
+      showToast("تم تسجيل صوتك +10 XP");
+    });
+  });
+}
+
+function selectDmTarget(targetName, scrollIntoView = false) {
+  const valid = MEMBERS.some((m) => m.name === targetName);
+  localState.selectedChatTarget = valid ? targetName : MEMBERS[1].name;
+  saveLocalState();
+  renderDmTabsAndWindow();
+  if (scrollIntoView) {
+    document.getElementById("privateChatSection")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    dmMessageInput.focus();
+  }
+}
+
+function getVisibleThreadForActiveUser(targetName) {
+  const activeName = getActiveUser().name;
+  const rawList = sharedData.privateChats?.[targetName];
+  const arr = Array.isArray(rawList)
+    ? rawList
+    : rawList && typeof rawList === "object"
+    ? Object.values(rawList)
+    : [];
+
+  return arr.filter((msg) => msg.sender === activeName || targetName === activeName);
+}
+
+function renderDmTabsAndWindow() {
+  const activeUser = getActiveUser();
+  const targetName = localState.selectedChatTarget || MEMBERS[1].name;
+  const targetMember = MEMBERS.find((m) => m.name === targetName) || MEMBERS[1];
+
+  const pairText = `شات خاص بين ${activeUser.name} و ${targetMember.name}`;
+  dmTargetLabel.textContent = pairText;
+  dmPairTitle.textContent = `💬 ${pairText}`;
+  dmPrivacyNote.textContent = "🔒 خاص بك";
+  dmMessageInput.placeholder = `اكتب رسالة في ${pairText}...`;
+
+  dmTabs.innerHTML = MEMBERS.map((m) => {
+    const visibleCount = getVisibleThreadForActiveUser(m.name).length;
+    const isActive = m.name === targetName;
+    return `
+      <button type="button" class="dm-tab ${isActive ? "active" : ""}" data-dm-target="${escapeHtml(m.name)}">
+        <span>${m.emoji} ${escapeHtml(m.name)}</span>
+        ${visibleCount ? `<span class="dm-badge">${visibleCount}</span>` : ""}
+      </button>
+    `;
+  }).join("");
+
+  dmTabs.querySelectorAll(".dm-tab").forEach((btn) => {
+    btn.addEventListener("click", () => selectDmTarget(btn.dataset.dmTarget, false));
+  });
+
+  const thread = getVisibleThreadForActiveUser(targetName);
+
+  if (!thread.length) {
+    dmWindow.innerHTML = `<div class="empty-state">🔒 ${escapeHtml(pairText)}.. ابدأ أول رسالة هنا، ومش هتظهر لغيرك.</div>`;
+    return;
+  }
+
+  const activeName = activeUser.name;
+  dmWindow.innerHTML = thread
+    .map((msg) => {
+      const isMine = msg.sender === activeName;
+      return `
+        <div class="bubble-row ${isMine ? "mine" : "other"}">
+          <div class="bubble">
+            <div class="bubble-sender">${escapeHtml(msg.emoji || "👤")} ${escapeHtml(msg.sender)}</div>
+            <div>${escapeHtml(msg.text)}</div>
+            <div class="bubble-footer">
+              <span>${escapeHtml(msg.time)}</span>
+              <span class="bubble-check">✓✓</span>
+            </div>
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+
+  dmWindow.scrollTop = dmWindow.scrollHeight;
+}
+
+document.querySelectorAll("#chatStarters .starter-chip").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    dmMessageInput.value = chip.dataset.starter || "";
+    dmMessageInput.focus();
+  });
+});
+
+document.querySelectorAll(".member[data-member]").forEach((card) => {
+  card.addEventListener("click", () => {
+    selectDmTarget(card.dataset.member, true);
+  });
+});
+
+async function sendPrivateMessage() {
+  const text = dmMessageInput.value.trim();
+  if (!text) return showToast("اكتب رسالتك الخاصة الأول");
+
+  const targetName = localState.selectedChatTarget || MEMBERS[1].name;
+  const sender = getActiveUser();
+  const time = nowTime();
+
+  const chats = { ...(sharedData.privateChats || {}) };
+  const currentArr = Array.isArray(chats[targetName])
+    ? [...chats[targetName]]
+    : chats[targetName] && typeof chats[targetName] === "object"
+    ? Object.values(chats[targetName])
+    : [];
+
+  currentArr.push({
+    sender: sender.name,
+    emoji: sender.emoji,
+    text,
+    time
+  });
+  chats[targetName] = currentArr;
+
+  dmMessageInput.value = "";
+  await persistSharedField("privateChats", chats);
+  renderDmTabsAndWindow();
+  addXp(10);
+  await recordAction(`شات خاص بين ${sender.name} و ${targetName}: "${text}"`, sender.name);
+  showToast(`تم الإرسال في شات خاص بين ${sender.name} و ${targetName}`);
+}
+
+sendDmBtn.addEventListener("click", sendPrivateMessage);
+dmMessageInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") sendPrivateMessage();
+});
+
+function renderMoments() {
+  const list = Array.isArray(sharedData.moments) ? sharedData.moments : [];
+  if (!list.length) {
+    momentsList.innerHTML = `<div class="empty-state">مفيش لحظات منشورة دلوقتي.. اكتب أول حكاية فوق.</div>`;
+    return;
+  }
+
+  momentsList.innerHTML = list
+    .map(
+      (m) => `
+      <div class="moment-item">
+        <div class="moment-meta">
+          <span class="moment-author">${escapeHtml(m.author)} · ${escapeHtml(m.type)}</span>
+          <span>${escapeHtml(m.time)}</span>
+        </div>
+        <div>${escapeHtml(m.text)}</div>
+      </div>
+    `
+    )
+    .join("");
+}
+
+function getVisibleConfessionsForCurrentView() {
+  const activeName = getActiveUser().name;
+  const list = Array.isArray(sharedData.confessions) ? sharedData.confessions : [];
+  if (isSecretUnlocked) return list;
+  return list.filter((c) => c.realAuthor === activeName);
+}
+
+function renderConfessions() {
+  const visibleList = getVisibleConfessionsForCurrentView();
+  if (!visibleList.length) {
+    confessionsList.innerHTML = `<div class="empty-state">🔒 لا تظهر هنا أسرار غيرك.. اكتب فضفضتك أو سرك في الصندوق عشان يظهر ليك وللمالك فقط.</div>`;
+    return;
+  }
+
+  confessionsList.innerHTML = visibleList
+    .map(
+      (c) => `
+      <div class="confession-item">
+        <div class="moment-meta">
+          <span class="anon-tag">📦 ${escapeHtml(c.mood || "فضفضة")} · ${isSecretUnlocked ? `صاحبه: ${escapeHtml(c.realAuthor || "غير معروف")}` : "خاص بك وبالمالك"}</span>
+          <span>${escapeHtml(c.time)}</span>
+        </div>
+        <div>${escapeHtml(c.text)}</div>
+      </div>
+    `
+    )
+    .join("");
+}
+
+document.querySelectorAll("#secretPromptChips .prompt-chip").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    const starter = chip.dataset.prompt || "";
+    if (!secretBoxInput.value.trim()) {
+      secretBoxInput.value = starter;
+    } else if (!secretBoxInput.value.includes(starter)) {
+      secretBoxInput.value = starter + secretBoxInput.value.trim();
+    }
+    secretBoxInput.focus();
+  });
+});
+
+document.querySelectorAll("#secretMoodRow .mood-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#secretMoodRow .mood-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    selectedMood = btn.dataset.mood || "فضفضة";
+  });
+});
+
+async function submitSecretBoxItem() {
+  const text = secretBoxInput.value.trim();
+  if (!text) return showToast("اكتب اللي جواك الأول عشان يتحط في الصندوق");
+
+  const user = getActiveUser();
+  const time = nowTime();
+  const nextConfessions = [
+    {
+      id: "c-" + Date.now(),
+      mood: selectedMood,
+      text,
+      realAuthor: user.name,
+      time
+    },
+    ...(sharedData.confessions || [])
+  ];
+
+  secretBoxInput.value = "";
+  await persistSharedField("confessions", nextConfessions);
+  renderConfessions();
+  addXp(20);
+  await recordAction(`صندوق الأسرار (${selectedMood}): "${text}"`, user.name);
+  showToast("اتحط في صندوق الأسرار بأمان +20 XP");
+}
+
+sendSecretBoxBtn.addEventListener("click", submitSecretBoxItem);
+secretBoxInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") submitSecretBoxItem();
+});
+
+function buildActivePeopleRadar() {
+  const map = new Map();
+
+  function ensurePerson(name, emoji = "👤") {
+    if (!map.has(name)) {
+      const found = MEMBERS.find((m) => m.name === name);
+      map.set(name, {
+        name,
+        emoji: found ? found.emoji : emoji,
+        actionsCount: 0,
+        dmCount: 0,
+        lastSeen: "",
+        events: []
+      });
+    }
+    return map.get(name);
+  }
+
+  getAllDmMessages().forEach((dm) => {
+    const p = ensurePerson(dm.sender, dm.emoji || "👤");
+    p.dmCount += 1;
+    p.actionsCount += 1;
+    p.lastSeen = dm.time;
+    p.events.push(`[${dm.time}] شات خاص بين ${dm.sender} و ${dm.targetName}: "${dm.text}"`);
+  });
+
+  (sharedData.moments || []).forEach((m) => {
+    if (String(m.id || "").startsWith("seed-")) return;
+    const p = ensurePerson(m.author);
+    p.actionsCount += 1;
+    p.lastSeen = m.time;
+    p.events.push(`[${m.time}] لحظة (${m.type}): "${m.text}"`);
+  });
+
+  (sharedData.confessions || []).forEach((c) => {
+    if (c.realAuthor) {
+      const p = ensurePerson(c.realAuthor);
+      p.actionsCount += 1;
+      p.lastSeen = c.time;
+      p.events.push(`[${c.time}] صندوق الأسرار (${c.mood || "فضفضة"}): "${c.text}"`);
+    }
+  });
+
+  (sharedData.logs || []).forEach((entry) => {
+    const p = ensurePerson(entry.actor);
+    p.actionsCount += 1;
+    if (!p.lastSeen) p.lastSeen = entry.time;
+    p.events.push(`[${entry.time}] ${entry.action}`);
+  });
+
+  return Array.from(map.values()).sort((a, b) => b.actionsCount - a.actionsCount);
+}
+
+function renderPairsInspector() {
+  const pairs = buildAllPairConversations();
+  if (!pairs.length) {
+    pairsListBox.innerHTML = `<div class="small">مفيش محادثات ثنائية مسجلة بين الأعضاء لسه.</div>`;
+    selectedPairTitle.textContent = "رسائل الثنائي المحدد:";
+    pairMessagesBox.innerHTML = `<div class="small">أول ما أي اتنين من الأعضاء يبعتوا لبعض، محادثتهم هتظهر هنا.</div>`;
+    return;
+  }
+
+  const chosenPair =
+    pairs.find((p) => p.key === localState.selectedSecretPairKey) || pairs[0];
+  localState.selectedSecretPairKey = chosenPair.key;
+  saveLocalState();
+
+  pairsListBox.innerHTML = pairs
+    .map((p) => {
+      const activeClass = p.key === chosenPair.key ? "active" : "";
+      return `
+        <div class="pair-chip ${activeClass}" data-pair-key="${escapeHtml(p.key)}">
+          <span>💬 ${escapeHtml(p.label)}</span>
+          <span class="dm-badge">${p.messages.length}</span>
+        </div>
+      `;
+    })
+    .join("");
+
+  pairsListBox.querySelectorAll("[data-pair-key]").forEach((el) => {
+    el.addEventListener("click", () => {
+      localState.selectedSecretPairKey = el.dataset.pairKey;
+      saveLocalState();
+      renderPairsInspector();
+    });
+  });
+
+  selectedPairTitle.textContent = `رسائل الثنائي (${chosenPair.label}):`;
+  pairMessagesBox.innerHTML = chosenPair.messages
+    .map(
+      (m) => `
+      <div class="log-entry">
+        <span class="log-time">${escapeHtml(m.time)}</span>
+        <strong style="color:var(--cyan);">${escapeHtml(m.sender)}</strong>
+        <span class="small">→ ${escapeHtml(m.targetName)}:</span>
+        <div>${escapeHtml(m.text)}</div>
+      </div>
+    `
+    )
+    .join("");
+}
+
+function renderSecretRoom() {
+  const people = buildActivePeopleRadar();
+  const allDms = getAllDmMessages();
+  const logs = sharedData.logs || [];
+
+  statActivePeople.textContent = String(people.length);
+  statTotalDms.textContent = String(allDms.length);
+  statTotalActions.textContent = String(logs.length);
+
+  renderPairsInspector();
+
+  if (!people.length) {
+    radarPeopleList.innerHTML = `<div class="small">مفيش أي شخص تحرك أو كتب لسه.</div>`;
+    personDossier.innerHTML = `<div class="small">هيظهر هنا ملف أي شخص أول ما يدخل أو يكتب.</div>`;
+  } else {
+    radarPeopleList.innerHTML = people
+      .map((p) => {
+        const activeClass = localState.selectedPerson === p.name ? "active" : "";
+        return `
+          <div class="person-row ${activeClass}" data-person="${escapeHtml(p.name)}">
+            <div>
+              <b>${p.emoji} ${escapeHtml(p.name)}</b>
+              <div class="small">آخر نشاط: ${escapeHtml(p.lastSeen || "الآن")} · رسائل خاصة: ${p.dmCount}</div>
+            </div>
+            <span class="pill" style="padding:4px 10px;font-size:11px;">${p.actionsCount} حركة</span>
+          </div>
+        `;
+      })
+      .join("");
+
+    radarPeopleList.querySelectorAll(".person-row").forEach((row) => {
+      row.addEventListener("click", () => {
+        localState.selectedPerson = row.dataset.person;
+        saveLocalState();
+        renderSecretRoom();
+      });
+    });
+
+    const targetPerson =
+      people.find((p) => p.name === localState.selectedPerson) || people[0];
+
+    personDossier.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong style="font-size:15px;">${targetPerson.emoji} ${escapeHtml(targetPerson.name)}</strong>
+        <span class="small">رسائل خاصة: ${targetPerson.dmCount}</span>
+      </div>
+      ${
+        targetPerson.events.length
+          ? targetPerson.events.map((ev) => `<div class="log-entry">${escapeHtml(ev)}</div>`).join("")
+          : `<div class="small">لا توجد تفاصيل بعد.</div>`
+      }
+    `;
+  }
+
+  if (!logs.length) {
+    secretActivityLog.innerHTML = `<div class="small">السجل فاضي تماماً.</div>`;
+  } else {
+    secretActivityLog.innerHTML = logs
+      .map(
+        (l) => `
+        <div class="log-entry">
+          <span class="log-time">${escapeHtml(l.time)}</span>
+          <strong>${escapeHtml(l.actor)}</strong>: ${escapeHtml(l.action)}
+        </div>
+      `
+      )
+      .join("");
+  }
+}
+
+brandLogo.addEventListener("click", () => {
+  logoClicks++;
+  clearTimeout(logoClickTimer);
+  logoClickTimer = setTimeout(() => { logoClicks = 0; }, 1600);
+
+  if (logoClicks >= 5) {
+    logoClicks = 0;
+    pinCodeInput.value = "";
+    pinModal.classList.add("show");
+    setTimeout(() => pinCodeInput.focus(), 50);
+  }
+});
+
+cancelPinBtn.addEventListener("click", () => pinModal.classList.remove("show"));
+
+confirmPinBtn.addEventListener("click", () => {
+  if (pinCodeInput.value.trim() === SECRET_PIN) {
+    isSecretUnlocked = true;
+    pinModal.classList.remove("show");
+    secretRoom.classList.add("open");
+    renderConfessions();
+    renderSecretRoom();
+    showToast("تم فتح الغرفة السرية");
+  } else {
+    showToast("رمز PIN غير صحيح");
+    pinCodeInput.value = "";
+  }
+});
+
+pinCodeInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") confirmPinBtn.click();
+});
+
+closeSecretBtn.addEventListener("click", () => {
+  isSecretUnlocked = false;
+  secretRoom.classList.remove("open");
+  renderConfessions();
+  showToast("تم إغلاق الغرفة السرية");
+});
+
+clearAllDataBtn.addEventListener("click", async () => {
+  sharedData = {
+    seeded: true,
+    privateChats: {},
+    moments: [],
+    confessions: [],
+    vibes: [],
+    pollVotes: { p1: 0, p2: 0, p3: 0 },
+    logs: []
+  };
+  localState.selectedPerson = null;
+  localState.selectedSecretPairKey = null;
+  saveLocalState();
+  localStorage.setItem(`${LOCAL_STORAGE_KEY}_shared`, JSON.stringify(sharedData));
+  if (db) {
+    try {
+      await remove(ref(db, DB_ROOT_PATH));
+      await set(ref(db, `${DB_ROOT_PATH}/seeded`), true);
+    } catch {}
+  }
+  renderVibes();
+  renderPoll();
+  renderDmTabsAndWindow();
+  renderMoments();
+  renderConfessions();
+  renderSecretRoom();
+  showToast("تم تصفير الرسائل والصندوق والسجل");
+});
+
+switchMemberBtn.addEventListener("click", async () => {
+  const currentIdx = MEMBERS.findIndex((m) => m.name === localState.currentUserName);
+  const nextMember = MEMBERS[(currentIdx + 1) % MEMBERS.length];
+  localState.currentUserName = nextMember.name;
+  localState.currentUserEmoji = nextMember.emoji;
+  localState.hasLoggedIn = true;
+  saveLocalState();
+  renderActiveUser();
+  renderDmTabsAndWindow();
+  renderConfessions();
+  renderLeaderboard();
+  await recordAction(`تبديل هوية الإرسال إلى: ${nextMember.name}`, nextMember.name);
+  showToast(`الاسم الآن: ${nextMember.name}`);
+});
+
+document.getElementById("tagPhotoBtn").addEventListener("click", () => {
+  selectedAttachment = "📷 صورة";
+  showToast("تم اختيار إرفاق صورة");
+});
+
+document.getElementById("tagVideoBtn").addEventListener("click", () => {
+  selectedAttachment = "🎥 فيديو";
+  showToast("تم اختيار إرفاق فيديو");
+});
+
+document.getElementById("tagStoryBtn").addEventListener("click", () => {
+  selectedAttachment = "✨ حكاية";
+  showToast("تم اختيار كتابة حكاية");
+});
+
+publishMomentBtn.addEventListener("click", async () => {
+  const text = momentInput.value.trim();
+  if (!text) return showToast("اكتب حكايتك أولاً");
+
+  const user = getActiveUser();
+  const nextMoments = [
+    {
+      id: "m-" + Date.now(),
+      author: user.name,
+      type: selectedAttachment,
+      text,
+      time: nowTime()
+    },
+    ...(sharedData.moments || [])
+  ];
+
+  momentInput.value = "";
+  selectedAttachment = "✨ حكاية";
+  await persistSharedField("moments", nextMoments);
+  renderMoments();
+  addXp(25);
+  await recordAction(`نشر لحظة (${user.name}): "${text}"`, user.name);
+  showToast("تم النشر +25 XP");
+});
+
+momentInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") publishMomentBtn.click();
+});
+
+function openFeatureModal(title, sub, bodyHtml) {
+  featureModalTitle.textContent = title;
+  featureModalSub.textContent = sub;
+  featureModalBody.innerHTML = bodyHtml;
+  featureModal.classList.add("show");
+}
+
+closeFeatureModalBtn.addEventListener("click", () => {
+  featureModal.classList.remove("show");
+});
+
+function openChallengeGame(startIdx = 0) {
+  const item = CHALLENGE_QUESTIONS[startIdx % CHALLENGE_QUESTIONS.length];
+  openFeatureModal(
+    `🔥 سؤال التحدي (${(startIdx % CHALLENGE_QUESTIONS.length) + 1}/${CHALLENGE_QUESTIONS.length})`,
+    `جاوب واكسب +${item.points} XP`,
+    `
+      <div style="font-weight:800;font-size:14px;margin-bottom:8px;">${escapeHtml(item.q)}</div>
+      ${item.options
+        .map(
+          (opt) =>
+            `<button type="button" class="choice-btn" data-ans="${escapeHtml(opt)}">${escapeHtml(opt)}</button>`
+        )
+        .join("")}
+    `
+  );
+
+  featureModalBody.querySelectorAll(".choice-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const chosen = btn.dataset.ans;
+      addXp(item.points);
+      await recordAction(`إجابة تحدي (${item.q}): "${chosen}" (+${item.points} XP)`);
+      showToast(`إجابة مسجلة +${item.points} XP`);
+      if (startIdx + 1 < CHALLENGE_QUESTIONS.length) {
+        openChallengeGame(startIdx + 1);
+      } else {
+        featureModal.classList.remove("show");
+      }
+    });
+  });
+}
+
+startChallengeBtn.addEventListener("click", () => openChallengeGame(0));
+
+function openGuessNumberGame() {
+  const secretNum = Math.floor(Math.random() * 50) + 1;
+  let attemptsLeft = 6;
+
+  openFeatureModal(
+    "🔢 لعبة تخمين الرقم السري",
+    "خمّن رقم من 1 إلى 50 خلال 6 محاولات (+40 XP)",
+    `
+      <div class="game-status-box" id="guessGameStatus">
+        المحاولات المتبقية: <strong>6</strong> · اكتب رقم بين 1 و50.
+      </div>
+      <input type="number" id="guessNumberInput" min="1" max="50" placeholder="مثال: 27">
+      <div class="modal-actions" style="justify-content:flex-start;">
+        <button type="button" class="btn" style="margin-top:0;" id="submitGuessBtn">تأكيد التخمين</button>
+        <button type="button" class="btn-ghost" id="backToGamesFromGuessBtn">قائمة الألعاب</button>
+      </div>
+    `
+  );
+
+  const guessInput = document.getElementById("guessNumberInput");
+  const statusEl = document.getElementById("guessGameStatus");
+  const submitBtn = document.getElementById("submitGuessBtn");
+
+  document.getElementById("backToGamesFromGuessBtn")?.addEventListener("click", () => openTileModal("الألعاب"));
+
+  async function handleGuess() {
+    const val = Number(guessInput.value);
+    if (!val || val < 1 || val > 50) {
+      return showToast("اكتب رقم صحيح بين 1 و50");
+    }
+
+    attemptsLeft -= 1;
+    if (val === secretNum) {
+      addXp(40);
+      await recordAction(`كسب لعبة تخمين الرقم السري (${secretNum}) (+40 XP)`);
+      statusEl.innerHTML = `🎉 مبروك! الرقم السري كان <strong>${secretNum}</strong> وكسبت <strong>+40 XP</strong>!`;
+      submitBtn.disabled = true;
+      showToast("مبروك! خمنت الرقم الصح +40 XP");
+      return;
+    }
+
+    if (attemptsLeft <= 0) {
+      await recordAction(`جرّب لعبة تخمين الرقم السري (الرقم كان ${secretNum})`);
+      statusEl.innerHTML = `😅 خلصت محاولاتك! الرقم السري كان <strong>${secretNum}</strong>.`;
+      submitBtn.disabled = true;
+      return;
+    }
+
+    const hint = val < secretNum ? "الرقم السري أكبر من كده ⬆️" : "الرقم السري أصغر من كده ⬇️";
+    statusEl.innerHTML = `${hint}<br>المحاولات المتبقية: <strong>${attemptsLeft}</strong>`;
+    guessInput.value = "";
+    guessInput.focus();
+  }
+
+  submitBtn?.addEventListener("click", handleGuess);
+  guessInput?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") handleGuess();
+  });
+}
+
+function openReflexGame() {
+  const rounds = [
+    { target: "⚡ اضغط على نبض", options: ["✨ حكاية", "⚡ اضغط على نبض", "🌙 عتاب", "📦 صندوق"] },
+    { target: "👑 نجم الشلة", options: ["👑 نجم الشلة", "🦊 ابراهيم", "🐯 أدهم", "🌸 سما"] },
+    { target: "🔥 تحدي اليوم", options: ["📷 صورة", "🎥 فيديو", "🔥 تحدي اليوم", "🎮 ألعاب"] }
+  ];
+  let idx = 0;
+  let score = 0;
+
+  function renderRound() {
+    const r = rounds[idx];
+    openFeatureModal(
+      `⚡ لعبة سرعة البديهة (${idx + 1}/${rounds.length})`,
+      "اختار الهدف الصحيح بأسرع ما يمكن (+30 XP)",
+      `
+        <div class="game-status-box">
+          المطلوب: <strong>${escapeHtml(r.target)}</strong> · نقاط الجولة: <strong>${score}/${rounds.length}</strong>
+        </div>
+        ${r.options
+          .map(
+            (opt) => `<button type="button" class="choice-btn" data-pick="${escapeHtml(opt)}">${escapeHtml(opt)}</button>`
+          )
+          .join("")}
+      `
+    );
+
+    featureModalBody.querySelectorAll("[data-pick]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        if (btn.dataset.pick === r.target) {
+          score += 1;
+          showToast("إجابة سريعة وصحيحة!");
+        } else {
+          showToast("مش ده الهدف المطلوب");
+        }
+        idx += 1;
+        if (idx < rounds.length) {
+          renderRound();
+        } else {
+          const earned = score > 0 ? 30 : 10;
+          addXp(earned);
+          await recordAction(`أنهى لعبة سرعة البديهة (${score}/${rounds.length}) (+${earned} XP)`);
+          openFeatureModal(
+            "⚡ نتيجة سرعة البديهة",
+            `حصلت على ${score} من ${rounds.length} · +${earned} XP`,
+            `
+              <div class="game-status-box">
+                تم إضافة <strong>+${earned} XP</strong> لحسابك بنجاح!
+              </div>
+              <button type="button" class="choice-btn" id="playReflexAgainBtn">العب مرة تانية</button>
+              <button type="button" class="choice-btn" id="backToGamesFromReflexBtn">الرجوع لقائمة الألعاب</button>
+            `
+          );
+          document.getElementById("playReflexAgainBtn")?.addEventListener("click", openReflexGame);
+          document.getElementById("backToGamesFromReflexBtn")?.addEventListener("click", () => openTileModal("الألعاب"));
+        }
+      });
+    });
+  }
+
+  renderRound();
+}
+
+async function runLuckyGame() {
+  const gifts = ["مفاجأة حلوة ليك النهارده ✨", "ضحكة من القلب مع أقرب صاحب ليك 😄", "خطوة جديدة موفقة في يومك 🚀"];
+  const pick = gifts[Math.floor(Math.random() * gifts.length)];
+  addXp(25);
+  await recordAction(`لعب حظ اليوم: ${pick}`);
+  showToast(`${pick} +25 XP`);
+}
+
+document.getElementById("quickGuessGameBtn")?.addEventListener("click", openGuessNumberGame);
+document.getElementById("quickReflexGameBtn")?.addEventListener("click", openReflexGame);
+document.getElementById("quickLuckyGameBtn")?.addEventListener("click", runLuckyGame);
+document.getElementById("quickMissionsBtn")?.addEventListener("click", () => openTileModal("المهام"));
+
+function openTileModal(tileName) {
+  if (tileName === "المذاكرة") {
+    featureModal.classList.remove("show");
+    document.getElementById("studySection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    studyTaskInput.focus();
+    return;
+  }
+
+  if (tileName === "الألعاب") {
+    openFeatureModal(
+      "🎮 ألعاب عالم نبض",
+      "اختار لعبة وابدأ فوراً",
+      `
+        <button type="button" class="choice-btn" id="playQuizBtn">🧠 لعبة مين يعرف التاني أكتر؟ (+35 XP)</button>
+        <button type="button" class="choice-btn" id="playGuessBtn">🔢 لعبة تخمين الرقم السري (+40 XP)</button>
+        <button type="button" class="choice-btn" id="playReflexBtn">⚡ لعبة سرعة البديهة (+30 XP)</button>
+        <button type="button" class="choice-btn" id="playLuckyBtn">🎲 حظ اليوم والمفاجأة (+25 XP)</button>
+      `
+    );
+    document.getElementById("playQuizBtn")?.addEventListener("click", () => openChallengeGame(0));
+    document.getElementById("playGuessBtn")?.addEventListener("click", openGuessNumberGame);
+    document.getElementById("playReflexBtn")?.addEventListener("click", openReflexGame);
+    document.getElementById("playLuckyBtn")?.addEventListener("click", async () => {
+      featureModal.classList.remove("show");
+      await runLuckyGame();
+    });
+    return;
+  }
+
+  if (tileName === "الغرف") {
+    const activeUser = getActiveUser();
+    openFeatureModal(
+      "💬 غرف الشلة",
+      "اختار شات خاص يوضح الطرفين",
+      MEMBERS.map(
+        (m) => `<button type="button" class="choice-btn" data-room="${escapeHtml(m.name)}">${m.emoji} شات خاص بين ${escapeHtml(activeUser.name)} و ${escapeHtml(m.name)}</button>`
+      ).join("")
+    );
+    featureModalBody.querySelectorAll("[data-room]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        featureModal.classList.remove("show");
+        selectDmTarget(btn.dataset.room, true);
+      });
+    });
+    return;
+  }
+
+  if (tileName === "المهام") {
+    openFeatureModal(
+      "🎯 مهام اليوم",
+      "نفّذ المهام وزوّد نقاطك",
+      DAILY_MISSIONS.map((mission) => {
+        const done = (localState.completedMissions || []).includes(mission.id);
+        return `
+          <div class="info-row" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+            <div>
+              <b>${escapeHtml(mission.title)}</b>
+              <div class="small" style="color:var(--gold);">+${mission.reward} XP</div>
+            </div>
+            <button type="button" class="mini-btn" data-mission-id="${mission.id}" ${done ? "disabled" : ""}>
+              ${done ? "تم ✓" : "إتمام"}
+            </button>
+          </div>
+        `;
+      }).join("")
+    );
+    featureModalBody.querySelectorAll("[data-mission-id]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const id = btn.dataset.missionId;
+        const mission = DAILY_MISSIONS.find((x) => x.id === id);
+        if (!mission || (localState.completedMissions || []).includes(id)) return;
+        localState.completedMissions = [...(localState.completedMissions || []), id];
+        saveLocalState();
+        addXp(mission.reward);
+        await recordAction(`أتم مهمة "${mission.title}" (+${mission.reward} XP)`);
+        showToast(`تم إتمام المهمة +${mission.reward} XP`);
+        openTileModal("المهام");
+      });
+    });
+    return;
+  }
+
+  openFeatureModal(
+    "🎉 فعاليات ومواعيد نبض",
+    "المواعيد القادمة للشلة",
+    EVENTS_LIST.map(
+      (ev) => `
+        <div class="info-row">
+          <b>${escapeHtml(ev.title)}</b> <span class="small" style="color:var(--cyan);">· ${escapeHtml(ev.time)}</span>
+          <div class="small" style="margin-top:4px;">${escapeHtml(ev.note)}</div>
+        </div>
+      `
+    ).join("")
+  );
+}
+
+document.querySelectorAll(".tile[data-tile]").forEach((tile) => {
+  tile.addEventListener("click", async () => {
+    const name = tile.dataset.tile;
+    await recordAction(`فتح قسم "${name}"`);
+    openTileModal(name);
+  });
+});
+
+renderActiveUser();
+renderStudyTimer();
+renderVibes();
+renderPoll();
+renderDmTabsAndWindow();
+renderXp();
+renderLeaderboard();
+renderMoments();
+renderConfessions();
+startSharedSync();
+if (!localState.hasLoggedIn) {
+  openLoginScreen();
+}
+</script>
+</body>
+</html>
