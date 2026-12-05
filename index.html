@@ -1448,9 +1448,18 @@ body {
     max-width: 100% !important;
     min-width: 0 !important;
   }
-  [class*="grid"], [class*="row"], [class*="flex"] {
+  [class*="grid"], [class*="row"] {
     grid-template-columns: 1fr !important;
+  }
+  [class*="flex"], .members-bar, .quick-replies {
     flex-wrap: wrap !important;
+    max-width: none !important;
+  }
+  button {
+    max-width: none !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
  body {
     font-size: 12px !important;
   }
