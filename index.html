@@ -1599,6 +1599,210 @@ input, textarea, select {
     padding: 19px !important;
   }
 }
+/* ===== NABD PREMIUM HERO ===== */
+
+.hero-premium {
+  position: relative;
+  min-height: 340px;
+  padding: 45px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  overflow: hidden;
+  border: 1px solid rgba(168,85,247,.35) !important;
+  border-radius: 30px !important;
+  background:
+    radial-gradient(circle at 85% 50%, rgba(124,58,237,.28), transparent 35%),
+    linear-gradient(120deg,#111020,#19152d 55%,#101a29) !important;
+  box-shadow: 0 20px 65px rgba(0,0,0,.35);
+}
+
+.hero-premium::before {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  border: 1px solid rgba(168,85,247,.13);
+  right: 12%;
+  top: -170px;
+  box-shadow: 0 0 80px rgba(168,85,247,.12);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 570px;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 15px;
+  border-radius: 30px;
+  background: rgba(168,85,247,.13);
+  color: #d7b5ff;
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  background: #43e6bd;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #43e6bd;
+}
+
+.hero-premium .welcome {
+  color: #bda0ff;
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.hero-premium h1 {
+  font-size: clamp(28px,4vw,43px) !important;
+  line-height: 1.5;
+  font-weight: 900;
+  color: white;
+}
+
+.hero-premium h1 span {
+  display: block;
+  background: linear-gradient(90deg,#c084fc,#67e8f9);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero-premium p {
+  color: #b8b5cc;
+  line-height: 2;
+  font-size: 15px;
+  margin-top: 12px;
+}
+
+.hero-signature {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #85819d;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 30px;
+}
+
+.signature-line {
+  width: 35px;
+  height: 2px;
+  background: #b26cff;
+}
+
+.hero-visual {
+  width: 240px;
+  height: 240px;
+  flex-shrink: 0;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.hero-core {
+  width: 135px;
+  height: 135px;
+  border-radius: 35px;
+  transform: rotate(-10deg);
+  background: linear-gradient(145deg,#9b5cff,#39216f);
+  border: 1px solid rgba(255,255,255,.25);
+  box-shadow: 0 0 60px rgba(155,92,255,.4);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  animation: nabdFloat 4s ease-in-out infinite;
+}
+
+.core-icon {
+  color: white;
+  font-size: 65px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.hero-ecg {
+  width: 85px;
+  overflow: visible;
+}
+
+.hero-ecg polyline {
+  fill: none;
+  stroke: #8fffea;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 5px #8fffea);
+}
+
+.orbit {
+  position: absolute;
+  border: 1px solid rgba(192,132,252,.3);
+  border-radius: 50%;
+  transform: rotate(-25deg);
+}
+
+.orbit-one {
+  width: 195px;
+  height: 85px;
+}
+
+.orbit-two {
+  width: 225px;
+  height: 120px;
+  transform: rotate(55deg);
+}
+
+.floating-symbol {
+  position: absolute;
+  color: #d9b4ff;
+  font-size: 27px;
+  text-shadow: 0 0 15px #a855f7;
+  animation: nabdFloat 3s ease-in-out infinite;
+}
+
+.symbol-one { top: 20px; right: 25px; }
+.symbol-two { bottom: 25px; left: 20px; }
+.symbol-three { top: 45%; left: 0; }
+
+@keyframes nabdFloat {
+  0%,100% { transform: translateY(0) rotate(-10deg); }
+  50% { transform: translateY(-12px) rotate(-5deg); }
+}
+
+@media(max-width:650px) {
+  .hero-premium {
+    padding: 25px 20px !important;
+    min-height: 0;
+  }
+
+  .hero-visual {
+    width: 115px;
+    height: 150px;
+  }
+
+  .hero-core {
+    width: 85px;
+    height: 85px;
+    border-radius: 23px;
+  }
+
+  .core-icon { font-size: 42px; }
+  .hero-ecg { width: 55px; }
+  .orbit-one { width: 115px; height: 55px; }
+  .orbit-two { width: 125px; height: 70px; }
+  .floating-symbol { font-size: 18px; }
+}
 </style>
 </head>
 
