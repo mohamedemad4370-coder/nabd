@@ -1632,14 +1632,15 @@ input, textarea, select {
   justify-content: space-between;
   gap: 30px;
   overflow: hidden;
-  border: 1px solid rgba(168,85,247,.35) !important;
+  border: 1px solid rgba(53, 230, 207, 0.35) !important;
   border-radius: 30px !important;
   background:
-    radial-gradient(circle at 85% 50%, rgba(124,58,237,.28), transparent 35%),
-    linear-gradient(120deg,#111020,#19152d 55%,#101a29) !important;
-  box-shadow: 0 20px 65px rgba(0,0,0,.35);
+    radial-gradient(circle at 85% 50%, rgba(53, 230, 207, 0.20), transparent 35%),
+    radial-gradient(circle at 10% 20%, rgba(22, 169, 149, 0.15), transparent 35%),
+    linear-gradient(120deg, #071b22, #10343d 55%, #081e28) !important;
+  box-shadow: 0 20px 65px rgba(0, 0, 0, 0.35),
+              0 0 35px rgba(53, 230, 207, 0.08);
 }
-
 .hero-premium::before {
   content: "";
   position: absolute;
