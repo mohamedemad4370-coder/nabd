@@ -1472,6 +1472,133 @@ body {
   } 
   }
 }
+  /* ===== NABD NEW DESIGN ===== */
+
+:root {
+  --bg: #090914;
+  --surface: #151527;
+  --surface2: #20203a;
+  --text: #ffffff;
+  --muted: #aaaac4;
+  --red: #a855f7;
+  --cyan: #38d9d6;
+  --gold: #ffd36a;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(124,58,237,.20), transparent 40%),
+    radial-gradient(ellipse at 90% 20%, rgba(56,217,214,.10), transparent 35%),
+    #090914 !important;
+  color: var(--text);
+}
+
+.wrap {
+  max-width: 1250px;
+  margin: auto;
+  padding: 20px;
+}
+
+.top {
+  background: rgba(21,21,39,.88);
+  border: 1px solid rgba(168,85,247,.25);
+  border-radius: 22px;
+  padding: 18px 22px;
+  margin-bottom: 25px;
+  box-shadow: 0 10px 35px rgba(0,0,0,.25);
+  backdrop-filter: blur(15px);
+}
+
+.brand {
+  font-size: 32px !important;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.pulse {
+  filter: drop-shadow(0 0 9px #a855f7);
+}
+
+.heartbeat {
+  animation: heartbeatGlow 1.3s infinite ease-in-out;
+}
+
+@keyframes heartbeatGlow {
+  0%,100% { filter: drop-shadow(0 0 2px #a855f7); }
+  50% { filter: drop-shadow(0 0 12px #a855f7); }
+}
+
+.tag {
+  color: #aaaac4;
+}
+
+.pill, .mini-btn, .avatar-mini {
+  border-radius: 14px;
+}
+
+.mini-btn {
+  background: #25213d;
+  border: 1px solid rgba(168,85,247,.35);
+  color: white;
+  padding: 10px 14px;
+}
+
+.mini-btn:hover {
+  background: #7136bd;
+}
+
+.card, .hero, .vibe-strip, .tile {
+  border: 1px solid rgba(168,85,247,.18);
+  border-radius: 22px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.18);
+}
+
+.card {
+  background: linear-gradient(145deg,#19192e,#111120);
+}
+
+.hero {
+  background:
+    radial-gradient(circle at 90% 10%,rgba(168,85,247,.22),transparent 45%),
+    linear-gradient(135deg,#1d1935,#121222) !important;
+  padding: 28px !important;
+}
+
+.vibe-strip {
+  background: #17172a;
+  padding: 16px;
+}
+
+button {
+  transition: .2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+input, textarea, select {
+  border-radius: 12px !important;
+}
+
+@media (max-width: 650px) {
+  .wrap {
+    padding: 10px;
+  }
+
+  .top {
+    padding: 14px;
+    border-radius: 17px;
+  }
+
+  .brand {
+    font-size: 26px !important;
+  }
+
+  .hero {
+    padding: 19px !important;
+  }
+}
 </style>
 </head>
 
