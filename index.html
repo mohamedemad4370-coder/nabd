@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>نبض | عالم الستة</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
- 
+
 <style>
 :root {
   --bg: #080b14;
@@ -23,9 +23,15 @@
   --wa-other: #202c33;
   --secret-border: rgba(168, 85, 247, 0.35);
 }
-* { box-sizing: border-box; }
 
- html { scroll-behavior: smooth; scroll-padding-top: 105px; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 105px;
+}
 
 body {
   margin: 0;
@@ -69,7 +75,7 @@ body {
   user-select: none;
   letter-spacing: -0.5px;
 }
- 
+
 .pulse {
   width: 54px;
   height: 36px;
@@ -106,7 +112,7 @@ body {
   85% { stroke-dashoffset: 0; opacity: 0.85; }
   100% { stroke-dashoffset: -130; opacity: 0.25; }
 }
- 
+
 .tag {
   color: var(--muted);
   font-size: 13px;
@@ -155,21 +161,7 @@ body {
   box-shadow: 0 6px 20px rgba(168, 85, 247, 0.35);
 }
 
-.login-screen {
-  position: fixed;
-  inset: 0;
-  z-index: 120;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-  background:
-    radial-gradient(circle at 50% 18%, rgba(255, 69, 109, 0.18), transparent 45%),
-    rgba(6, 10, 19, 0.94);
-  backdrop-filter: blur(10px);
-}
-
- .nabd-nav {
+.nabd-nav {
   position: sticky;
   top: 10px;
   z-index: 60;
@@ -192,9 +184,9 @@ body {
   scrollbar-width: none;
 }
 
- .nabd-nav::-webkit-scrollbar { display: none; }
+.nabd-nav::-webkit-scrollbar { display: none; }
 
- .nabd-nav .nav-link {
+.nabd-nav .nav-link {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
@@ -213,7 +205,7 @@ body {
   transition: transform 0.2s ease, color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
- .nabd-nav .nav-link:hover {
+.nabd-nav .nav-link:hover {
   transform: translateY(-2px);
   color: #8cece2;
   background: rgba(255, 255, 255, 0.075);
@@ -226,7 +218,7 @@ body {
   box-shadow: 0 3px 0 rgba(12, 69, 72, 0.38), 0 0 14px rgba(85, 223, 208, 0.22);
 }
 
- .login-screen {
+.login-screen {
   position: fixed;
   inset: 0;
   z-index: 120;
@@ -239,7 +231,7 @@ body {
     rgba(6, 10, 19, 0.94);
   backdrop-filter: blur(10px);
 }
- 
+
 .login-screen.show {
   display: flex;
 }
@@ -303,7 +295,7 @@ body {
 }
 
 .preset-chip.selected {
-  background: linear-gradient(135deg, rgba(82, 224, 208, 0.24), rgba(255, 69, 109, 0.2));
+  background: linear-gradient(135deg, rgba(82, 224, 208, 0.24), rgba(168, 85, 247, 0.25));
   border-color: var(--cyan);
   color: #fff;
 }
@@ -363,7 +355,7 @@ body {
   font-size: 15px;
   font-weight: 900;
   cursor: pointer;
-  box-shadow: 0 10px 28px rgba(255, 69, 109, 0.35);
+  box-shadow: 0 10px 28px rgba(168, 85, 247, 0.35);
 }
 
 .hero-premium {
@@ -383,9 +375,9 @@ body {
   box-shadow: 0 25px 75px rgba(0, 0, 0, 0.32), inset 0 1px rgba(255, 255, 255, 0.05);
 }
 
- .hero-content { position: relative; z-index: 2; max-width: 580px; }
+.hero-content { position: relative; z-index: 2; max-width: 580px; }
 
- .hero-eyebrow {
+.hero-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 9px;
@@ -397,7 +389,7 @@ body {
   margin-bottom: 16px;
 }
 
- .live-dot {
+.live-dot {
   width: 8px;
   height: 8px;
   background: #c084fc;
@@ -405,7 +397,12 @@ body {
   box-shadow: 0 0 14px #a855f7;
 }
 
- hero-premium .welcome { color: #c4b5fd; font-size: 16px; margin-bottom: 10px; font-weight: 700; }
+.hero-premium .welcome {
+  color: #c4b5fd;
+  font-size: 16px;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
 
 .hero-premium h1 {
   font-size: clamp(28px, 4vw, 42px);
@@ -423,7 +420,7 @@ body {
   color: transparent;
 }
 
- .hero-premium p {
+.hero-premium p {
   color: #b8b5cc;
   line-height: 1.9;
   font-size: 15px;
@@ -439,7 +436,8 @@ body {
   letter-spacing: 3px;
   margin-top: 24px;
 }
- .signature-line { width: 35px; height: 2px; background: #b26cff; }
+
+.signature-line { width: 35px; height: 2px; background: #b26cff; }
 
 .hero-visual {
   width: 220px;
@@ -450,7 +448,7 @@ body {
   place-items: center;
 }
 
- .hero-core {
+.hero-core {
   width: 128px;
   height: 128px;
   border-radius: 34px;
@@ -464,7 +462,7 @@ body {
   align-items: center;
   animation: nabdFloat 4s ease-in-out infinite;
 }
- 
+
 .core-icon { color: #fff; font-size: 60px; font-weight: 900; line-height: 1; }
 
 .hero-ecg { width: 82px; overflow: visible; }
@@ -488,7 +486,7 @@ body {
 .orbit-one { width: 185px; height: 82px; }
 .orbit-two { width: 215px; height: 115px; transform: rotate(55deg); }
 
- .floating-symbol {
+.floating-symbol {
   position: absolute;
   color: #e9d5ff;
   font-size: 25px;
@@ -505,71 +503,105 @@ body {
   50% { transform: translateY(-10px) rotate(-5deg); }
 }
 
- .floating-symbol {
-  position: absolute;
-  color: #e9d5ff;
-  font-size: 25px;
-  text-shadow: 0 0 18px #a855f7;
-  animation: nabdFloat 3s ease-in-out infinite;
-}
-
-.symbol-one { top: 18px; right: 22px; }
-.symbol-two { bottom: 22px; left: 18px; }
-.symbol-three { top: 45%; left: 0; }
-
- @keyframes nabdFloat {
-  0%, 100% { transform: translateY(0) rotate(-10deg); }
-  50% { transf
-.section-head {
+.nabd-live-stage {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 14px;
-  gap: 10px;
-  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 26px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(24, 34, 58, 0.92), rgba(14, 24, 42, 0.96));
+  border: 1px solid rgba(82, 224, 208, 0.24);
+  margin-bottom: 18px;
 }
 
-.section-head h2 { font-size: 18px; margin: 0; }
-.small { color: var(--muted); font-size: 12px; }
-
-.members {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-.member {
-  background: #17243a;
-  border: 1px solid rgba(190, 170, 255, 0.15);
-  border-radius: 17px;
-  padding: 14px 8px;
-  text-align: center;
-  cursor: pointer;
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.member:hover { transform: translateY(-3px); border-color: rgba(192, 132, 252, 0.5); }
-
-.face {
-  width: 52px;
-  height: 52px;
-  margin: 0 auto 8px;
-  border-radius: 18px;
+.nabd-live-visual {
+  position: relative;
+  width: 84px;
+  height: 84px;
   display: grid;
   place-items: center;
-  font-size: 26px;
-  background: linear-gradient(135deg, #405f9f, #8c63a9);
+  flex-shrink: 0;
 }
 
-.member:nth-child(2) .face { background: linear-gradient(135deg, #d17b65, #8b4d78); }
-.member:nth-child(3) .face { background: linear-gradient(135deg, #288e88, #4c71ae); }
-.member:nth-child(4) .face { background: linear-gradient(135deg, #bb8b35, #a9536d); }
-.member:nth-child(5) .face { background: linear-gradient(135deg, #b85d8d, #d08b55); }
-.member:nth-child(6) .face { background: linear-gradient(135deg, #7955b7, #4d72b0); }
+.nabd-live-avatar-ring {
+  width: 68px;
+  height: 68px;
+  border-radius: 22px;
+  padding: 2px;
+  background: linear-gradient(135deg, var(--cyan), var(--red));
+}
 
-.member b { font-size: 13.5px; display: block; }
-.member span { font-size: 11px; color: var(--gold); }
+.nabd-live-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  background: #10192d;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+}
 
- .vibe-strip {
+.nabd-live-spark {
+  position: absolute;
+  color: var(--gold);
+  font-size: 14px;
+}
+
+.nabd-live-spark.a { top: 2px; right: 4px; }
+.nabd-live-spark.b { bottom: 2px; left: 4px; color: var(--cyan); }
+
+.nabd-live-content { flex: 1; }
+.nabd-live-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+
+.nabd-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(251, 113, 133, 0.16);
+  color: #fda4af;
+  border: 1px solid rgba(251, 113, 133, 0.35);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.nabd-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fb7185;
+}
+
+.nabd-live-viewers { font-size: 12px; color: var(--muted); }
+.nabd-live-content h2 { margin: 0 0 4px; font-size: 20px; }
+.nabd-live-content p { margin: 0; color: var(--muted); font-size: 13px; }
+
+.nabd-live-actions { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+
+.nabd-live-join {
+  border: 0;
+  border-radius: 12px;
+  padding: 9px 16px;
+  background: linear-gradient(90deg, var(--cyan), #38bdf8);
+  color: #061422;
+  font-family: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.nabd-live-more {
+  border: 1px solid #2b3e5e;
+  border-radius: 12px;
+  padding: 8px 12px;
+  background: #17243a;
+  color: var(--text);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.vibe-strip {
   margin-top: 16px;
   background: rgba(17, 27, 48, 0.9);
   border: 1px solid #283956;
@@ -700,7 +732,7 @@ body {
 
 .member {
   background: #17243a;
-  border: 1px solid #2a3b58;
+  border: 1px solid rgba(190, 170, 255, 0.15);
   border-radius: 17px;
   padding: 14px 8px;
   text-align: center;
@@ -1130,14 +1162,6 @@ body {
   transform: scale(0.97);
 }
 
-.btn:active {
-  transform: scale(0.97);
-}
-.btn:hover {
-  filter: brightness(1.1);
-  transform: translateY(-1px);
-}
-
 .btn-ghost {
   border: 1px solid #30425f;
   background: #17243a;
@@ -1421,7 +1445,7 @@ body {
   border-radius: 24px;
   padding: 22px;
   background:
-    radial-gradient(circle at 12% 0%, rgba(255, 69, 109, 0.14), transparent 42%),
+    radial-gradient(circle at 12% 0%, rgba(168, 85, 247, 0.16), transparent 42%),
     linear-gradient(155deg, #16182e, #0c1222);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
 }
@@ -1654,788 +1678,60 @@ body {
   transform: translateY(0);
 }
 
-@media(max-width:800px) {
-  .grid, .secret-grid { grid-template-columns: 1fr; }
-  .hero { padding: 22px; }
-  .hero-art { font-size: 55px; }
-  .members { grid-template-columns: repeat(3, 1fr); }
-  .bubble-row { max-width: 92%; }
+body.nabd-tabbed-mode [data-tab-view] {
+  display: none;
 }
 
-@media(max-width:480px) {
-  .wrap { padding: 14px; }
-  .top { align-items: flex-start; }
-  .brand { font-size: 25px; }
-  .pill { display: none; }
-  .members { grid-template-columns: repeat(2, 1fr); }
-  .login-presets { grid-template-columns: repeat(2, 1fr); }
-  .secret-stats { grid-template-columns: 1fr; }
-  .hero-art { display: none; }
-  .hero h1 { font-size: 27px; }
-}
-  @media (max-width: 768px) {
-  html, body {
-    width: 100% !important;
-    max-width: 100vw !important;
-    overflow-x: hidden !important;
-    padding: 8px !important;
-    margin: 0 !important;
-  }
-  * {
-    box-sizing: border-box !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-  }
-  [class*="grid"], [class*="row"], [class*="flex"] {
-    grid-template-columns: 1fr !important;
-    flex-wrap: wrap !important;
-  }
-@media (max-width: 768px) {
-  html, body {
-    width: 100% !important;
-    max-width: 100vw !important;
-    overflow-x: hidden !important;
-    padding: 8px !important;
-    margin: 0 !important;
-  }
-  * {
-    box-sizing: border-box !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-  }
-  [class*="grid"], [class*="row"] {
-    grid-template-columns: 1fr !important;
-  }
-  [class*="flex"], .members-bar, .quick-replies {
-    flex-wrap: wrap !important;
-    max-width: none !important;
-  }
-  button {
-    max-width: none !important;
-    white-space: nowrap !important;
-    flex-shrink: 0 !important;
-  }
- body {
-    font-size: 12px !important;
-  }
-  h1, h2, h3 {
-    font-size: 1.15rem !important;
-  }
-  button, input, select, textarea {
-    font-size: 12px !important;
-    padding: 6px 10px !important;
-  } 
-  }
-}
-  /* ===== NABD NEW DESIGN ===== */
-
-:root {
-  --bg: #090914;
-  --surface: #151527;
-  --surface2: #20203a;
-  --text: #ffffff;
-  --muted: #aaaac4;
-  --red: #a855f7;
-  --cyan: #38d9d6;
-  --gold: #ffd36a;
-}
-
-body {
-  background:
-    radial-gradient(ellipse at 10% 0%, rgba(124,58,237,.20), transparent 40%),
-    radial-gradient(ellipse at 90% 20%, rgba(56,217,214,.10), transparent 35%),
-    #090914 !important;
-  color: var(--text);
-}
-
-.wrap {
-  max-width: 1250px;
-  margin: auto;
-  padding: 20px;
-}
-
-.top {
-  background: rgba(21,21,39,.88);
-  border: 1px solid rgba(168,85,247,.25);
-  border-radius: 22px;
-  padding: 18px 22px;
-  margin-bottom: 25px;
-  box-shadow: 0 10px 35px rgba(0,0,0,.25);
-  backdrop-filter: blur(15px);
-}
-
-.brand {
-  font-size: 32px !important;
-  font-weight: 900;
-  letter-spacing: 1px;
-}
-
-.pulse {
-  filter: drop-shadow(0 0 9px #a855f7);
-}
-
-.heartbeat {
-  animation: heartbeatGlow 1.3s infinite ease-in-out;
-}
-
-@keyframes heartbeatGlow {
-  0%,100% { filter: drop-shadow(0 0 2px #a855f7); }
-  50% { filter: drop-shadow(0 0 12px #a855f7); }
-}
-
-.tag {
-  color: #aaaac4;
-}
-
-.pill, .mini-btn, .avatar-mini {
-  border-radius: 14px;
-}
-
-.mini-btn {
-  background: #25213d;
-  border: 1px solid rgba(168,85,247,.35);
-  color: white;
-  padding: 10px 14px;
-}
-
-.mini-btn:hover {
-  background: #7136bd;
-}
-
-.card, .hero, .vibe-strip, .tile {
-  border: 1px solid rgba(168,85,247,.18);
-  border-radius: 22px;
-  box-shadow: 0 12px 30px rgba(0,0,0,.18);
-}
-
-.card {
-  background: linear-gradient(145deg,#19192e,#111120);
-}
-
-.hero {
-  background:
-    radial-gradient(circle at 90% 10%,rgba(168,85,247,.22),transparent 45%),
-    linear-gradient(135deg,#1d1935,#121222) !important;
-  padding: 28px !important;
-}
-
-.vibe-strip {
-  background: #17172a;
-  padding: 16px;
-}
-
-button {
-  transition: .2s ease;
-}
-
-button:hover {
-  transform: translateY(-2px);
-}
-
-input, textarea, select {
-  border-radius: 12px !important;
-}
-
-@media (max-width: 650px) {
-  .wrap {
-    padding: 10px;
-  }
-
-  .top {
-    padding: 14px;
-    border-radius: 17px;
-  }
-
-  .brand {
-    font-size: 26px !important;
-  }
-
-  .hero {
-    padding: 19px !important;
-  }
-}
-/* ===== NABD PREMIUM HERO ===== */
-
-.hero-premium {
-  position: relative;
-  min-height: 340px;
-  padding: 45px !important;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 30px;
-  overflow: hidden;
-  border: 1px solid rgba(53, 230, 207, 0.35) !important;
-  border-radius: 30px !important;
-  background:
-    radial-gradient(circle at 85% 50%, rgba(53, 230, 207, 0.20), transparent 35%),
-    radial-gradient(circle at 10% 20%, rgba(22, 169, 149, 0.15), transparent 35%),
-    linear-gradient(120deg, #071b22, #10343d 55%, #081e28) !important;
-  box-shadow: 0 20px 65px rgba(0, 0, 0, 0.35),
-              0 0 35px rgba(53, 230, 207, 0.08);
-}
-.hero-premium::before {
-  content: "";
-  position: absolute;
-  width: 350px;
-  height: 350px;
-  border-radius: 50%;
-  border: 1px solid rgba(168,85,247,.13);
-  right: 12%;
-  top: -170px;
-  box-shadow: 0 0 80px rgba(168,85,247,.12);
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  max-width: 570px;
-}
-
-.hero-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 9px 15px;
-  border-radius: 30px;
-  background: rgba(168,85,247,.13);
-  color: #d7b5ff;
-  font-size: 13px;
-  margin-bottom: 22px;
-}
-
-.live-dot {
-  width: 8px;
-  height: 8px;
-  background: #43e6bd;
-  border-radius: 50%;
-  box-shadow: 0 0 12px #43e6bd;
-}
-
-.hero-premium .welcome {
-  color: #bda0ff;
-  font-size: 17px;
-  margin-bottom: 12px;
-}
-
-.hero-premium h1 {
-  font-size: clamp(28px,4vw,43px) !important;
-  line-height: 1.5;
-  font-weight: 900;
-  color: white;
-}
-
-.hero-premium h1 span {
+body.nabd-tabbed-mode [data-tab-view].tab-visible {
   display: block;
-  color: #35e6cf;
-  background: none;
-  -webkit-text-fill-color: #35e6cf;
-  text-shadow: 0 0 22px rgba(53, 230, 207, 0.25);
+  animation: tabFadeIn 0.24s ease;
 }
 
-.hero-premium p {
-  color: #b8b5cc;
-  line-height: 2;
-  font-size: 15px;
-  margin-top: 12px;
+body.nabd-tabbed-mode .grid.single-col-view {
+  grid-template-columns: 1fr;
 }
 
-.hero-signature {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #85819d;
-  font-size: 10px;
-  letter-spacing: 3px;
-  margin-top: 30px;
+body.nabd-tabbed-mode .grid.hide-main main,
+body.nabd-tabbed-mode .grid.hide-aside aside {
+  display: none;
 }
 
-.signature-line {
-  width: 35px;
-  height: 2px;
-  background: #35e6cf;
+@keyframes tabFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-.hero-visual {
-  width: 240px;
-  height: 240px;
-  flex-shrink: 0;
-  position: relative;
-  display: grid;
-  place-items: center;
-}
-
-.hero-core {
-  width: 135px;
-  height: 135px;
-  border-radius: 35px;
-  transform: rotate(-10deg);
-  background: linear-gradient(145deg, #35e6cf, #126b70);
-  border: 1px solid rgba(255,255,255,.25);
-  box-shadow: 0 0 60px rgba(53,230,207,.3);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  animation: nabdFloat 4s ease-in-out infinite;
-}
-
-.core-icon {
-  color: white;
-  font-size: 65px;
-  font-weight: 900;
-  line-height: 1;
-}
-
-.hero-ecg {
-  width: 85px;
-  overflow: visible;
-}
-
-.hero-ecg polyline {
-  fill: none;
-  stroke: #8fffea;
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 0 5px #8fffea);
-}
-
-.orbit {
-  position: absolute;
-  border: 1px solid rgba(53,230,207,.3);
-  border-radius: 50%;
-  transform: rotate(-25deg);
-}
-.orbit-one {
-  width: 195px;
-  height: 85px;
-}
-
-.orbit-two {
-  width: 225px;
-  height: 120px;
-  transform: rotate(55deg);
-}
-
-.floating-symbol {
-  position: absolute;
-  color: #d9b4ff;
-  font-size: 27px;
-  text-shadow: 0 0 15px #a855f7;
-  animation: nabdFloat 3s ease-in-out infinite;
-}
-
-.symbol-one { top: 20px; right: 25px; }
-.symbol-two { bottom: 25px; left: 20px; }
-.symbol-three { top: 45%; left: 0; }
-
-@keyframes nabdFloat {
-  0%,100% { transform: translateY(0) rotate(-10deg); }
-  50% { transform: translateY(-12px) rotate(-5deg); }
-}
-
-@media(max-width:650px) {
-  .hero-premium {
-    padding: 25px 20px !important;
-    min-height: 0;
-  }
-
-  .hero-visual {
-    width: 115px;
-    height: 150px;
-  }
-
-  .hero-core {
-    width: 85px;
-    height: 85px;
-    border-radius: 23px;
-  }
-
+@media (max-width: 800px) {
+  .grid, .secret-grid, .nabd-live-stage { grid-template-columns: 1fr; }
+  .nabd-live-stage { flex-direction: column; align-items: flex-start; }
+  .hero-premium { padding: 24px 20px; min-height: 0; }
+  .hero-visual { width: 120px; height: 150px; }
+  .hero-core { width: 85px; height: 85px; border-radius: 23px; }
   .core-icon { font-size: 42px; }
   .hero-ecg { width: 55px; }
   .orbit-one { width: 115px; height: 55px; }
   .orbit-two { width: 125px; height: 70px; }
   .floating-symbol { font-size: 18px; }
-}
-  /* ===== NABD GLASS NAVIGATION ===== */
-
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  justify-content: space-between;
-
-  gap: 16px;
-  padding: 13px 22px;
-
-  background: rgba(7, 19, 24, 0.42);
-  backdrop-filter: blur(28px) saturate(170%);
-  -webkit-backdrop-filter: blur(28px) saturate(170%);
-
-  border-bottom: 1px solid rgba(255,255,255,.09);
-  box-shadow: 0 10px 35px rgba(0,0,0,.13);
+  .members { grid-template-columns: repeat(3, 1fr); }
+  #privateChatSection .bubble-row { max-width: 92%; }
 }
 
-/* الشريط الزجاجي */
-.nav-pills {
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-
-  padding: 7px;
-  max-width: 100%;
-  overflow-x: auto;
-  scrollbar-width: none;
-
-  background: rgba(255,255,255,.055);
-  border: 1px solid rgba(255,255,255,.13);
-  border-radius: 19px;
-
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.08),
-    0 8px 25px rgba(0,0,0,.12);
+@media (max-width: 480px) {
+  .wrap { padding: 12px 12px 44px; }
+  .top { align-items: flex-start; padding: 12px; }
+  .brand { font-size: 25px; }
+  .pill { display: none; }
+  .members { grid-template-columns: repeat(2, 1fr); }
+  .login-presets { grid-template-columns: repeat(2, 1fr); }
+  .secret-stats { grid-template-columns: 1fr; }
+  .hero-premium h1 { font-size: 27px; }
 }
 
-.nav-pills::-webkit-scrollbar {
-  display: none;
-}
-
-/* الأزرار */
-.nav-btn {
-  flex: 0 0 auto;
-  white-space: nowrap;
-
-  padding: 9px 14px;
-  border-radius: 13px;
-
-  color: rgba(235,255,255,.78);
-  background: transparent;
-  border: 1px solid transparent;
-
-  transition: all .22s ease;
-}
-
-.nav-btn:hover {
-  color: white;
-  background: rgba(255,255,255,.09);
-  border-color: rgba(255,255,255,.12);
-  transform: translateY(-2px);
-}
-
-/* الزر المختار بتأثير ثلاثي الأبعاد */
-.nav-btn.active {
-  color: #052322;
-
-  background: linear-gradient(
-    145deg,
-    #83fff0,
-    #35d9ca
-  );
-
-  border: 1px solid rgba(255,255,255,.55);
-
-  box-shadow:
-    0 5px 0 #159d96,
-    0 9px 20px rgba(53,217,202,.25),
-    inset 0 1px 2px rgba(255,255,255,.8);
-
-  transform: translateY(-3px);
-}
-
-/* للموبايل */
-@media (max-width: 900px) {
-  .topbar {
-    flex-wrap: wrap;
-    padding: 10px;
-  }
-
-  .nav-pills {
-    order: 3;
-    width: 100%;
-    justify-content: flex-start;
-  }
-}
-       /* =====================================
-   NABD PREMIUM REDESIGN
-   تصميم جديد بدون تغيير وظائف الموقع
-===================================== */
-
-:root {
-  --bg: #080f1b;
-  --surface: #101d2d;
-  --surface2: #17283b;
-  --text: #f4fbff;
-  --muted: #9aafbd;
-  --red: #20d6bd;
-  --cyan: #42ead5;
-  --gold: #ffd477;
-
-  --wa-mine: #10483f;
-  --wa-mine-border: #1c796b;
-  --wa-other: #17283b;
-}
-
-/* الخلفية */
-body {
-  background:
-    radial-gradient(ellipse at 85% 0%, rgba(32,214,189,.13), transparent 35%),
-    radial-gradient(ellipse at 5% 80%, rgba(35,130,160,.12), transparent 40%),
-    #080f1b !important;
-  color: var(--text);
-}
-
-/* الحاوية */
-.wrap {
-  max-width: 1250px;
-  padding: 24px;
-}
-
-/* الشعار */
-.brand {
-  gap: 14px;
-  font-size: 35px;
-  letter-spacing: -1px;
-}
-
-.pulse {
-  width: 62px;
-  height: 43px;
-  border-radius: 15px;
-  background: linear-gradient(135deg,#103b3b,#102538);
-  border: 1px solid rgba(66,234,213,.55);
-  box-shadow: 0 0 25px rgba(32,214,189,.2);
-}
-
-.heartbeat polyline {
-  filter: drop-shadow(0 0 7px rgba(66,234,213,.9));
-}
-
-/* الأزرار */
-.btn,
-.login-enter-btn {
-  background: linear-gradient(110deg,#16bda9,#38e6cf) !important;
-  color: #041a1b !important;
-  box-shadow: 0 8px 25px rgba(32,214,189,.2);
-  border-radius: 13px;
-  transition: .25s ease;
-}
-
-.btn:hover,
-.login-enter-btn:hover {
-  transform: translateY(-3px);
-  filter: brightness(1.12);
-}
-
-.mini-btn {
-  background: rgba(32,214,189,.09);
-  color: var(--cyan);
-  border-color: rgba(32,214,189,.35);
-}
-
-/* البطاقات */
-.card {
-  background: linear-gradient(145deg,#122337,#0d1928);
-  border: 1px solid rgba(125,190,205,.13);
-  border-radius: 23px;
-  box-shadow: 0 12px 35px rgba(0,0,0,.15);
-  transition: border-color .25s, transform .25s;
-}
-
-.card:hover {
-  border-color: rgba(66,234,213,.3);
-}
-
-.section-head h2 {
-  font-size: 19px;
-  font-weight: 900;
-}
-
-/* الواجهة الرئيسية */
-.hero {
-  border: 1px solid rgba(66,234,213,.25);
-  border-radius: 30px;
-  background:
-    radial-gradient(circle at 80% 40%,rgba(32,214,189,.16),transparent 35%),
-    linear-gradient(120deg,#132b3b,#101a2c 70%,#142b38);
-  box-shadow: 0 20px 60px rgba(0,0,0,.22);
-  padding: 35px;
-}
-
-.hero h1 {
-  line-height: 1.5;
-  letter-spacing: -.7px;
-}
-
-.hero p {
-  color: #b5cbd4;
-}
-
-/* الترحيب */
-.hero .welcome {
-  color: var(--cyan);
-  font-size: 15px;
-  font-weight: 800;
-}
-
-/* شريط الحالة */
-.vibe-strip {
-  background: rgba(16,29,45,.9);
-  border: 1px solid rgba(66,234,213,.18);
-  border-radius: 22px;
-  box-shadow: 0 10px 30px rgba(0,0,0,.12);
-}
-
-.vibe-chip.active {
-  background: linear-gradient(100deg,#16bda9,#42ead5);
-  color: #041a1b;
-}
-
-/* الأعضاء */
-.member {
-  background: linear-gradient(145deg,#1a3044,#132337);
-  border: 1px solid rgba(140,190,205,.13);
-  border-radius: 20px;
-  transition: .25s ease;
-}
-
-.member:hover {
-  transform: translateY(-5px);
-  border-color: var(--cyan);
-  box-shadow: 0 12px 25px rgba(32,214,189,.1);
-}
-
-.face {
-  border-radius: 19px;
-  box-shadow: 0 7px 18px rgba(0,0,0,.2);
-}
-
-/* المحادثات */
-.chat-window {
-  background: #091522;
-  border: 1px solid rgba(66,234,213,.13);
-  border-radius: 20px;
-}
-
-.bubble {
-  border-radius: 16px;
-  padding: 10px 14px;
-}
-
-.bubble-row.mine .bubble {
-  background: #10483f;
-  border-color: #1c796b;
-}
-
-.bubble-row.other .bubble {
-  background: #17283b;
-  border-color: #263d50;
-}
-
-.chat-send-btn {
-  background: linear-gradient(100deg,#16bda9,#42ead5);
-  color: #041a1b;
-  border-radius: 20px;
-}
-
-/* حقول الكتابة */
-input,
-textarea,
-select {
-  transition: border-color .2s, box-shadow .2s;
-}
-
-input:focus,
-textarea:focus,
-select:focus {
-  border-color: var(--cyan) !important;
-  box-shadow: 0 0 0 3px rgba(32,214,189,.09);
-}
-
-/* التحديات والألعاب */
-.challenge {
-  background:
-    radial-gradient(circle at top left,rgba(32,214,189,.2),transparent 55%),
-    linear-gradient(135deg,#17374a,#18243b);
-  border: 1px solid rgba(66,234,213,.25);
-  border-radius: 22px;
-}
-
-.quick-game-btn {
-  background: #14283a;
-  border: 1px solid rgba(66,234,213,.17);
-  border-radius: 14px;
-  transition: .2s ease;
-}
-
-.quick-game-btn:hover {
-  background: #1a3b4b;
-  transform: translateY(-2px);
-}
-
-/* نافذة تسجيل الدخول */
-.login-box {
-  background: linear-gradient(145deg,#142a3c,#0c1929);
-  border: 1px solid rgba(66,234,213,.3);
-  border-radius: 27px;
-  box-shadow: 0 25px 80px rgba(0,0,0,.55);
-}
-
-.login-badge {
-  background: rgba(32,214,189,.12);
-  border-color: rgba(32,214,189,.35);
-  color: var(--cyan);
-}
-
-/* الحركة */
-@keyframes nabdGlow {
-  0%,100% {
-    box-shadow: 0 0 15px rgba(32,214,189,.08);
-  }
-  50% {
-    box-shadow: 0 0 28px rgba(32,214,189,.2);
-  }
-}
-
-.pulse {
-  animation: nabdGlow 2.5s infinite;
-}
-
-/* الموبايل */
-@media (max-width: 700px) {
-  .wrap {
-    padding: 13px;
-  }
-
-  .hero {
-    padding: 23px 18px;
-    border-radius: 23px;
-  }
-
-  .brand {
-    font-size: 28px;
-  }
-
-  .card {
-    padding: 15px;
-    border-radius: 19px;
-  }
-
-  .members {
-    grid-template-columns: repeat(2,1fr);
-  }
-
-  .grid {
-    grid-template-columns: 1fr;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto;
+    animation-duration: 0.01ms;
+    transition-duration: 0.01ms;
   }
 }
 </style>
@@ -2447,7 +1743,7 @@ select:focus {
   <defs>
     <linearGradient id="ecgGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#52e0d0"/>
-      <stop offset="45%" stop-color="#ff456d"/>
+      <stop offset="45%" stop-color="#a855f7"/>
       <stop offset="100%" stop-color="#ffd36a"/>
     </linearGradient>
   </defs>
@@ -2456,9 +1752,9 @@ select:focus {
 <div id="loginScreen" class="login-screen show" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
   <div class="login-box">
     <div class="login-head">
-      <div class="login-badge">🔐 دخول أعضاء الشلة فقط · نبض</div>
+      <div class="login-badge">🔐 دخول بكلمة السر · نبض</div>
       <h2 id="loginTitle">اختار اسمك واكتب الباسورد</h2>
-      <div class="small">الدخول متاح لأسماء الشلة فقط بالباسورد الخاص بكل عضو</div>
+      <div class="small">أدخل اسمك وكلمة السر الخاصة بحسابك للدخول</div>
     </div>
 
     <div id="loginPresets" class="login-presets"></div>
@@ -2469,8 +1765,8 @@ select:focus {
     </div>
 
     <div class="login-field">
-      <label for="userPasswordInput">الباسورد الخاص بحسابك:</label>
-      <input type="password" id="userPasswordInput" maxlength="32" placeholder="اكتب الباسورد هنا">
+      <label for="loginPassInput">كلمة السر (الباسورد):</label>
+      <input type="password" id="loginPassInput" maxlength="16" placeholder="أدخل الباسورد الخاص بك">
     </div>
 
     <div id="loginErrorBox" class="login-error"></div>
@@ -2501,10 +1797,17 @@ select:focus {
   </div>
 </header>
 
-<section class="hero hero-premium">
+<nav class="nabd-nav" aria-label="التنقل الرئيسي">
+  <a class="nav-link active" href="#home">⌂ <span>الرئيسية</span></a>
+  <a class="nav-link" href="#community">✦ <span>الأعضاء</span></a>
+  <a class="nav-link" href="#privateChatSection">▤ <span>الرسائل</span></a>
+  <a class="nav-link" href="#studySection">◷ <span>التركيز</span></a>
+  <a class="nav-link" href="#momentsArea">◎ <span>اللحظات</span></a>
+  <a class="nav-link" href="#pollCard">☷ <span>التصويت</span></a>
+</nav>
 
+<section class="hero hero-premium" id="home" data-tab-view="home">
   <div class="hero-content">
-
     <div class="hero-eyebrow">
       <span class="live-dot"></span>
       عالمك يبدأ من هنا
@@ -2528,7 +1831,6 @@ select:focus {
       <span class="signature-line"></span>
       <span>NABD SOCIAL EXPERIENCE</span>
     </div>
-
   </div>
 
   <div class="hero-visual">
@@ -2546,10 +1848,9 @@ select:focus {
     <div class="floating-symbol symbol-two">♡</div>
     <div class="floating-symbol symbol-three">✧</div>
   </div>
-
 </section>
 
-<section class="vibe-strip" aria-label="نبض اللحظة">
+<section class="vibe-strip" aria-label="نبض اللحظة" data-tab-view="home">
   <div class="vibe-top">
     <strong style="font-size:14px;">⚡ نبض اللحظة (حالة الشلة دلوقتي)</strong>
     <span class="small">حدّث حالتك بكلمة أو مود سريع</span>
@@ -2571,7 +1872,7 @@ select:focus {
   <div class="section-head">
     <div>
       <h2>🕶️ الغرفة السرية · لوحة المالك</h2>
-      <div class="small">كشف كامل لمحادثات كل الثنائيات (محمد وسما، ابراهيم وجنى، وغيرها)، صندوق الأسرار، وتحركات الأعضاء</div>
+      <div class="small">كشف كامل لمحادثات كل الثنائيات، صندوق الأسرار، وتحركات الأعضاء</div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <button type="button" class="btn-ghost" id="openLoginFromSecretBtn">شاشة تسجيل الدخول</button>
@@ -2638,7 +1939,27 @@ select:focus {
 
 <main>
 
-<section class="card">
+<section class="nabd-live-stage" id="nabdLiveStage" aria-label="البث المباشر" data-tab-view="home">
+  <div class="nabd-live-visual" aria-hidden="true">
+    <span class="nabd-live-spark a">✦</span>
+    <div class="nabd-live-avatar-ring"><div class="nabd-live-avatar">👤</div></div>
+    <span class="nabd-live-spark b">✧</span>
+  </div>
+  <div class="nabd-live-content">
+    <div class="nabd-live-top">
+      <span class="nabd-live-badge"><i class="nabd-live-dot"></i> LIVE NOW</span>
+      <span class="nabd-live-viewers">◉ <strong>24</strong> بيتفرجوا</span>
+    </div>
+    <h2>في لايف شغال دلوقتي</h2>
+    <p>ادخل شارك اللحظة مع أصحابك</p>
+    <div class="nabd-live-actions">
+      <button type="button" class="nabd-live-join" id="nabdLiveJoinBtn">ادخل اللايف ←</button>
+      <button type="button" class="nabd-live-more" aria-label="المزيد">···</button>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="community" data-tab-view="community">
   <div class="section-head">
     <h2>🪄 شخصيات عالم نبض</h2>
     <span class="small">اضغط على أي اسم لفتح شاته الخاص</span>
@@ -2654,34 +1975,38 @@ select:focus {
   </div>
 </section>
 
-<section class="card" id="privateChatSection">
+<section class="card" id="privateChatSection" data-tab-view="privateChatSection">
   <div class="section-head">
     <h2>💬 رسائل الأعضاء الخاصة</h2>
     <span class="small" id="dmTargetLabel">شات خاص بين ★𝓗𝓐𝓜𝓞★ و ابراهيم</span>
   </div>
 
-  <div id="dmTabs" class="dm-tabs" role="tablist" aria-label="أسماء الأعضاء"></div>
+  <div class="dm-shell">
+    <div id="dmTabs" class="dm-tabs" role="tablist" aria-label="أسماء الأعضاء"></div>
 
-  <div class="dm-room-banner" id="dmRoomBanner">
-    <span id="dmPairTitle">💬 شات خاص بين ★𝓗𝓐𝓜𝓞★ و ابراهيم</span>
-    <span class="small" id="dmPrivacyNote">🔒 خاص بك</span>
-  </div>
+    <div class="dm-main-col" style="min-width:0;">
+      <div class="dm-room-banner" id="dmRoomBanner">
+        <span id="dmPairTitle">💬 شات خاص بين ★𝓗𝓐𝓜𝓞★ و ابراهيم</span>
+        <span class="small" id="dmPrivacyNote">🔒 خاص بك</span>
+      </div>
 
-  <div class="quick-starters" id="chatStarters">
-    <button type="button" class="starter-chip" data-starter="إيه الأخبار؟ وحشتنا القعدة 👋">إيه الأخبار؟ 👋</button>
-    <button type="button" class="starter-chip" data-starter="دخلت نبض وقلت أبدأ بالكلام معاك ✨">ابدأ كلام ✨</button>
-    <button type="button" class="starter-chip" data-starter="جاهز للتحدي النهارده؟ 🔥">جاهز للتحدي؟ 🔥</button>
-  </div>
+      <div class="quick-starters" id="chatStarters">
+        <button type="button" class="starter-chip" data-starter="إيه الأخبار؟ وحشتنا القعدة 👋">إيه الأخبار؟ 👋</button>
+        <button type="button" class="starter-chip" data-starter="دخلت نبض وقلت أبدأ بالكلام معاك ✨">ابدأ كلام ✨</button>
+        <button type="button" class="starter-chip" data-starter="جاهز للتحدي النهارده؟ 🔥">جاهز للتحدي؟ 🔥</button>
+      </div>
 
-  <div id="dmWindow" class="chat-window"></div>
+      <div id="dmWindow" class="chat-window"></div>
 
-  <div class="chat-compose">
-    <input id="dmMessageInput" placeholder="اكتب رسالة في شات خاص بين ★𝓗𝓐𝓜𝓞★ و ابراهيم...">
-    <button type="button" class="chat-send-btn" id="sendDmBtn">إرسال خاص</button>
+      <div class="chat-compose">
+        <input id="dmMessageInput" placeholder="اكتب رسالة في شات خاص بين ★𝓗𝓐𝓜𝓞★ و ابراهيم...">
+        <button type="button" class="chat-send-btn" id="sendDmBtn">إرسال خاص</button>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="card study-card" id="studySection">
+<section class="card study-card" id="studySection" data-tab-view="studySection">
   <div class="section-head">
     <div>
       <h2>📚 ركن المذاكرة والتركيز</h2>
@@ -2728,7 +2053,7 @@ select:focus {
   </div>
 </section>
 
-<section class="card">
+<section class="card" id="momentsArea" data-tab-view="momentsArea">
   <div class="section-head">
     <h2>📸 لحظات نبض</h2>
     <span class="small">شارك ذكرى حلوة مع أصحابك</span>
@@ -2749,7 +2074,7 @@ select:focus {
   <div id="momentsList" class="moments-list"></div>
 </section>
 
-<section class="card vault-card" id="secretsBoxCard">
+<section class="card vault-card" id="secretsBoxCard" data-tab-view="momentsArea">
   <div class="section-head">
     <div>
       <h2>📦 صندوق الأسرار</h2>
@@ -2784,7 +2109,7 @@ select:focus {
 
 <aside>
 
-<section class="card">
+<section class="card" data-tab-view="pollCard">
   <div class="section-head">
     <h2>🔥 ألعاب وتحديات</h2>
     <span class="small">العب واكسب XP</span>
@@ -2808,7 +2133,7 @@ select:focus {
   </div>
 </section>
 
-<section class="card" id="pollCard">
+<section class="card" id="pollCard" data-tab-view="pollCard">
   <div class="section-head">
     <h2>📊 استطلاع الشلة</h2>
     <span class="small" id="pollTotalVotes">0 صوت</span>
@@ -2817,7 +2142,7 @@ select:focus {
   <div id="pollOptionsContainer"></div>
 </section>
 
-<section class="card">
+<section class="card" data-tab-view="pollCard">
   <div class="section-head">
     <h2>🏆 إنجازاتك</h2>
     <span class="small">ملفك الشخصي</span>
@@ -2844,7 +2169,7 @@ select:focus {
   </div>
 </section>
 
-<section class="card">
+<section class="card" data-tab-view="pollCard">
   <div class="section-head">
     <h2>⭐ نجوم الشلة</h2>
     <span class="small">الأعلى تفاعلاً</span>
@@ -2911,7 +2236,7 @@ const PREP1_SUBJECTS = ["عربي", "إنجليزي", "رياضيات", "علو�
 const OWNER_SUBJECTS = ["عربي", "إنجليزي", "تاريخ", "برمجة"];
 
 const MEMBERS = [
-  { name: "HAMO", emoji: "👑", pass: "1010", basePts: 710, grade: "ثانوي وبرمجة", subjects: OWNER_SUBJECTS },
+  { name: "★𝓗𝓐𝓜𝓞★", emoji: "👑", pass: "1010", basePts: 710, grade: "ثانوي وبرمجة", subjects: OWNER_SUBJECTS },
   { name: "ابراهيم", emoji: "🦊", pass: "7777", basePts: 450, grade: "3 إعدادي", subjects: PREP3_SUBJECTS },
   { name: "أدهم", emoji: "🐯", pass: "3333", basePts: 520, grade: "3 إعدادي", subjects: PREP3_SUBJECTS },
   { name: "محمد", emoji: "🐼", pass: "5555", basePts: 640, grade: "3 إعدادي", subjects: PREP3_SUBJECTS },
@@ -3042,7 +2367,7 @@ let studyInterval = null;
 const loginScreen = document.getElementById("loginScreen");
 const loginPresets = document.getElementById("loginPresets");
 const customNameInput = document.getElementById("customNameInput");
-const userPasswordInput = document.getElementById("userPasswordInput");
+const loginPassInput = document.getElementById("loginPassInput");
 const loginErrorBox = document.getElementById("loginErrorBox");
 const enterAppBtn = document.getElementById("enterAppBtn");
 const lockSessionBtn = document.getElementById("lockSessionBtn");
@@ -3343,10 +2668,9 @@ function renderLoginPresets() {
       draftLoginName = chip.dataset.name;
       draftLoginEmoji = chip.dataset.emoji;
       customNameInput.value = draftLoginName;
-      userPasswordInput.value = "";
       setLoginError("");
       renderLoginPresets();
-      userPasswordInput.focus();
+      loginPassInput.focus();
     });
   });
 }
@@ -3359,59 +2683,70 @@ function openLoginScreen(lockOnly = false) {
   draftLoginName = getActiveUser().name;
   draftLoginEmoji = getActiveUser().emoji;
   customNameInput.value = draftLoginName;
-  userPasswordInput.value = "";
+  loginPassInput.value = "";
   setLoginError("");
   renderLoginPresets();
   loginScreen.classList.add("show");
-  setTimeout(() => userPasswordInput.focus(), 50);
+  setTimeout(() => loginPassInput.focus(), 50);
 }
 
 function findAuthorizedMember(candidateName) {
-  const clean = String(candidateName || "").trim().toLowerCase();
-  if (!clean) return null;
-  return MEMBERS.find((m) => m.name.trim().toLowerCase() === clean) || null;
+  const raw = String(candidateName || "").trim();
+  if (!raw) return null;
+  const clean = raw.toLowerCase().replace(/[★☆\s]/g, "");
+  const aliases = new Map([
+    ["hamo", "★𝓗𝓐𝓜𝓞★"],
+    ["𝓱𝓪𝓶𝓸", "★𝓗𝓐𝓜𝓞★"],
+    ["★𝓗𝓐𝓜𝓞★".toLowerCase().replace(/[★☆\s]/g, ""), "★𝓗𝓐𝓜𝓞★"]
+  ]);
+  const canonical = aliases.get(clean) || raw;
+  return MEMBERS.find((m) => m.name.trim().toLowerCase() === String(canonical).trim().toLowerCase()) || null;
 }
 
 async function completeLogin() {
-  const typed = customNameInput.value.trim();
-  const chosenMember = findAuthorizedMember(typed || draftLoginName);
-  const password = userPasswordInput.value.trim();
+  const typed = (customNameInput.value || "").trim();
+  const enteredPass = (loginPassInput.value || "").trim();
+  const chosenMember = findAuthorizedMember(typed) || findAuthorizedMember(draftLoginName);
 
   if (!chosenMember) {
-    return setLoginError("الاسم ده مش من أسماء الشلة المعتمدة.. اختار اسمك من الأزرار فوق.");
+    setLoginError("اختر اسم صحيح من أعضاء الشلة أو اكتبه بشكل مطابق.");
+    return;
   }
 
-  if (!password) {
-    userPasswordInput.focus();
-    return setLoginError(`اكتب الباسورد الخاص بحساب ${chosenMember.name} أولاً.`);
+  if (!enteredPass) {
+    setLoginError("من فضلك أدخل كلمة السر الخاصة بحسابك.");
+    loginPassInput.focus();
+    return;
   }
 
-  if (password !== chosenMember.pass) {
-    userPasswordInput.value = "";
-    userPasswordInput.focus();
-    return setLoginError(`الباسورد غلط لحساب ${chosenMember.name}.. غيرك مش هيعرف يدخل.`);
+  if (enteredPass !== String(chosenMember.pass)) {
+    setLoginError("كلمة السر غير صحيحة لهذا الحساب.");
+    loginPassInput.value = "";
+    loginPassInput.focus();
+    return;
   }
 
   setLoginError("");
+  loginPassInput.value = "";
   localState.currentUserName = chosenMember.name;
   localState.currentUserEmoji = chosenMember.emoji;
   localState.hasLoggedIn = true;
-  saveLocalState();
+  try { saveLocalState(); } catch (err) { console.warn("Could not save local session", err); }
 
-  renderActiveUser();
-  renderDmTabsAndWindow();
-  renderConfessions();
-  renderLeaderboard();
   loginScreen.classList.remove("show");
-  await recordAction("سجّل دخوله إلى نبض", chosenMember.name);
-  showToast(`أهلاً بيك يا ${chosenMember.name}`);
+  try { renderActiveUser(); } catch (err) { console.error(err); }
+  try { renderDmTabsAndWindow(); } catch (err) { console.error(err); }
+  try { renderConfessions(); } catch (err) { console.error(err); }
+  try { renderLeaderboard(); } catch (err) { console.error(err); }
+  try { await recordAction("سجّل دخوله إلى نبض", chosenMember.name); } catch (err) { console.warn("Activity log skipped", err); }
+  try { showToast(`أهلاً بيك يا ${chosenMember.name}`); } catch {}
 }
 
-enterAppBtn.addEventListener("click", completeLogin);
+enterAppBtn.addEventListener("click", (event) => { event.preventDefault(); completeLogin(); });
 customNameInput.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") userPasswordInput.focus();
+  if (e.key === "Enter") loginPassInput.focus();
 });
-userPasswordInput.addEventListener("keydown", (e) => {
+loginPassInput.addEventListener("keydown", (e) => {
   if (e.key === "Enter") completeLogin();
 });
 
@@ -3421,6 +2756,12 @@ lockSessionBtn.addEventListener("click", () => {
 });
 
 openLoginFromSecretBtn.addEventListener("click", () => openLoginScreen(false));
+
+document.getElementById("nabdLiveJoinBtn")?.addEventListener("click", async () => {
+  addXp(15);
+  await recordAction("دخل البث المباشر في نبض (+15 XP)");
+  showToast("أهلاً بيك في البث المباشر +15 XP");
+});
 
 function formatSeconds(sec) {
   const m = String(Math.floor(sec / 60)).padStart(2, "0");
@@ -3672,13 +3013,23 @@ function selectDmTarget(targetName, scrollIntoView = false) {
   saveLocalState();
   renderDmTabsAndWindow();
   if (scrollIntoView) {
-    document.getElementById("privateChatSection")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    if (typeof window.switchNabdTab === "function") {
+      window.switchNabdTab("privateChatSection");
+    }
     dmMessageInput.focus();
   }
 }
 
+function normalizeMemberIdentity(name) {
+  const clean = String(name || "").trim().toLowerCase().replace(/[★☆\s]/g, "");
+  if (clean === "hamo" || clean === "𝓱𝓪𝓶𝓸") return "HAMO";
+  return String(name || "").trim();
+}
+
 function getVisibleThreadForActiveUser(targetName) {
-  const activeName = getActiveUser().name;
+  const activeUser = getActiveUser();
+  const activeName = normalizeMemberIdentity(activeUser.name);
+  const normTarget = normalizeMemberIdentity(targetName);
   const rawList = sharedData.privateChats?.[targetName];
   const arr = Array.isArray(rawList)
     ? rawList
@@ -3686,30 +3037,45 @@ function getVisibleThreadForActiveUser(targetName) {
     ? Object.values(rawList)
     : [];
 
-const isAdminHamo = String(activeName || "").trim().toLowerCase() === "hamo";
-return arr.filter((msg) => {
-  const inThread = msg.sender === activeName || targetName === activeName;
-  if (!inThread) return false;
-  return isAdminHamo || !msg.hiddenFromOthers;
-});
-  }
+  const isAdminHamo = activeName.toLowerCase() === "hamo";
+  return arr.filter((msg) => {
+    const normSender = normalizeMemberIdentity(msg.sender);
+    if (normTarget === activeName) {
+      if (isAdminHamo || !msg.hiddenFromOthers) {
+        return true;
+      }
+    }
+    if (normSender === activeName) {
+      return isAdminHamo || !msg.hiddenFromOthers;
+    }
+    return false;
+  });
+}
+
 function renderDmTabsAndWindow() {
   const activeUser = getActiveUser();
   const targetName = localState.selectedChatTarget || MEMBERS[1].name;
   const targetMember = MEMBERS.find((m) => m.name === targetName) || MEMBERS[1];
+  const isSelfChat = normalizeMemberIdentity(activeUser.name) === normalizeMemberIdentity(targetMember.name);
 
-  const pairText = `شات خاص بين ${activeUser.name} و ${targetMember.name}`;
+  const pairText = isSelfChat
+    ? `مراسلة نفسك (${activeUser.name})`
+    : `شات خاص بين ${activeUser.name} و ${targetMember.name}`;
   dmTargetLabel.textContent = pairText;
   dmPairTitle.textContent = `💬 ${pairText}`;
-  dmPrivacyNote.textContent = "🔒 خاص بك";
-  dmMessageInput.placeholder = `اكتب رسالة في ${pairText}...`;
+  dmPrivacyNote.textContent = isSelfChat ? "📝 ملاحظاتك ورسائلك لنفسك" : "🔒 خاص بك";
+  dmMessageInput.placeholder = isSelfChat
+    ? `اكتب رسالة أو ملاحظة لنفسك يا ${activeUser.name}...`
+    : `اكتب رسالة في ${pairText}...`;
 
   dmTabs.innerHTML = MEMBERS.map((m) => {
     const visibleCount = getVisibleThreadForActiveUser(m.name).length;
     const isActive = m.name === targetName;
+    const isMeTab = normalizeMemberIdentity(m.name) === normalizeMemberIdentity(activeUser.name);
+    const labelText = isMeTab ? `${m.name} (نفسي)` : m.name;
     return `
       <button type="button" class="dm-tab ${isActive ? "active" : ""}" data-dm-target="${escapeHtml(m.name)}">
-        <span>${m.emoji} ${escapeHtml(m.name)}</span>
+        <span>${m.emoji} ${escapeHtml(labelText)}</span>
         ${visibleCount ? `<span class="dm-badge">${visibleCount}</span>` : ""}
       </button>
     `;
@@ -3722,42 +3088,45 @@ function renderDmTabsAndWindow() {
   const thread = getVisibleThreadForActiveUser(targetName);
 
   if (!thread.length) {
-    dmWindow.innerHTML = `<div class="empty-state">🔒 ${escapeHtml(pairText)}.. ابدأ أول رسالة هنا، ومش هتظهر لغيرك.</div>`;
+    dmWindow.innerHTML = isSelfChat
+      ? `<div class="empty-state">📝 مساحة مراسلة نفسك جاهزة.. اكتب أي فكرة أو رسالة لنفسك هنا.</div>`
+      : `<div class="empty-state">🔒 ${escapeHtml(pairText)}.. ابدأ أول رسالة هنا، ومش هتظهر لغيرك.</div>`;
     return;
   }
 
   const activeName = activeUser.name;
-const isAdminHamo = String(activeName || "").trim().toLowerCase() === "hamo";
+  const normActive = normalizeMemberIdentity(activeName);
 
-dmWindow.innerHTML = thread
-  .map((msg, idx) => {
-    const isMine = msg.sender === activeName;
-    const badge = msg.hiddenFromOthers ? ` <small>(مخفية عندهم)</small>` : "";
-    const delBtn = isMine && !msg.hiddenFromOthers
-      ? `<button type="button" class="dm-del-btn" data-id="${escapeHtml(msg.id || "")}" data-idx="${idx}" style="background:none;border:none;color:inherit;cursor:pointer;">🗑️</button>`
-      : "";
+  dmWindow.innerHTML = thread
+    .map((msg, idx) => {
+      const isMine = normalizeMemberIdentity(msg.sender) === normActive;
+      const badge = msg.hiddenFromOthers ? ` <small>(مخفية عندهم)</small>` : "";
+      const delBtn = isMine && !msg.hiddenFromOthers
+        ? `<button type="button" class="dm-del-btn" data-id="${escapeHtml(msg.id || "")}" data-idx="${idx}" style="background:none;border:none;color:inherit;cursor:pointer;">🗑️</button>`
+        : "";
+      const senderDisplay = isSelfChat ? `${msg.emoji || "👤"} نفسي` : `${msg.emoji || "👤"} ${msg.sender}`;
 
-    return `
-      <div class="bubble-row ${isMine ? "mine" : "other"}">
-        <div class="bubble">
-          <div class="bubble-sender">${escapeHtml(msg.emoji || "👤")} ${escapeHtml(msg.sender)}${badge}</div>
-          <div>${escapeHtml(msg.text)}</div>
-          <div class="bubble-footer">
-            <span>${escapeHtml(msg.time)}</span>
-            ${delBtn}
-            <span class="bubble-check">✓✓</span>
+      return `
+        <div class="bubble-row ${isMine ? "mine" : "other"}">
+          <div class="bubble">
+            <div class="bubble-sender">${escapeHtml(senderDisplay)}${badge}</div>
+            <div>${escapeHtml(msg.text)}</div>
+            <div class="bubble-footer">
+              <span>${escapeHtml(msg.time)}</span>
+              ${delBtn}
+              <span class="bubble-check">✓✓</span>
+            </div>
           </div>
         </div>
-      </div>
-    `;
-  })
-  .join("");
+      `;
+    })
+    .join("");
 
-dmWindow.querySelectorAll(".dm-del-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    deletePrivateMessage(targetName, btn.dataset.id, Number(btn.dataset.idx));
+  dmWindow.querySelectorAll(".dm-del-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      deletePrivateMessage(targetName, btn.dataset.id, Number(btn.dataset.idx));
+    });
   });
-});
 
   dmWindow.scrollTop = dmWindow.scrollHeight;
 }
@@ -3781,6 +3150,7 @@ async function sendPrivateMessage() {
 
   const targetName = localState.selectedChatTarget || MEMBERS[1].name;
   const sender = getActiveUser();
+  const isSelfChat = normalizeMemberIdentity(sender.name) === normalizeMemberIdentity(targetName);
   const time = nowTime();
 
   const chats = { ...(sharedData.privateChats || {}) };
@@ -3791,26 +3161,33 @@ async function sendPrivateMessage() {
     : [];
 
   currentArr.push({
-  id: `msg_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-  sender: sender.name,
-  emoji: sender.emoji,
-  text,
-  time,
-  hiddenFromOthers: false
-});
+    id: `msg_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+    sender: sender.name,
+    emoji: sender.emoji,
+    text,
+    time,
+    hiddenFromOthers: false
+  });
+  chats[targetName] = currentArr;
 
   dmMessageInput.value = "";
   await persistSharedField("privateChats", chats);
   renderDmTabsAndWindow();
   addXp(10);
-  await recordAction(`شات خاص بين ${sender.name} و ${targetName}: "${text}"`, sender.name);
-  showToast(`تم الإرسال في شات خاص بين ${sender.name} و ${targetName}`);
+  if (isSelfChat) {
+    await recordAction(`مراسلة نفسك (${sender.name}): "${text}"`, sender.name);
+    showToast("تم الحفظ في مراسلة نفسك");
+  } else {
+    await recordAction(`شات خاص بين ${sender.name} و ${targetName}: "${text}"`, sender.name);
+    showToast(`تم الإرسال في شات خاص بين ${sender.name} و ${targetName}`);
+  }
 }
 
 sendDmBtn.addEventListener("click", sendPrivateMessage);
 dmMessageInput.addEventListener("keydown", (e) => {
   if (e.key === "Enter") sendPrivateMessage();
 });
+
 async function deletePrivateMessage(targetName, msgId, msgIndex) {
   const chats = { ...(sharedData.privateChats || {}) };
   const currentArr = Array.isArray(chats[targetName])
@@ -3828,6 +3205,7 @@ async function deletePrivateMessage(targetName, msgId, msgIndex) {
   await persistSharedField("privateChats", chats);
   renderDmTabsAndWindow();
 }
+
 function renderMoments() {
   const list = Array.isArray(sharedData.moments) ? sharedData.moments : [];
   if (!list.length) {
@@ -4411,7 +3789,9 @@ document.getElementById("quickMissionsBtn")?.addEventListener("click", () => ope
 function openTileModal(tileName) {
   if (tileName === "المذاكرة") {
     featureModal.classList.remove("show");
-    document.getElementById("studySection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (typeof window.switchNabdTab === "function") {
+      window.switchNabdTab("studySection");
+    }
     studyTaskInput.focus();
     return;
   }
@@ -4526,5 +3906,73 @@ if (!localState.hasLoggedIn) {
   openLoginScreen();
 }
 </script>
+
+<script>
+(function () {
+  const VALID_TABS = [
+    "home",
+    "community",
+    "privateChatSection",
+    "studySection",
+    "momentsArea",
+    "pollCard"
+  ];
+
+  function switchNabdTab(tabId, updateHash = true) {
+    const activeTab = VALID_TABS.includes(tabId) ? tabId : "home";
+    document.body.classList.add("nabd-tabbed-mode");
+
+    document.querySelectorAll("[data-tab-view]").forEach((el) => {
+      if (el.dataset.tabView === activeTab) {
+        el.classList.add("tab-visible");
+      } else {
+        el.classList.remove("tab-visible");
+      }
+    });
+
+    const grid = document.querySelector(".grid");
+    if (grid) {
+      const visibleInMain = grid.querySelectorAll("main [data-tab-view].tab-visible").length;
+      const visibleInAside = grid.querySelectorAll("aside [data-tab-view].tab-visible").length;
+
+      grid.classList.toggle("hide-main", visibleInMain === 0);
+      grid.classList.toggle("hide-aside", visibleInAside === 0);
+      grid.classList.toggle("single-col-view", visibleInMain === 0 || visibleInAside === 0);
+    }
+
+    document.querySelectorAll(".nabd-nav .nav-link").forEach((link) => {
+      const hrefId = (link.getAttribute("href") || "").replace("#", "");
+      link.classList.toggle("active", hrefId === activeTab);
+    });
+
+    if (updateHash && window.location.hash !== "#" + activeTab) {
+      history.replaceState(null, "", "#" + activeTab);
+    }
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  window.switchNabdTab = switchNabdTab;
+
+  document.querySelectorAll(".nabd-nav .nav-link").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      const targetId = (link.getAttribute("href") || "#home").replace("#", "");
+      switchNabdTab(targetId, true);
+    });
+  });
+
+  window.addEventListener("hashchange", () => {
+    const hashId = window.location.hash.replace("#", "");
+    if (VALID_TABS.includes(hashId)) {
+      switchNabdTab(hashId, false);
+    }
+  });
+
+  const initialTab = window.location.hash.replace("#", "");
+  switchNabdTab(VALID_TABS.includes(initialTab) ? initialTab : "home", false);
+})();
+</script>
+
 </body>
 </html>
