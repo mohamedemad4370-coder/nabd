@@ -504,8 +504,72 @@ body {
   0%, 100% { transform: translateY(0) rotate(-10deg); }
   50% { transform: translateY(-10px) rotate(-5deg); }
 }
- 
-.vibe-strip {
+
+ .floating-symbol {
+  position: absolute;
+  color: #e9d5ff;
+  font-size: 25px;
+  text-shadow: 0 0 18px #a855f7;
+  animation: nabdFloat 3s ease-in-out infinite;
+}
+
+.symbol-one { top: 18px; right: 22px; }
+.symbol-two { bottom: 22px; left: 18px; }
+.symbol-three { top: 45%; left: 0; }
+
+ @keyframes nabdFloat {
+  0%, 100% { transform: translateY(0) rotate(-10deg); }
+  50% { transf
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.section-head h2 { font-size: 18px; margin: 0; }
+.small { color: var(--muted); font-size: 12px; }
+
+.members {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.member {
+  background: #17243a;
+  border: 1px solid rgba(190, 170, 255, 0.15);
+  border-radius: 17px;
+  padding: 14px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.member:hover { transform: translateY(-3px); border-color: rgba(192, 132, 252, 0.5); }
+
+.face {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 8px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  background: linear-gradient(135deg, #405f9f, #8c63a9);
+}
+
+.member:nth-child(2) .face { background: linear-gradient(135deg, #d17b65, #8b4d78); }
+.member:nth-child(3) .face { background: linear-gradient(135deg, #288e88, #4c71ae); }
+.member:nth-child(4) .face { background: linear-gradient(135deg, #bb8b35, #a9536d); }
+.member:nth-child(5) .face { background: linear-gradient(135deg, #b85d8d, #d08b55); }
+.member:nth-child(6) .face { background: linear-gradient(135deg, #7955b7, #4d72b0); }
+
+.member b { font-size: 13.5px; display: block; }
+.member span { font-size: 11px; color: var(--gold); }
+
+ .vibe-strip {
   margin-top: 16px;
   background: rgba(17, 27, 48, 0.9);
   border: 1px solid #283956;
