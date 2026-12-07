@@ -505,7 +505,7 @@ body {
 
 .nabd-live-stage {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 20px;
   padding: 22px 26px;
@@ -578,7 +578,7 @@ body {
 .nabd-live-content h2 { margin: 0 0 4px; font-size: 20px; }
 .nabd-live-content p { margin: 0; color: var(--muted); font-size: 13px; }
 
-.nabd-live-actions { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.nabd-live-actions { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
 
 .nabd-live-join {
   border: 0;
@@ -598,7 +598,78 @@ body {
   background: #17243a;
   color: var(--text);
   font-family: inherit;
+  font-weight: 700;
+  font-size: 12.5px;
   cursor: pointer;
+}
+
+.nabd-live-more:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.live-room-panel {
+  display: none;
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(10, 17, 32, 0.92);
+  border: 1px solid rgba(82, 224, 208, 0.35);
+}
+
+.live-room-panel.open {
+  display: block;
+}
+
+.live-room-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.live-reactions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+
+.live-react-btn {
+  background: #17243a;
+  border: 1px solid #2d4264;
+  color: #fff;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.live-react-btn:hover {
+  border-color: var(--cyan);
+}
+
+.live-chat-box {
+  background: #070d19;
+  border: 1px solid #243552;
+  border-radius: 14px;
+  padding: 12px;
+  max-height: 190px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.live-msg-item {
+  background: #132036;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 12.5px;
 }
 
 .vibe-strip {
@@ -1942,19 +2013,40 @@ body.nabd-tabbed-mode .grid.hide-aside aside {
 <section class="nabd-live-stage" id="nabdLiveStage" aria-label="البث المباشر" data-tab-view="home">
   <div class="nabd-live-visual" aria-hidden="true">
     <span class="nabd-live-spark a">✦</span>
-    <div class="nabd-live-avatar-ring"><div class="nabd-live-avatar">👤</div></div>
+    <div class="nabd-live-avatar-ring"><div class="nabd-live-avatar" id="liveHostAvatar">📡</div></div>
     <span class="nabd-live-spark b">✧</span>
   </div>
-  <div class="nabd-live-content">
+  <div class="nabd-live-content" style="width:100%;">
     <div class="nabd-live-top">
-      <span class="nabd-live-badge"><i class="nabd-live-dot"></i> LIVE NOW</span>
-      <span class="nabd-live-viewers">◉ <strong>24</strong> بيتفرجوا</span>
+      <span class="nabd-live-badge" id="liveStatusBadge"><i class="nabd-live-dot"></i> LIVE NOW</span>
+      <span class="nabd-live-viewers">◉ <strong id="liveViewersCount">0</strong> متواجدين</span>
     </div>
-    <h2>في لايف شغال دلوقتي</h2>
-    <p>ادخل شارك اللحظة مع أصحابك</p>
+    <h2 id="liveStageTitle">لايف الشلة المباشر</h2>
+    <p id="liveStageSubtitle">ابدأ لايف جديد أو ادخل الغرفة المباشرة مع أصحابك</p>
     <div class="nabd-live-actions">
       <button type="button" class="nabd-live-join" id="nabdLiveJoinBtn">ادخل اللايف ←</button>
-      <button type="button" class="nabd-live-more" aria-label="المزيد">···</button>
+      <button type="button" class="nabd-live-more" id="startStopLiveBtn">🎬 ابدأ لايف</button>
+    </div>
+
+    <div class="live-room-panel" id="liveRoomPanel">
+      <div class="live-room-head">
+        <strong id="liveRoomHeaderText" style="color:var(--cyan);font-size:13.5px;">غرفة اللايف</strong>
+        <button type="button" class="btn-ghost" id="leaveLiveRoomBtn">خروج من الغرفة</button>
+      </div>
+
+      <div class="live-reactions" id="liveReactionsBar">
+        <button type="button" class="live-react-btn" data-react="🔥 نار">🔥 نار</button>
+        <button type="button" class="live-react-btn" data-react="😂 ضحك">😂 ضحك</button>
+        <button type="button" class="live-react-btn" data-react="❤️ قلب">❤️ قلب</button>
+        <button type="button" class="live-react-btn" data-react="👏 تحية">👏 تحية</button>
+      </div>
+
+      <div class="live-chat-box" id="liveChatBox"></div>
+
+      <div class="chat-compose" style="margin-top:10px;">
+        <input id="liveChatInput" placeholder="اكتب رسالة مباشرة جوه اللايف...">
+        <button type="button" class="chat-send-btn" id="sendLiveChatBtn">إرسال</button>
+      </div>
     </div>
   </div>
 </section>
@@ -2329,6 +2421,7 @@ const defaultSharedData = {
   confessions: [],
   vibes: structuredClone(STARTER_VIBES),
   pollVotes: { p1: 2, p2: 3, p3: 1 },
+  liveRoom: { isLive: false, host: "", topic: "", viewers: [], messages: [] },
   logs: []
 };
 
@@ -2353,6 +2446,7 @@ function loadLocalSharedFallback() {
 let localState = loadLocalState();
 let sharedData = loadLocalSharedFallback();
 let isSecretUnlocked = false;
+let isInsideLiveRoom = false;
 let selectedAttachment = "✨ حكاية";
 let selectedMood = "فضفضة";
 let selectedVibeMood = "رايق ☕";
@@ -2372,6 +2466,20 @@ const loginErrorBox = document.getElementById("loginErrorBox");
 const enterAppBtn = document.getElementById("enterAppBtn");
 const lockSessionBtn = document.getElementById("lockSessionBtn");
 const openLoginFromSecretBtn = document.getElementById("openLoginFromSecretBtn");
+
+const liveHostAvatar = document.getElementById("liveHostAvatar");
+const liveStatusBadge = document.getElementById("liveStatusBadge");
+const liveViewersCount = document.getElementById("liveViewersCount");
+const liveStageTitle = document.getElementById("liveStageTitle");
+const liveStageSubtitle = document.getElementById("liveStageSubtitle");
+const nabdLiveJoinBtn = document.getElementById("nabdLiveJoinBtn");
+const startStopLiveBtn = document.getElementById("startStopLiveBtn");
+const liveRoomPanel = document.getElementById("liveRoomPanel");
+const liveRoomHeaderText = document.getElementById("liveRoomHeaderText");
+const leaveLiveRoomBtn = document.getElementById("leaveLiveRoomBtn");
+const liveChatBox = document.getElementById("liveChatBox");
+const liveChatInput = document.getElementById("liveChatInput");
+const sendLiveChatBtn = document.getElementById("sendLiveChatBtn");
 
 const brandLogo = document.getElementById("brandLogo");
 const syncStatusTag = document.getElementById("syncStatusTag");
@@ -2479,6 +2587,7 @@ function normalizeShared(raw) {
     ? raw.confessions
     : Object.values(raw.confessions || {});
   const vibesArr = Array.isArray(raw.vibes) ? raw.vibes : Object.values(raw.vibes || {});
+  const lr = raw.liveRoom && typeof raw.liveRoom === "object" ? raw.liveRoom : {};
   return {
     seeded: true,
     privateChats: raw.privateChats && typeof raw.privateChats === "object" ? raw.privateChats : {},
@@ -2486,6 +2595,13 @@ function normalizeShared(raw) {
     confessions: confessionsArr,
     vibes: hasSeedFlag || vibesArr.length ? vibesArr : structuredClone(STARTER_VIBES),
     pollVotes: raw.pollVotes && typeof raw.pollVotes === "object" ? raw.pollVotes : { p1: 2, p2: 3, p3: 1 },
+    liveRoom: {
+      isLive: Boolean(lr.isLive),
+      host: lr.host || "",
+      topic: lr.topic || "",
+      viewers: Array.isArray(lr.viewers) ? lr.viewers : Object.values(lr.viewers || {}),
+      messages: Array.isArray(lr.messages) ? lr.messages : Object.values(lr.messages || {})
+    },
     logs: Array.isArray(raw.logs) ? raw.logs : Object.values(raw.logs || {})
   };
 }
@@ -2511,6 +2627,7 @@ function startSharedSync() {
         syncStatusTag.textContent = "عالم خاص · متصل أونلاين بـ Firebase";
         sharedData = normalizeShared(snap.val());
         localStorage.setItem(`${LOCAL_STORAGE_KEY}_shared`, JSON.stringify(sharedData));
+        renderLiveStage();
         renderVibes();
         renderPoll();
         renderDmTabsAndWindow();
@@ -2641,6 +2758,7 @@ function renderActiveUser() {
   postBoxAvatar.textContent = user.emoji;
   heroWelcomeText.textContent = `أهلاً بيك يا ${user.name} في عالم نبض`;
   renderStudySection();
+  renderLiveStage();
 }
 
 function setLoginError(msg = "") {
@@ -2757,10 +2875,167 @@ lockSessionBtn.addEventListener("click", () => {
 
 openLoginFromSecretBtn.addEventListener("click", () => openLoginScreen(false));
 
-document.getElementById("nabdLiveJoinBtn")?.addEventListener("click", async () => {
-  addXp(15);
-  await recordAction("دخل البث المباشر في نبض (+15 XP)");
-  showToast("أهلاً بيك في البث المباشر +15 XP");
+function getLiveRoomState() {
+  const lr = sharedData.liveRoom;
+  if (!lr || typeof lr !== "object") {
+    return { isLive: false, host: "", topic: "", viewers: [], messages: [] };
+  }
+  return {
+    isLive: Boolean(lr.isLive),
+    host: lr.host || "",
+    topic: lr.topic || "قعدة ودردشة مباشرة",
+    viewers: Array.isArray(lr.viewers) ? lr.viewers : Object.values(lr.viewers || {}),
+    messages: Array.isArray(lr.messages) ? lr.messages : Object.values(lr.messages || {})
+  };
+}
+
+function renderLiveStage() {
+  const user = getActiveUser();
+  const lr = getLiveRoomState();
+  const isOwnerOrHost = lr.host === user.name || user.name === MEMBERS[0].name;
+
+  liveViewersCount.textContent = String(lr.viewers.length);
+
+  if (lr.isLive) {
+    liveStatusBadge.innerHTML = `<i class="nabd-live-dot"></i> LIVE NOW`;
+    liveHostAvatar.textContent = MEMBERS.find((m) => m.name === lr.host)?.emoji || "📡";
+    liveStageTitle.textContent = `لايف شغال الآن · ${lr.host}`;
+    liveStageSubtitle.textContent = `الموضوع: ${lr.topic}`;
+    nabdLiveJoinBtn.textContent = isInsideLiveRoom ? "أنت داخل اللايف ✓" : "ادخل اللايف ←";
+    startStopLiveBtn.textContent = isOwnerOrHost ? "⏹ إنهاء اللايف" : "🎬 في لايف شغال";
+    startStopLiveBtn.disabled = !isOwnerOrHost;
+  } else {
+    isInsideLiveRoom = false;
+    liveRoomPanel.classList.remove("open");
+    liveStatusBadge.innerHTML = `OFFLINE · جاهز`;
+    liveHostAvatar.textContent = "📡";
+    liveStageTitle.textContent = "لا يوجد لايف شغال حالياً";
+    liveStageSubtitle.textContent = "ابدأ لايف جديد وادعُ أصحابك للدردشة والتفاعل المباشر";
+    nabdLiveJoinBtn.textContent = "ابدأ وادخل اللايف ←";
+    startStopLiveBtn.textContent = "🎬 ابدأ لايف";
+    startStopLiveBtn.disabled = false;
+  }
+
+  liveRoomPanel.classList.toggle("open", lr.isLive && isInsideLiveRoom);
+  liveRoomHeaderText.textContent = `غرفة اللايف (${lr.host || "نبض"}) · المتواجدون: ${lr.viewers.join("، ") || "لا أحد"}`;
+
+  if (!lr.messages.length) {
+    liveChatBox.innerHTML = `<div class="small">مفيش رسائل في اللايف لسه.. ابدأ أول تفاعل أو رسالة.</div>`;
+  } else {
+    liveChatBox.innerHTML = lr.messages
+      .map(
+        (m) => `
+        <div class="live-msg-item">
+          <strong style="color:var(--cyan);">${escapeHtml(m.sender)}</strong>
+          <span class="small"> (${escapeHtml(m.time)}): </span>
+          <span>${escapeHtml(m.text)}</span>
+        </div>
+      `
+      )
+      .join("");
+    liveChatBox.scrollTop = liveChatBox.scrollHeight;
+  }
+}
+
+async function startOrJoinLive(forceStart = false) {
+  const user = getActiveUser();
+  let lr = getLiveRoomState();
+
+  if (!lr.isLive || forceStart) {
+    lr = {
+      isLive: true,
+      host: user.name,
+      topic: `جلسة ${user.name} المباشرة`,
+      viewers: [user.name],
+      messages: [
+        {
+          id: "lv-" + Date.now(),
+          sender: "النظام",
+          text: `${user.name} فتح اللايف الآن 📡`,
+          time: nowTime()
+        }
+      ]
+    };
+    addXp(15);
+    await recordAction(`بدأ بثاً مباشراً في نبض (+15 XP)`, user.name);
+    showToast("تم فتح اللايف المباشر +15 XP");
+  } else {
+    const viewersSet = new Set(lr.viewers);
+    viewersSet.add(user.name);
+    lr = {
+      ...lr,
+      viewers: Array.from(viewersSet)
+    };
+    addXp(10);
+    await recordAction(`دخل غرفة اللايف الخاصة بـ ${lr.host} (+10 XP)`, user.name);
+    showToast(`دخلت اللايف مع ${lr.host} +10 XP`);
+  }
+
+  isInsideLiveRoom = true;
+  await persistSharedField("liveRoom", lr);
+  renderLiveStage();
+  liveChatInput.focus();
+}
+
+async function stopLiveSession() {
+  const user = getActiveUser();
+  const lr = getLiveRoomState();
+  if (!lr.isLive) return;
+  if (lr.host !== user.name && user.name !== MEMBERS[0].name) {
+    return showToast("صاحب اللايف أو المالك فقط يمكنه إنهاء اللايف");
+  }
+  const nextLive = { isLive: false, host: "", topic: "", viewers: [], messages: [] };
+  isInsideLiveRoom = false;
+  await persistSharedField("liveRoom", nextLive);
+  await recordAction("أنهى البث المباشر", user.name);
+  renderLiveStage();
+  showToast("تم إنهاء اللايف");
+}
+
+async function postLiveMessage(customText = null) {
+  const user = getActiveUser();
+  const lr = getLiveRoomState();
+  if (!lr.isLive) return showToast("ابدأ اللايف الأول");
+
+  const text = (customText ?? liveChatInput.value).trim();
+  if (!text) return showToast("اكتب رسالة أو اختار تفاعل");
+
+  const nextMessages = [
+    ...lr.messages,
+    {
+      id: "lv-" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      sender: user.name,
+      text,
+      time: nowTime()
+    }
+  ].slice(-80);
+
+  if (customText === null) liveChatInput.value = "";
+  await persistSharedField("liveRoom", { ...lr, messages: nextMessages });
+  renderLiveStage();
+}
+
+nabdLiveJoinBtn?.addEventListener("click", () => startOrJoinLive(false));
+startStopLiveBtn?.addEventListener("click", () => {
+  const lr = getLiveRoomState();
+  if (lr.isLive) stopLiveSession();
+  else startOrJoinLive(true);
+});
+leaveLiveRoomBtn?.addEventListener("click", async () => {
+  const user = getActiveUser();
+  const lr = getLiveRoomState();
+  isInsideLiveRoom = false;
+  const nextViewers = lr.viewers.filter((v) => v !== user.name);
+  await persistSharedField("liveRoom", { ...lr, viewers: nextViewers });
+  renderLiveStage();
+  showToast("خرجت من غرفة اللايف");
+});
+sendLiveChatBtn?.addEventListener("click", () => postLiveMessage(null));
+liveChatInput?.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") postLiveMessage(null);
+});
+document.querySelectorAll("#liveReactionsBar .live-react-btn").forEach((btn) => {
+  btn.addEventListener("click", () => postLiveMessage(btn.dataset.react));
 });
 
 function formatSeconds(sec) {
@@ -3520,6 +3795,7 @@ closeSecretBtn.addEventListener("click", () => {
 });
 
 clearAllDataBtn.addEventListener("click", async () => {
+  isInsideLiveRoom = false;
   sharedData = {
     seeded: true,
     privateChats: {},
@@ -3527,6 +3803,7 @@ clearAllDataBtn.addEventListener("click", async () => {
     confessions: [],
     vibes: [],
     pollVotes: { p1: 0, p2: 0, p3: 0 },
+    liveRoom: { isLive: false, host: "", topic: "", viewers: [], messages: [] },
     logs: []
   };
   localState.selectedPerson = null;
@@ -3539,6 +3816,7 @@ clearAllDataBtn.addEventListener("click", async () => {
       await set(ref(db, `${DB_ROOT_PATH}/seeded`), true);
     } catch {}
   }
+  renderLiveStage();
   renderVibes();
   renderPoll();
   renderDmTabsAndWindow();
@@ -3894,6 +4172,7 @@ document.querySelectorAll(".tile[data-tile]").forEach((tile) => {
 
 renderActiveUser();
 renderStudyTimer();
+renderLiveStage();
 renderVibes();
 renderPoll();
 renderDmTabsAndWindow();
