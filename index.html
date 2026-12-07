@@ -813,8 +813,12 @@ const EVENTS_LIST = [
 const hasFirebaseConfig = Boolean(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.databaseURL);
 let db = null;
 if (hasFirebaseConfig) {
-  const app = initializeApp(FIREBASE_CONFIG);
-  db = getDatabase(app);
+  try {
+    const app = initializeApp(FIREBASE_CONFIG);
+    db = getDatabase(app);
+  } catch (e) {
+    console.warn("Firebase init warning:", e);
+  }
 }
 
 const defaultLocalState = {
@@ -856,3 +860,1006 @@ function normalizeShared(raw) {
   const vibesArr = Array.isArray(raw.vibes) ? raw.vibes : Object.values(raw.vibes || {});
   const lr = raw.liveRoom && typeof raw.liveRoom === "object" ? raw.liveRoom : {};
   return {
+    seeded: true,
+    privateChats: raw.privateChats && typeof raw.privateChats === "object" ? raw.privateChats : {},
+    moments: raw.seeded === true || momentsArr.length ? momentsArr : structuredClone(STARTER_MOMENTS),
+    confessions: confessionsArr,
+    vibes: raw.seeded === true || vibesArr.length ? vibesArr : structuredClone(STARTER_VIBES),
+    pollVotes: raw.pollVotes && typeof raw.pollVotes === "object" ? raw.pollVotes : { p1: 2, p2: 3, p3: 1 },
+    liveRoom: {
+      isLive: Boolean(lr.isLive),
+      host: lr.host || "",
+      topic: lr.topic || "",
+      viewers: Array.isArray(lr.viewers) ? lr.viewers : Object.values(lr.viewers || {}),
+      messages: Array.isArray(lr.messages) ? lr.messages : Object.values(lr.messages || {})
+    },
+    logs: Array.isArray(raw.logs) ? raw.logs : Object.values(raw.logs || {})
+  };
+}
+
+function loadLocalSharedFallback() {
+  try {
+    const raw = localStorage.getItem(`${LOCAL_STORAGE_KEY}_shared`);
+    if (raw) return normalizeShared(JSON.parse(raw));
+  } catch {}
+  return structuredClone(defaultSharedData);
+}
+
+let localState = loadLocalState();
+let sharedData = loadLocalSharedFallback();
+let isSecretUnlocked = false;
+let isInsideLiveRoom = false;
+let selectedAttachment = "✨ حكاية";
+let selectedMood = "فضفضة";
+let selectedVibeMood = "رايق ☕";
+let logoClicks = 0;
+let logoClickTimer = null;
+let draftLoginName = localState.currentUserName || MEMBERS[0].name;
+let draftLoginEmoji = localState.currentUserEmoji || MEMBERS[0].emoji;
+let studySecondsLeft = 25 * 60;
+let studyInterval = null;
+
+let liveMediaStream = null;
+let currentFacingMode = "user";
+let isMicMuted = false;
+
+const loginScreen = document.getElementById("loginScreen");
+const loginPresets = document.getElementById("loginPresets");
+const customNameInput = document.getElementById("customNameInput");
+const loginPassInput = document.getElementById("loginPassInput");
+const loginErrorBox = document.getElementById("loginErrorBox");
+const enterAppBtn = document.getElementById("enterAppBtn");
+const lockSessionBtn = document.getElementById("lockSessionBtn");
+const openLoginFromSecretBtn = document.getElementById("openLoginFromSecretBtn");
+
+const liveHostAvatar = document.getElementById("liveHostAvatar");
+const liveStatusBadge = document.getElementById("liveStatusBadge");
+const liveViewersCount = document.getElementById("liveViewersCount");
+const liveStageTitle = document.getElementById("liveStageTitle");
+const liveStageSubtitle = document.getElementById("liveStageSubtitle");
+const nabdLiveJoinBtn = document.getElementById("nabdLiveJoinBtn");
+const startStopLiveBtn = document.getElementById("startStopLiveBtn");
+const liveRoomPanel = document.getElementById("liveRoomPanel");
+const liveRoomHeaderText = document.getElementById("liveRoomHeaderText");
+const leaveLiveRoomBtn = document.getElementById("leaveLiveRoomBtn");
+const liveVideoStage = document.getElementById("liveVideoStage");
+const liveCameraVideo = document.getElementById("liveCameraVideo");
+const liveHudHost = document.getElementById("liveHudHost");
+const liveCamStatusText = document.getElementById("liveCamStatusText");
+const toggleCamBtn = document.getElementById("toggleCamBtn");
+const flipCamBtn = document.getElementById("flipCamBtn");
+const toggleMicBtn = document.getElementById("toggleMicBtn");
+const liveChatBox = document.getElementById("liveChatBox");
+const liveChatInput = document.getElementById("liveChatInput");
+const sendLiveChatBtn = document.getElementById("sendLiveChatBtn");
+
+const brandLogo = document.getElementById("brandLogo");
+const syncStatusTag = document.getElementById("syncStatusTag");
+const activeUserLabel = document.getElementById("activeUserLabel");
+const activeUserAvatar = document.getElementById("activeUserAvatar");
+const heroWelcomeText = document.getElementById("heroWelcomeText");
+const postBoxAvatar = document.getElementById("postBoxAvatar");
+const switchMemberBtn = document.getElementById("switchMemberBtn");
+
+const vibeNoteInput = document.getElementById("vibeNoteInput");
+const updateVibeBtn = document.getElementById("updateVibeBtn");
+const vibeFeedList = document.getElementById("vibeFeedList");
+
+const pollTotalVotes = document.getElementById("pollTotalVotes");
+const pollOptionsContainer = document.getElementById("pollOptionsContainer");
+
+const dmTabs = document.getElementById("dmTabs");
+const dmWindow = document.getElementById("dmWindow");
+const dmTargetLabel = document.getElementById("dmTargetLabel");
+const dmPairTitle = document.getElementById("dmPairTitle");
+const dmPrivacyNote = document.getElementById("dmPrivacyNote");
+const dmMessageInput = document.getElementById("dmMessageInput");
+const sendDmBtn = document.getElementById("sendDmBtn");
+
+const studyGradeBadge = document.getElementById("studyGradeBadge");
+const studySubjectsChips = document.getElementById("studySubjectsChips");
+const studyTimerDisplay = document.getElementById("studyTimerDisplay");
+const toggleStudyTimerBtn = document.getElementById("toggleStudyTimerBtn");
+const resetStudyTimerBtn = document.getElementById("resetStudyTimerBtn");
+const finishStudySessionBtn = document.getElementById("finishStudySessionBtn");
+const studyTaskInput = document.getElementById("studyTaskInput");
+const addStudyTaskBtn = document.getElementById("addStudyTaskBtn");
+const studyTasksList = document.getElementById("studyTasksList");
+const studyNotesLabel = document.getElementById("studyNotesLabel");
+const studyNotesInput = document.getElementById("studyNotesInput");
+const saveStudyNotesBtn = document.getElementById("saveStudyNotesBtn");
+
+const pinModal = document.getElementById("pinModal");
+const pinCodeInput = document.getElementById("pinCodeInput");
+const cancelPinBtn = document.getElementById("cancelPinBtn");
+const confirmPinBtn = document.getElementById("confirmPinBtn");
+
+const featureModal = document.getElementById("featureModal");
+const featureModalTitle = document.getElementById("featureModalTitle");
+const featureModalSub = document.getElementById("featureModalSub");
+const featureModalBody = document.getElementById("featureModalBody");
+const closeFeatureModalBtn = document.getElementById("closeFeatureModalBtn");
+
+const secretRoom = document.getElementById("secretRoom");
+const closeSecretBtn = document.getElementById("closeSecretBtn");
+const clearAllDataBtn = document.getElementById("clearAllDataBtn");
+const pairsListBox = document.getElementById("pairsListBox");
+const selectedPairTitle = document.getElementById("selectedPairTitle");
+const pairMessagesBox = document.getElementById("pairMessagesBox");
+const radarPeopleList = document.getElementById("radarPeopleList");
+const personDossier = document.getElementById("personDossier");
+const secretActivityLog = document.getElementById("secretActivityLog");
+
+const statActivePeople = document.getElementById("statActivePeople");
+const statTotalDms = document.getElementById("statTotalDms");
+const statTotalActions = document.getElementById("statTotalActions");
+
+const momentInput = document.getElementById("momentInput");
+const publishMomentBtn = document.getElementById("publishMomentBtn");
+const secretBoxInput = document.getElementById("secretBoxInput");
+const sendSecretBoxBtn = document.getElementById("sendSecretBoxBtn");
+const momentsList = document.getElementById("momentsList");
+const confessionsList = document.getElementById("confessionsList");
+const startChallengeBtn = document.getElementById("startChallengeBtn");
+const xpText = document.getElementById("xpText");
+const xpBarFill = document.getElementById("xpBarFill");
+const xpRemainingText = document.getElementById("xpRemainingText");
+const leaderboardList = document.getElementById("leaderboardList");
+const toastEl = document.getElementById("toast");
+
+function saveLocalState() {
+  try {
+    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(localState));
+  } catch (e) {
+    console.warn("Local storage save warning:", e);
+  }
+}
+
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2400);
+}
+
+function nowTime() {
+  return new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+}
+
+function escapeHtml(str) {
+  const div = document.createElement("div");
+  div.textContent = str || "";
+  return div.innerHTML;
+}
+
+async function persistSharedField(fieldName, value) {
+  sharedData[fieldName] = value;
+  try {
+    localStorage.setItem(`${LOCAL_STORAGE_KEY}_shared`, JSON.stringify(sharedData));
+  } catch {}
+  if (db) {
+    try {
+      await set(ref(db, `${DB_ROOT_PATH}/${fieldName}`), value);
+    } catch {
+      syncStatusTag.textContent = "عالم خاص · وضع محلي";
+    }
+  }
+}
+
+function startSharedSync() {
+  if (!db) {
+    syncStatusTag.textContent = "عالم خاص · وضع محلي";
+    return;
+  }
+  syncStatusTag.textContent = "عالم خاص · متصل أونلاين بـ Firebase";
+  onValue(ref(db, DB_ROOT_PATH), (snap) => {
+    sharedData = normalizeShared(snap.val());
+    try {
+      localStorage.setItem(`${LOCAL_STORAGE_KEY}_shared`, JSON.stringify(sharedData));
+    } catch {}
+    renderLiveStage();
+    renderVibes();
+    renderPoll();
+    renderDmTabsAndWindow();
+    renderMoments();
+    renderConfessions();
+    renderLeaderboard();
+    if (isSecretUnlocked) renderSecretRoom();
+  });
+}
+
+function getActiveUser() {
+  const found = MEMBERS.find((m) => m.name === localState.currentUserName) || MEMBERS[0];
+  return {
+    name: localState.currentUserName || found.name,
+    emoji: localState.currentUserEmoji || found.emoji,
+    grade: found.grade || "3 إعدادي",
+    subjects: found.subjects || PREP3_SUBJECTS
+  };
+}
+
+function getUserStudyRecord(userName) {
+  const member = MEMBERS.find((m) => m.name === userName) || MEMBERS[0];
+  const subjects = member.subjects || PREP3_SUBJECTS;
+  if (!localState.studyByUser) localState.studyByUser = {};
+  if (!localState.studyByUser[userName]) {
+    localState.studyByUser[userName] = { activeSubject: subjects[0], tasksBySubject: {}, notesBySubject: {} };
+  }
+  const rec = localState.studyByUser[userName];
+  if (!subjects.includes(rec.activeSubject)) rec.activeSubject = subjects[0];
+  return rec;
+}
+
+function getAllDmMessages() {
+  const all = [];
+  Object.entries(sharedData.privateChats || {}).forEach(([targetName, list]) => {
+    const arr = Array.isArray(list) ? list : Object.values(list || {});
+    arr.forEach((m) => all.push({ ...m, targetName }));
+  });
+  return all;
+}
+
+function buildPairKey(a, b) {
+  return [String(a || "").trim(), String(b || "").trim()].sort().join(" ⇄ ");
+}
+
+function buildAllPairConversations() {
+  const pairMap = new Map();
+  getAllDmMessages().forEach((dm) => {
+    if (!dm.sender || !dm.targetName) return;
+    const key = buildPairKey(dm.sender, dm.targetName);
+    if (!pairMap.has(key)) pairMap.set(key, { key, label: key, messages: [] });
+    pairMap.get(key).messages.push(dm);
+  });
+  return Array.from(pairMap.values()).sort((x, y) => y.messages.length - x.messages.length);
+}
+
+async function recordAction(actionText, actorOverride = null) {
+  const actor = actorOverride || getActiveUser().name;
+  const nextLogs = [{ actor, action: actionText, time: nowTime() }, ...(sharedData.logs || [])].slice(0, 250);
+  await persistSharedField("logs", nextLogs);
+  if (isSecretUnlocked) renderSecretRoom();
+}
+
+function addXp(amount) {
+  localState.xp += amount;
+  saveLocalState();
+  renderXp();
+  renderLeaderboard();
+}
+
+function renderXp() {
+  const modXp = localState.xp % 1000;
+  xpText.textContent = `${localState.xp} XP`;
+  xpBarFill.style.width = `${Math.max(8, Math.min(100, Math.round((modXp / 1000) * 100)))}%`;
+  xpRemainingText.textContent = `باقي ${1000 - modXp} نقطة للمستوى التالي`;
+}
+
+function renderLeaderboard() {
+  const activeName = getActiveUser().name;
+  const rows = MEMBERS.map((m) => ({ ...m, pts: m.name === activeName ? localState.xp : m.basePts })).sort((a, b) => b.pts - a.pts);
+  leaderboardList.innerHTML = rows.map((r, idx) => `<div class="leader-row"><span><strong>#${idx + 1}</strong> ${r.emoji} ${escapeHtml(r.name)}</span><span class="leader-pts">${r.pts} XP</span></div>`).join("");
+}
+
+function renderActiveUser() {
+  const user = getActiveUser();
+  activeUserLabel.textContent = user.name;
+  activeUserAvatar.textContent = user.emoji;
+  postBoxAvatar.textContent = user.emoji;
+  heroWelcomeText.textContent = `أهلاً بيك يا ${user.name} في عالم نبض`;
+  renderStudySection();
+  renderLiveStage();
+}
+
+function setLoginError(msg = "") {
+  loginErrorBox.textContent = msg;
+  loginErrorBox.classList.toggle("show", Boolean(msg));
+}
+
+function renderLoginPresets() {
+  loginPresets.innerHTML = MEMBERS.map((m) => `<button type="button" class="preset-chip ${draftLoginName === m.name ? "selected" : ""}" data-name="${escapeHtml(m.name)}" data-emoji="${m.emoji}">${m.emoji} ${escapeHtml(m.name)}</button>`).join("");
+  loginPresets.querySelectorAll(".preset-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      draftLoginName = chip.dataset.name;
+      draftLoginEmoji = chip.dataset.emoji;
+      customNameInput.value = draftLoginName;
+      setLoginError("");
+      renderLoginPresets();
+      loginPassInput.focus();
+    });
+  });
+}
+
+function openLoginScreen(lockOnly = false) {
+  if (lockOnly) {
+    localState.hasLoggedIn = false;
+    saveLocalState();
+  }
+  draftLoginName = getActiveUser().name;
+  draftLoginEmoji = getActiveUser().emoji;
+  customNameInput.value = draftLoginName;
+  loginPassInput.value = "";
+  setLoginError("");
+  renderLoginPresets();
+  loginScreen.classList.add("show");
+  setTimeout(() => loginPassInput.focus(), 50);
+}
+
+function normalizeNameKey(val) {
+  return String(val || "")
+    .trim()
+    .toLowerCase()
+    .replace(/[★☆\s]/g, "")
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/ة/g, "ه");
+}
+
+function findAuthorizedMember(candidateName) {
+  const raw = String(candidateName || "").trim();
+  if (!raw) return null;
+  const clean = normalizeNameKey(raw);
+  if (clean === "hamo" || clean === "𝓱𝓪𝓶𝓸") {
+    return MEMBERS[0];
+  }
+  return MEMBERS.find((m) => normalizeNameKey(m.name) === clean) || null;
+}
+
+function completeLogin() {
+  const typedName = customNameInput.value.trim();
+  const enteredPass = loginPassInput.value.trim();
+  const chosenMember = typedName ? findAuthorizedMember(typedName) : findAuthorizedMember(draftLoginName);
+
+  if (!chosenMember) {
+    setLoginError("اختر اسم صحيح من الأزرار أو اكتب اسمك مضبوط (مثل: محمد، ابراهيم، أدهم، جنى، سما، ★𝓗𝓐𝓜𝓞★).");
+    return;
+  }
+  if (!enteredPass) {
+    setLoginError("من فضلك اكتب الباسورد الخاص بحسابك.");
+    loginPassInput.focus();
+    return;
+  }
+  if (enteredPass !== String(chosenMember.pass)) {
+    loginPassInput.value = "";
+    loginPassInput.focus();
+    setLoginError(`الباسورد غير صحيح لحساب ${chosenMember.name}.`);
+    return;
+  }
+
+  setLoginError("");
+  loginPassInput.value = "";
+  localState.currentUserName = chosenMember.name;
+  localState.currentUserEmoji = chosenMember.emoji;
+  localState.hasLoggedIn = true;
+  saveLocalState();
+
+  loginScreen.classList.remove("show");
+  renderActiveUser();
+  renderDmTabsAndWindow();
+  renderConfessions();
+  renderLeaderboard();
+  showToast(`أهلاً بيك يا ${chosenMember.name}`);
+
+  recordAction("سجّل دخوله إلى نبض", chosenMember.name).catch(() => {});
+}
+
+enterAppBtn.addEventListener("click", (e) => {
+  e.preventDefault();
+  completeLogin();
+});
+customNameInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    loginPassInput.focus();
+  }
+});
+loginPassInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    completeLogin();
+  }
+});
+lockSessionBtn.addEventListener("click", () => {
+  openLoginScreen(true);
+  showToast("تم قفل الجلسة");
+});
+openLoginFromSecretBtn.addEventListener("click", () => openLoginScreen(false));
+
+async function startLiveCamera(facingMode = currentFacingMode) {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    liveCamStatusText.textContent = "المتصفح لا يدعم الكاميرا";
+    showToast("المتصفح الحالي لا يدعم فتح الكاميرا");
+    return false;
+  }
+  stopLiveCamera(false);
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: facingMode }, width: { ideal: 720 }, height: { ideal: 1280 } },
+      audio: true
+    });
+    liveMediaStream = stream;
+    currentFacingMode = facingMode;
+    isMicMuted = false;
+    liveCameraVideo.srcObject = stream;
+    liveCameraVideo.classList.toggle("mirrored", facingMode === "user");
+    liveVideoStage.classList.add("active");
+    liveCamStatusText.textContent = facingMode === "user" ? "الكاميرا الأمامية" : "الكاميرا الخلفية";
+    toggleCamBtn.classList.remove("muted");
+    toggleMicBtn.classList.remove("muted");
+    toggleMicBtn.textContent = "🎙️ المايك شغال";
+    return true;
+  } catch {
+    liveVideoStage.classList.remove("active");
+    liveCamStatusText.textContent = "لم يتم السماح بالكاميرا";
+    showToast("تعذر فتح الكاميرا.. تأكد من السماح للكاميرا والمايك");
+    return false;
+  }
+}
+
+function stopLiveCamera(hideStage = true) {
+  if (liveMediaStream) {
+    liveMediaStream.getTracks().forEach((t) => t.stop());
+    liveMediaStream = null;
+  }
+  liveCameraVideo.srcObject = null;
+  if (hideStage) liveVideoStage.classList.remove("active");
+}
+
+toggleCamBtn?.addEventListener("click", async () => {
+  if (liveMediaStream) {
+    stopLiveCamera(true);
+    liveCamStatusText.textContent = "الكاميرا متوقفة";
+    showToast("تم إيقاف الكاميرا");
+  } else {
+    await startLiveCamera(currentFacingMode);
+  }
+});
+
+flipCamBtn?.addEventListener("click", async () => {
+  const nextMode = currentFacingMode === "user" ? "environment" : "user";
+  const ok = await startLiveCamera(nextMode);
+  if (ok) showToast(nextMode === "environment" ? "تم التبديل للكاميرا الخلفية" : "تم التبديل للكاميرا الأمامية");
+});
+
+toggleMicBtn?.addEventListener("click", () => {
+  if (!liveMediaStream) return showToast("شغّل الكاميرا/المايك الأول");
+  const audioTracks = liveMediaStream.getAudioTracks();
+  if (!audioTracks.length) return;
+  isMicMuted = !isMicMuted;
+  audioTracks.forEach((t) => { t.enabled = !isMicMuted; });
+  toggleMicBtn.classList.toggle("muted", isMicMuted);
+  toggleMicBtn.textContent = isMicMuted ? "🔇 المايك مكتوم" : "🎙️ المايك شغال";
+  showToast(isMicMuted ? "تم كتم المايك" : "تم تشغيل المايك");
+});
+
+function getLiveRoomState() {
+  const lr = sharedData.liveRoom;
+  if (!lr || typeof lr !== "object") return { isLive: false, host: "", topic: "", viewers: [], messages: [] };
+  return {
+    isLive: Boolean(lr.isLive),
+    host: lr.host || "",
+    topic: lr.topic || "لايف فيديو مباشر",
+    viewers: Array.isArray(lr.viewers) ? lr.viewers : Object.values(lr.viewers || {}),
+    messages: Array.isArray(lr.messages) ? lr.messages : Object.values(lr.messages || {})
+  };
+}
+
+function renderLiveStage() {
+  const user = getActiveUser();
+  const lr = getLiveRoomState();
+  const isOwnerOrHost = lr.host === user.name || user.name === MEMBERS[0].name;
+
+  liveViewersCount.textContent = String(lr.viewers.length);
+  liveHudHost.textContent = lr.host || user.name;
+
+  if (lr.isLive) {
+    liveStatusBadge.innerHTML = `<i class="nabd-live-dot"></i> LIVE NOW`;
+    liveHostAvatar.textContent = MEMBERS.find((m) => m.name === lr.host)?.emoji || "📡";
+    liveStageTitle.textContent = `لايف فيديو شغال الآن · ${lr.host}`;
+    liveStageSubtitle.textContent = `الموضوع: ${lr.topic}`;
+    nabdLiveJoinBtn.textContent = isInsideLiveRoom ? "أنت داخل اللايف ✓" : "ادخل اللايف ←";
+    startStopLiveBtn.textContent = isOwnerOrHost ? "⏹ إنهاء اللايف" : "🎬 في لايف شغال";
+    startStopLiveBtn.disabled = !isOwnerOrHost;
+  } else {
+    isInsideLiveRoom = false;
+    stopLiveCamera(true);
+    liveRoomPanel.classList.remove("open");
+    liveStatusBadge.innerHTML = `OFFLINE · جاهز`;
+    liveHostAvatar.textContent = "📡";
+    liveStageTitle.textContent = "لا يوجد لايف شغال حالياً";
+    liveStageSubtitle.textContent = "ابدأ لايف فيديو بالكاميرا وادعُ أصحابك للدردشة والتفاعل المباشر";
+    nabdLiveJoinBtn.textContent = "ابدأ وادخل اللايف ←";
+    startStopLiveBtn.textContent = "🎬 ابدأ لايف فيديو";
+    startStopLiveBtn.disabled = false;
+  }
+
+  liveRoomPanel.classList.toggle("open", lr.isLive && isInsideLiveRoom);
+  liveRoomHeaderText.textContent = `غرفة اللايف (${lr.host || "نبض"}) · المتواجدون: ${lr.viewers.join("، ") || "لا أحد"}`;
+
+  if (!lr.messages.length) {
+    liveChatBox.innerHTML = `<div class="small">مفيش رسائل في اللايف لسه.. ابدأ أول تفاعل أو رسالة.</div>`;
+  } else {
+    liveChatBox.innerHTML = lr.messages.map((m) => `<div class="live-msg-item"><strong style="color:var(--cyan);">${escapeHtml(m.sender)}</strong><span class="small"> (${escapeHtml(m.time)}): </span><span>${escapeHtml(m.text)}</span></div>`).join("");
+    liveChatBox.scrollTop = liveChatBox.scrollHeight;
+  }
+}
+
+async function startOrJoinLive(forceStart = false) {
+  const user = getActiveUser();
+  let lr = getLiveRoomState();
+
+  if (!lr.isLive || forceStart) {
+    lr = {
+      isLive: true,
+      host: user.name,
+      topic: `بث فيديو مباشر مع ${user.name}`,
+      viewers: [user.name],
+      messages: [{ id: "lv-" + Date.now(), sender: "النظام", text: `${user.name} فتح لايف فيديو الآن 📡`, time: nowTime() }]
+    };
+    addXp(15);
+    await recordAction(`بدأ لايف فيديو في نبض (+15 XP)`, user.name);
+    showToast("تم فتح لايف الفيديو +15 XP");
+  } else {
+    const viewersSet = new Set(lr.viewers);
+    viewersSet.add(user.name);
+    lr = { ...lr, viewers: Array.from(viewersSet) };
+    addXp(10);
+    await recordAction(`دخل غرفة اللايف الخاصة بـ ${lr.host} (+10 XP)`, user.name);
+    showToast(`دخلت اللايف مع ${lr.host} +10 XP`);
+  }
+
+  isInsideLiveRoom = true;
+  await persistSharedField("liveRoom", lr);
+  renderLiveStage();
+  await startLiveCamera(currentFacingMode);
+  liveChatInput.focus();
+}
+
+async function stopLiveSession() {
+  const user = getActiveUser();
+  const lr = getLiveRoomState();
+  if (!lr.isLive) return;
+  if (lr.host !== user.name && user.name !== MEMBERS[0].name) return showToast("صاحب اللايف أو المالك فقط يمكنه إنهاء اللايف");
+  isInsideLiveRoom = false;
+  stopLiveCamera(true);
+  await persistSharedField("liveRoom", { isLive: false, host: "", topic: "", viewers: [], messages: [] });
+  await recordAction("أنهى البث المباشر", user.name);
+  renderLiveStage();
+  showToast("تم إنهاء اللايف");
+}
+
+async function postLiveMessage(customText = null) {
+  const user = getActiveUser();
+  const lr = getLiveRoomState();
+  if (!lr.isLive) return showToast("ابدأ اللايف الأول");
+  const text = (customText ?? liveChatInput.value).trim();
+  if (!text) return showToast("اكتب رسالة أو اختار تفاعل");
+  const nextMessages = [...lr.messages, { id: "lv-" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), sender: user.name, text, time: nowTime() }].slice(-80);
+  if (customText === null) liveChatInput.value = "";
+  await persistSharedField("liveRoom", { ...lr, messages: nextMessages });
+  renderLiveStage();
+}
+
+nabdLiveJoinBtn?.addEventListener("click", () => startOrJoinLive(false));
+startStopLiveBtn?.addEventListener("click", () => {
+  const lr = getLiveRoomState();
+  if (lr.isLive) stopLiveSession();
+  else startOrJoinLive(true);
+});
+leaveLiveRoomBtn?.addEventListener("click", async () => {
+  const user = getActiveUser();
+  const lr = getLiveRoomState();
+  isInsideLiveRoom = false;
+  stopLiveCamera(true);
+  await persistSharedField("liveRoom", { ...lr, viewers: lr.viewers.filter((v) => v !== user.name) });
+  renderLiveStage();
+  showToast("خرجت من غرفة اللايف");
+});
+sendLiveChatBtn?.addEventListener("click", () => postLiveMessage(null));
+liveChatInput?.addEventListener("keydown", (e) => { if (e.key === "Enter") postLiveMessage(null); });
+document.querySelectorAll("#liveReactionsBar .live-react-btn").forEach((btn) => {
+  btn.addEventListener("click", () => postLiveMessage(btn.dataset.react));
+});
+
+function formatSeconds(sec) {
+  return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+}
+function renderStudyTimer() {
+  studyTimerDisplay.textContent = formatSeconds(studySecondsLeft);
+  toggleStudyTimerBtn.textContent = studyInterval ? "⏸ إيقاف" : "▶ بدء";
+}
+function stopStudyTimer() {
+  if (studyInterval) { clearInterval(studyInterval); studyInterval = null; }
+  renderStudyTimer();
+}
+function renderStudySection() {
+  const user = getActiveUser();
+  const rec = getUserStudyRecord(user.name);
+  const subj = rec.activeSubject;
+  studyGradeBadge.textContent = `${user.name} · ${user.grade}`;
+  studyNotesLabel.textContent = `📝 ملخص مادة (${subj}):`;
+  studyTaskInput.placeholder = `اكتب درس أو مهمة مذاكرة في مادة ${subj}...`;
+  studySubjectsChips.innerHTML = user.subjects.map((s) => `<button type="button" class="subject-chip ${s === subj ? "active" : ""}" data-subj="${escapeHtml(s)}">${escapeHtml(s)}</button>`).join("");
+  studySubjectsChips.querySelectorAll("[data-subj]").forEach((btn) => {
+    btn.addEventListener("click", () => { rec.activeSubject = btn.dataset.subj; saveLocalState(); renderStudySection(); });
+  });
+  const tasks = Array.isArray(rec.tasksBySubject[subj]) ? rec.tasksBySubject[subj] : [];
+  studyTasksList.innerHTML = tasks.length
+    ? tasks.map((t) => `<div class="study-task-item ${t.done ? "done" : ""}" data-task-id="${escapeHtml(t.id)}"><span>${t.done ? "✓ " : "• "}${escapeHtml(t.text)}</span><span class="small" style="color:var(--cyan);">${t.done ? "مكتمل" : "اضغط للإتمام"}</span></div>`).join("")
+    : `<div class="small">مفيش مهام مذاكرة مضافة في مادة ${escapeHtml(subj)} دلوقتي.</div>`;
+  studyTasksList.querySelectorAll("[data-task-id]").forEach((el) => {
+    el.addEventListener("click", async () => {
+      const list = rec.tasksBySubject[subj] || [];
+      const item = list.find((x) => x.id === el.dataset.taskId);
+      if (!item) return;
+      const nextDone = !item.done;
+      rec.tasksBySubject[subj] = list.map((x) => (x.id === item.id ? { ...x, done: nextDone } : x));
+      saveLocalState();
+      renderStudySection();
+      if (nextDone) { addXp(15); await recordAction(`أتم مهمة في (${subj}): "${item.text}" (+15 XP)`, user.name); }
+    });
+  });
+  studyNotesInput.value = rec.notesBySubject[subj] || "";
+}
+
+document.querySelectorAll("#studyModes .study-mode-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    stopStudyTimer();
+    document.querySelectorAll("#studyModes .study-mode-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    studySecondsLeft = (Number(btn.dataset.mins) || 25) * 60;
+    renderStudyTimer();
+  });
+});
+toggleStudyTimerBtn.addEventListener("click", () => {
+  if (studyInterval) { stopStudyTimer(); return; }
+  studyInterval = setInterval(async () => {
+    if (studySecondsLeft > 1) { studySecondsLeft -= 1; renderStudyTimer(); }
+    else { studySecondsLeft = 0; stopStudyTimer(); addXp(35); await recordAction("أتم جلسة مذاكرة (+35 XP)"); showToast("خلصت الجلسة +35 XP"); }
+  }, 1000);
+  renderStudyTimer();
+});
+resetStudyTimerBtn.addEventListener("click", () => {
+  stopStudyTimer();
+  studySecondsLeft = (Number(document.querySelector("#studyModes .study-mode-btn.active")?.dataset.mins) || 25) * 60;
+  renderStudyTimer();
+});
+finishStudySessionBtn.addEventListener("click", async () => {
+  stopStudyTimer();
+  addXp(35);
+  await recordAction("سجّل إتمام جلسة مذاكرة (+35 XP)");
+  showToast("تم احتساب الجلسة +35 XP");
+});
+function addStudyTaskItem() {
+  const text = studyTaskInput.value.trim();
+  if (!text) return showToast("اكتب مهمة مذاكرة الأول");
+  const user = getActiveUser();
+  const rec = getUserStudyRecord(user.name);
+  const subj = rec.activeSubject;
+  rec.tasksBySubject[subj] = [{ id: "st-" + Date.now(), text, done: false }, ...(rec.tasksBySubject[subj] || [])];
+  studyTaskInput.value = "";
+  saveLocalState();
+  renderStudySection();
+}
+addStudyTaskBtn.addEventListener("click", addStudyTaskItem);
+studyTaskInput.addEventListener("keydown", (e) => { if (e.key === "Enter") addStudyTaskItem(); });
+saveStudyNotesBtn.addEventListener("click", async () => {
+  const user = getActiveUser();
+  const rec = getUserStudyRecord(user.name);
+  rec.notesBySubject[rec.activeSubject] = studyNotesInput.value;
+  saveLocalState();
+  await recordAction(`حفظ ملخص مادة (${rec.activeSubject})`, user.name);
+  showToast("تم حفظ الملخص");
+});
+
+document.querySelectorAll("#vibeMoodChips .vibe-chip").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    document.querySelectorAll("#vibeMoodChips .vibe-chip").forEach((c) => c.classList.remove("active"));
+    chip.classList.add("active");
+    selectedVibeMood = chip.dataset.vibe || "رايق ☕";
+  });
+});
+async function handleVibeUpdate() {
+  const user = getActiveUser();
+  const note = vibeNoteInput.value.trim() || "موجود في نبض";
+  const others = (sharedData.vibes || []).filter((v) => v.author !== user.name);
+  await persistSharedField("vibes", [{ author: user.name, mood: selectedVibeMood, note }, ...others].slice(0, 6));
+  vibeNoteInput.value = "";
+  renderVibes();
+  addXp(10);
+  await recordAction(`حدّث حالته إلى (${selectedVibeMood}): "${note}"`, user.name);
+}
+updateVibeBtn.addEventListener("click", handleVibeUpdate);
+vibeNoteInput.addEventListener("keydown", (e) => { if (e.key === "Enter") handleVibeUpdate(); });
+function renderVibes() {
+  const list = Array.isArray(sharedData.vibes) ? sharedData.vibes : [];
+  vibeFeedList.innerHTML = list.length ? list.map((v) => `<div class="vibe-pill"><strong style="color:var(--cyan);">${escapeHtml(v.author)}</strong> · <span style="color:var(--gold);">${escapeHtml(v.mood)}</span><span class="small"> — ${escapeHtml(v.note)}</span></div>`).join("") : `<div class="small">مفيش حالات محدثة دلوقتي.</div>`;
+}
+
+function renderPoll() {
+  const votes = sharedData.pollVotes || { p1: 2, p2: 3, p3: 1 };
+  const total = POLL_CHOICES.reduce((sum, c) => sum + Number(votes[c.id] || 0), 0);
+  pollTotalVotes.textContent = `${total} صوت`;
+  pollOptionsContainer.innerHTML = POLL_CHOICES.map((choice) => {
+    const count = Number(votes[choice.id] || 0);
+    const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+    return `<button type="button" class="poll-option-btn" data-poll-id="${choice.id}"><div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;"><span>${escapeHtml(choice.label)}</span><span style="color:var(--cyan);">${pct}% (${count})</span></div><div class="poll-bar-wrap"><div class="poll-bar-fill" style="width:${pct}%;"></div></div></button>`;
+  }).join("");
+  pollOptionsContainer.querySelectorAll("[data-poll-id]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const id = btn.dataset.pollId;
+      await persistSharedField("pollVotes", { ...(sharedData.pollVotes || {}), [id]: Number((sharedData.pollVotes || {})[id] || 0) + 1 });
+      renderPoll();
+      addXp(10);
+      await recordAction(`صوّت في الاستطلاع`);
+      showToast("تم تسجيل صوتك +10 XP");
+    });
+  });
+}
+
+function normalizeMemberIdentity(name) {
+  const clean = normalizeNameKey(name);
+  return clean === "hamo" || clean === "𝓱𝓪𝓶𝓸" ? "HAMO" : String(name || "").trim();
+}
+function getVisibleThreadForActiveUser(targetName) {
+  const activeUser = getActiveUser();
+  const activeName = normalizeMemberIdentity(activeUser.name);
+  const normTarget = normalizeMemberIdentity(targetName);
+  const rawList = sharedData.privateChats?.[targetName];
+  const arr = Array.isArray(rawList) ? rawList : rawList && typeof rawList === "object" ? Object.values(rawList) : [];
+  const isAdminHamo = activeName.toLowerCase() === "hamo";
+  return arr.filter((msg) => {
+    const normSender = normalizeMemberIdentity(msg.sender);
+    if (normTarget === activeName || normSender === activeName) return isAdminHamo || !msg.hiddenFromOthers;
+    return false;
+  });
+}
+function selectDmTarget(targetName, scrollIntoView = false) {
+  localState.selectedChatTarget = MEMBERS.some((m) => m.name === targetName) ? targetName : MEMBERS[1].name;
+  saveLocalState();
+  renderDmTabsAndWindow();
+  if (scrollIntoView) {
+    if (typeof window.switchNabdTab === "function") window.switchNabdTab("privateChatSection");
+    dmMessageInput.focus();
+  }
+}
+function renderDmTabsAndWindow() {
+  const activeUser = getActiveUser();
+  const targetName = localState.selectedChatTarget || MEMBERS[1].name;
+  const targetMember = MEMBERS.find((m) => m.name === targetName) || MEMBERS[1];
+  const isSelfChat = normalizeMemberIdentity(activeUser.name) === normalizeMemberIdentity(targetMember.name);
+  const pairText = isSelfChat ? `مراسلة نفسك (${activeUser.name})` : `شات خاص بين ${activeUser.name} و ${targetMember.name}`;
+  dmTargetLabel.textContent = pairText;
+  dmPairTitle.textContent = `💬 ${pairText}`;
+  dmPrivacyNote.textContent = isSelfChat ? "📝 ملاحظاتك لنفسك" : "🔒 خاص بك";
+  dmTabs.innerHTML = MEMBERS.map((m) => {
+    const cnt = getVisibleThreadForActiveUser(m.name).length;
+    return `<button type="button" class="dm-tab ${m.name === targetName ? "active" : ""}" data-dm-target="${escapeHtml(m.name)}">${m.emoji} ${escapeHtml(m.name)} ${cnt ? `(${cnt})` : ""}</button>`;
+  }).join("");
+  dmTabs.querySelectorAll(".dm-tab").forEach((btn) => btn.addEventListener("click", () => selectDmTarget(btn.dataset.dmTarget, false)));
+  const thread = getVisibleThreadForActiveUser(targetName);
+  if (!thread.length) {
+    dmWindow.innerHTML = `<div class="empty-state">🔒 ${escapeHtml(pairText)}.. ابدأ أول رسالة هنا.</div>`;
+    return;
+  }
+  const normActive = normalizeMemberIdentity(activeUser.name);
+  dmWindow.innerHTML = thread.map((msg) => {
+    const isMine = normalizeMemberIdentity(msg.sender) === normActive;
+    return `<div class="bubble-row ${isMine ? "mine" : "other"}"><div class="bubble"><div class="bubble-sender">${escapeHtml(msg.sender)}</div><div>${escapeHtml(msg.text)}</div><div class="bubble-footer"><span>${escapeHtml(msg.time)}</span><span>✓✓</span></div></div></div>`;
+  }).join("");
+  dmWindow.scrollTop = dmWindow.scrollHeight;
+}
+document.querySelectorAll("#chatStarters .starter-chip").forEach((chip) => {
+  chip.addEventListener("click", () => { dmMessageInput.value = chip.dataset.starter || ""; dmMessageInput.focus(); });
+});
+document.querySelectorAll(".member[data-member]").forEach((card) => {
+  card.addEventListener("click", () => selectDmTarget(card.dataset.member, true));
+});
+async function sendPrivateMessage() {
+  const text = dmMessageInput.value.trim();
+  if (!text) return showToast("اكتب رسالتك الخاصة الأول");
+  const targetName = localState.selectedChatTarget || MEMBERS[1].name;
+  const sender = getActiveUser();
+  const chats = { ...(sharedData.privateChats || {}) };
+  const currentArr = Array.isArray(chats[targetName]) ? [...chats[targetName]] : [];
+  currentArr.push({ id: "msg_" + Date.now(), sender: sender.name, emoji: sender.emoji, text, time: nowTime(), hiddenFromOthers: false });
+  chats[targetName] = currentArr;
+  dmMessageInput.value = "";
+  await persistSharedField("privateChats", chats);
+  renderDmTabsAndWindow();
+  addXp(10);
+  await recordAction(`شات خاص بين ${sender.name} و ${targetName}: "${text}"`, sender.name);
+}
+sendDmBtn.addEventListener("click", sendPrivateMessage);
+dmMessageInput.addEventListener("keydown", (e) => { if (e.key === "Enter") sendPrivateMessage(); });
+
+function renderMoments() {
+  const list = Array.isArray(sharedData.moments) ? sharedData.moments : [];
+  momentsList.innerHTML = list.length ? list.map((m) => `<div class="moment-item"><div class="moment-meta"><span class="moment-author">${escapeHtml(m.author)} · ${escapeHtml(m.type)}</span><span>${escapeHtml(m.time)}</span></div><div>${escapeHtml(m.text)}</div></div>`).join("") : `<div class="empty-state">مفيش لحظات منشورة دلوقتي.</div>`;
+}
+function renderConfessions() {
+  const activeName = getActiveUser().name;
+  const list = (Array.isArray(sharedData.confessions) ? sharedData.confessions : []).filter((c) => isSecretUnlocked || c.realAuthor === activeName);
+  confessionsList.innerHTML = list.length ? list.map((c) => `<div class="confession-item"><div class="moment-meta"><span class="anon-tag">📦 ${escapeHtml(c.mood || "فضفضة")}</span><span>${escapeHtml(c.time)}</span></div><div>${escapeHtml(c.text)}</div></div>`).join("") : `<div class="empty-state">🔒 لا تظهر هنا أسرار غيرك.</div>`;
+}
+document.querySelectorAll("#secretPromptChips .prompt-chip").forEach((chip) => {
+  chip.addEventListener("click", () => { secretBoxInput.value = chip.dataset.prompt || ""; secretBoxInput.focus(); });
+});
+document.querySelectorAll("#secretMoodRow .mood-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#secretMoodRow .mood-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    selectedMood = btn.dataset.mood || "فضفضة";
+  });
+});
+async function submitSecretBoxItem() {
+  const text = secretBoxInput.value.trim();
+  if (!text) return showToast("اكتب اللي جواك الأول");
+  const user = getActiveUser();
+  await persistSharedField("confessions", [{ id: "c-" + Date.now(), mood: selectedMood, text, realAuthor: user.name, time: nowTime() }, ...(sharedData.confessions || [])]);
+  secretBoxInput.value = "";
+  renderConfessions();
+  addXp(20);
+  await recordAction(`صندوق الأسرار (${selectedMood}): "${text}"`, user.name);
+  showToast("اتحط في صندوق الأسرار +20 XP");
+}
+sendSecretBoxBtn.addEventListener("click", submitSecretBoxItem);
+secretBoxInput.addEventListener("keydown", (e) => { if (e.key === "Enter") submitSecretBoxItem(); });
+
+function renderSecretRoom() {
+  const allDms = getAllDmMessages();
+  const logs = sharedData.logs || [];
+  const pairs = buildAllPairConversations();
+  statActivePeople.textContent = String(new Set(logs.map((l) => l.actor)).size);
+  statTotalDms.textContent = String(allDms.length);
+  statTotalActions.textContent = String(logs.length);
+
+  if (!pairs.length) {
+    pairsListBox.innerHTML = `<div class="small">مفيش محادثات ثنائية بعد.</div>`;
+    pairMessagesBox.innerHTML = `<div class="small">لا توجد رسائل.</div>`;
+  } else {
+    const chosen = pairs.find((p) => p.key === localState.selectedSecretPairKey) || pairs[0];
+    localState.selectedSecretPairKey = chosen.key;
+    saveLocalState();
+    pairsListBox.innerHTML = pairs.map((p) => `<div class="pair-chip ${p.key === chosen.key ? "active" : ""}" data-pair-key="${escapeHtml(p.key)}"><span>💬 ${escapeHtml(p.label)}</span><span>${p.messages.length}</span></div>`).join("");
+    pairsListBox.querySelectorAll("[data-pair-key]").forEach((el) => el.addEventListener("click", () => { localState.selectedSecretPairKey = el.dataset.pairKey; saveLocalState(); renderSecretRoom(); }));
+    selectedPairTitle.textContent = `رسائل الثنائي (${chosen.label}):`;
+    pairMessagesBox.innerHTML = chosen.messages.map((m) => `<div class="log-entry"><span class="log-time">${escapeHtml(m.time)}</span><strong>${escapeHtml(m.sender)}</strong> → ${escapeHtml(m.targetName)}: ${escapeHtml(m.text)}</div>`).join("");
+  }
+
+  radarPeopleList.innerHTML = MEMBERS.map((m) => `<div class="person-row"><b>${m.emoji} ${escapeHtml(m.name)}</b><span class="small">${escapeHtml(m.grade)}</span></div>`).join("");
+  personDossier.innerHTML = `<div class="small">اختر ثنائي من الأعلى أو راجع السجل الكامل بالأسفل.</div>`;
+  secretActivityLog.innerHTML = logs.length ? logs.map((l) => `<div class="log-entry"><span class="log-time">${escapeHtml(l.time)}</span><strong>${escapeHtml(l.actor)}</strong>: ${escapeHtml(l.action)}</div>`).join("") : `<div class="small">السجل فاضي.</div>`;
+}
+
+brandLogo.addEventListener("click", () => {
+  logoClicks++;
+  clearTimeout(logoClickTimer);
+  logoClickTimer = setTimeout(() => { logoClicks = 0; }, 1600);
+  if (logoClicks >= 5) { logoClicks = 0; pinCodeInput.value = ""; pinModal.classList.add("show"); setTimeout(() => pinCodeInput.focus(), 50); }
+});
+cancelPinBtn.addEventListener("click", () => pinModal.classList.remove("show"));
+confirmPinBtn.addEventListener("click", () => {
+  if (pinCodeInput.value.trim() === SECRET_PIN) {
+    isSecretUnlocked = true; pinModal.classList.remove("show"); secretRoom.classList.add("open"); renderConfessions(); renderSecretRoom(); showToast("تم فتح الغرفة السرية");
+  } else { showToast("رمز PIN غير صحيح"); pinCodeInput.value = ""; }
+});
+closeSecretBtn.addEventListener("click", () => { isSecretUnlocked = false; secretRoom.classList.remove("open"); renderConfessions(); });
+clearAllDataBtn.addEventListener("click", async () => {
+  isInsideLiveRoom = false;
+  stopLiveCamera(true);
+  sharedData = { seeded: true, privateChats: {}, moments: [], confessions: [], vibes: [], pollVotes: { p1: 0, p2: 0, p3: 0 }, liveRoom: { isLive: false, host: "", topic: "", viewers: [], messages: [] }, logs: [] };
+  try { localStorage.setItem(`${LOCAL_STORAGE_KEY}_shared`, JSON.stringify(sharedData)); } catch {}
+  if (db) { try { await remove(ref(db, DB_ROOT_PATH)); await set(ref(db, `${DB_ROOT_PATH}/seeded`), true); } catch {} }
+  renderLiveStage(); renderVibes(); renderPoll(); renderDmTabsAndWindow(); renderMoments(); renderConfessions(); renderSecretRoom();
+  showToast("تم تصفير البيانات");
+});
+switchMemberBtn.addEventListener("click", async () => {
+  const next = MEMBERS[(MEMBERS.findIndex((m) => m.name === localState.currentUserName) + 1) % MEMBERS.length];
+  localState.currentUserName = next.name; localState.currentUserEmoji = next.emoji; localState.hasLoggedIn = true; saveLocalState();
+  renderActiveUser(); renderDmTabsAndWindow(); renderConfessions(); renderLeaderboard();
+  await recordAction(`تبديل هوية الإرسال إلى: ${next.name}`, next.name);
+});
+
+document.getElementById("tagPhotoBtn").addEventListener("click", () => { selectedAttachment = "📷 صورة"; showToast("تم اختيار إرفاق صورة"); });
+document.getElementById("tagVideoBtn").addEventListener("click", () => { selectedAttachment = "🎥 فيديو"; showToast("تم اختيار إرفاق فيديو"); });
+document.getElementById("tagStoryBtn").addEventListener("click", () => { selectedAttachment = "✨ حكاية"; showToast("تم اختيار كتابة حكاية"); });
+publishMomentBtn.addEventListener("click", async () => {
+  const text = momentInput.value.trim();
+  if (!text) return showToast("اكتب حكايتك أولاً");
+  const user = getActiveUser();
+  await persistSharedField("moments", [{ id: "m-" + Date.now(), author: user.name, type: selectedAttachment, text, time: nowTime() }, ...(sharedData.moments || [])]);
+  momentInput.value = ""; selectedAttachment = "✨ حكاية"; renderMoments(); addXp(25);
+  await recordAction(`نشر لحظة (${user.name}): "${text}"`, user.name);
+});
+
+function openFeatureModal(title, sub, bodyHtml) {
+  featureModalTitle.textContent = title; featureModalSub.textContent = sub; featureModalBody.innerHTML = bodyHtml; featureModal.classList.add("show");
+}
+closeFeatureModalBtn.addEventListener("click", () => featureModal.classList.remove("show"));
+
+function openChallengeGame(startIdx = 0) {
+  const item = CHALLENGE_QUESTIONS[startIdx % CHALLENGE_QUESTIONS.length];
+  openFeatureModal(`🔥 سؤال التحدي (${(startIdx % CHALLENGE_QUESTIONS.length) + 1}/${CHALLENGE_QUESTIONS.length})`, `جاوب واكسب +${item.points} XP`, `<div style="font-weight:800;margin-bottom:8px;">${escapeHtml(item.q)}</div>${item.options.map((o) => `<button type="button" class="choice-btn" data-ans="${escapeHtml(o)}">${escapeHtml(o)}</button>`).join("")}`);
+  featureModalBody.querySelectorAll(".choice-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      addXp(item.points); await recordAction(`إجابة تحدي (+${item.points} XP)`); showToast(`+${item.points} XP`);
+      if (startIdx + 1 < CHALLENGE_QUESTIONS.length) openChallengeGame(startIdx + 1);
+      else featureModal.classList.remove("show");
+    });
+  });
+}
+startChallengeBtn.addEventListener("click", () => openChallengeGame(0));
+document.getElementById("quickGuessGameBtn")?.addEventListener("click", () => openChallengeGame(0));
+document.getElementById("quickReflexGameBtn")?.addEventListener("click", () => openChallengeGame(1));
+document.getElementById("quickLuckyGameBtn")?.addEventListener("click", async () => { addXp(25); await recordAction("لعب حظ اليوم (+25 XP)"); showToast("مفاجأة حلوة ليك +25 XP"); });
+document.getElementById("quickMissionsBtn")?.addEventListener("click", () => openTileModal("المهام"));
+
+function openTileModal(tileName) {
+  if (tileName === "المذاكرة") { featureModal.classList.remove("show"); window.switchNabdTab?.("studySection"); return; }
+  if (tileName === "الغرف") {
+    const u = getActiveUser();
+    openFeatureModal("💬 غرف الشلة", "اختار شات خاص", MEMBERS.map((m) => `<button type="button" class="choice-btn" data-room="${escapeHtml(m.name)}">${m.emoji} شات خاص بين ${escapeHtml(u.name)} و ${escapeHtml(m.name)}</button>`).join(""));
+    featureModalBody.querySelectorAll("[data-room]").forEach((b) => b.addEventListener("click", () => { featureModal.classList.remove("show"); selectDmTarget(b.dataset.room, true); }));
+    return;
+  }
+  if (tileName === "المهام") {
+    openFeatureModal("🎯 مهام اليوم", "نفّذ المهام وزوّد نقاطك", DAILY_MISSIONS.map((mission) => {
+      const done = (localState.completedMissions || []).includes(mission.id);
+      return `<div class="info-row" style="display:flex;justify-content:space-between;align-items:center;"><div><b>${escapeHtml(mission.title)}</b><div class="small" style="color:var(--gold);">+${mission.reward} XP</div></div><button type="button" class="mini-btn" data-mission-id="${mission.id}" ${done ? "disabled" : ""}>${done ? "تم ✓" : "إتمام"}</button></div>`;
+    }).join(""));
+    featureModalBody.querySelectorAll("[data-mission-id]").forEach((b) => b.addEventListener("click", async () => {
+      const mission = DAILY_MISSIONS.find((x) => x.id === b.dataset.missionId);
+      if (!mission) return;
+      localState.completedMissions = [...(localState.completedMissions || []), mission.id]; saveLocalState();
+      addXp(mission.reward); await recordAction(`أتم مهمة "${mission.title}" (+${mission.reward} XP)`); openTileModal("المهام");
+    }));
+    return;
+  }
+  openFeatureModal("🎉 فعاليات نبض", "المواعيد القادمة", EVENTS_LIST.map((ev) => `<div class="info-row"><b>${escapeHtml(ev.title)}</b> · <span class="small" style="color:var(--cyan);">${escapeHtml(ev.time)}</span><div class="small">${escapeHtml(ev.note)}</div></div>`).join(""));
+}
+document.querySelectorAll(".tile[data-tile]").forEach((t) => t.addEventListener("click", () => openTileModal(t.dataset.tile)));
+
+renderActiveUser();
+renderStudyTimer();
+renderLiveStage();
+renderVibes();
+renderPoll();
+renderDmTabsAndWindow();
+renderXp();
+renderLeaderboard();
+renderMoments();
+renderConfessions();
+startSharedSync();
+if (!localState.hasLoggedIn) openLoginScreen();
+</script>
+
+<script>
+(function () {
+  const VALID_TABS = ["home", "community", "privateChatSection", "studySection", "momentsArea", "pollCard"];
+  function switchNabdTab(tabId, updateHash = true) {
+    const activeTab = VALID_TABS.includes(tabId) ? tabId : "home";
+    document.body.classList.add("nabd-tabbed-mode");
+    document.querySelectorAll("[data-tab-view]").forEach((el) => el.classList.toggle("tab-visible", el.dataset.tabView === activeTab));
+    const grid = document.querySelector(".grid");
+    if (grid) {
+      const visibleInMain = grid.querySelectorAll("main [data-tab-view].tab-visible").length;
+      const visibleInAside = grid.querySelectorAll("aside [data-tab-view].tab-visible").length;
+      grid.classList.toggle("hide-main", visibleInMain === 0);
+      grid.classList.toggle("hide-aside", visibleInAside === 0);
+      grid.classList.toggle("single-col-view", visibleInMain === 0 || visibleInAside === 0);
+    }
+    document.querySelectorAll(".nabd-nav .nav-link").forEach((link) => link.classList.toggle("active", (link.getAttribute("href") || "").replace("#", "") === activeTab));
+    if (updateHash && window.location.hash !== "#" + activeTab) history.replaceState(null, "", "#" + activeTab);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  window.switchNabdTab = switchNabdTab;
+  document.querySelectorAll(".nabd-nav .nav-link").forEach((link) => {
+    link.addEventListener("click", (e) => { e.preventDefault(); switchNabdTab((link.getAttribute("href") || "").replace("#", ""), true); });
+  });
+  const initialTab = window.location.hash.replace("#", "");
+  switchNabdTab(VALID_TABS.includes(initialTab) ? initialTab : "home", false);
+})();
+</script>
+</body>
+</html>
