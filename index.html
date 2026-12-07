@@ -420,11 +420,19 @@ body {
 }
 
 .card {
-  background: linear-gradient(145deg, #131f35, #0f182a);
-  border: 1px solid #263651;
-  border-radius: 22px;
-  padding: 20px;
+  background: linear-gradient(145deg, #12343d, #0b252e);
+  border: 1px solid rgba(53, 230, 207, 0.22);
+  border-radius: 24px;
+  padding: 22px;
   margin-top: 18px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.22);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  border-color: rgba(53, 230, 207, 0.55);
+  box-shadow: 0 12px 35px rgba(53, 230, 207, 0.10);
+  transform: translateY(-3px);
 }
 
 .grid main > .card:first-child,
