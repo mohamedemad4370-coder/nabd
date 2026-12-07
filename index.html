@@ -25,21 +25,23 @@
 }
 * { box-sizing: border-box; }
 
+ html { scroll-behavior: smooth; scroll-padding-top: 105px; }
+
 body {
   margin: 0;
   font-family: 'Cairo', sans-serif;
   color: var(--text);
   background:
-    radial-gradient(circle at 80% 10%, rgba(53, 230, 207, 0.16), transparent 36%),
-    radial-gradient(circle at 15% 75%, rgba(53, 230, 207, 0.10), transparent 40%),
+    radial-gradient(ellipse at 12% 5%, rgba(124, 58, 237, 0.16), transparent 34%),
+    radial-gradient(ellipse at 90% 35%, rgba(56, 217, 214, 0.10), transparent 36%),
     var(--bg);
   min-height: 100vh;
 }
 
 .wrap {
-  max-width: 1120px;
+  max-width: 1320px;
   margin: auto;
-  padding: 20px;
+  padding: 24px clamp(14px, 3vw, 38px) 60px;
 }
 
 .top {
@@ -47,29 +49,36 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 14px;
-  margin-bottom: 22px;
+  margin-bottom: 18px;
   flex-wrap: wrap;
+  padding: 14px 18px;
+  border: 1px solid rgba(190, 170, 255, 0.14);
+  border-radius: 22px;
+  background: rgba(16, 20, 34, 0.84);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 14px 45px rgba(0, 0, 0, 0.25);
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 32px;
+  font-size: 30px;
   font-weight: 900;
   cursor: pointer;
   user-select: none;
+  letter-spacing: -0.5px;
 }
-
+ 
 .pulse {
-  width: 56px;
+  width: 54px;
   height: 36px;
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, #27152c, #18132d);
-  border: 1px solid rgba(255, 69, 109, 0.4);
+  background: linear-gradient(135deg, #54228d, #17152b);
+  border: 1px solid rgba(192, 132, 252, 0.55);
   border-radius: 14px;
-  box-shadow: 0 0 22px rgba(255, 69, 109, 0.45);
+  box-shadow: 0 0 24px rgba(168, 85, 247, 0.35);
 }
 
 .heartbeat {
@@ -80,13 +89,13 @@ body {
 
 .heartbeat polyline {
   fill: none;
-  stroke: url(#ecgGrad);
-  stroke-width: 3.3;
+  stroke: #e9d5ff;
+  stroke-width: 3.2;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 130;
   stroke-dashoffset: 130;
-  filter: drop-shadow(0 0 6px rgba(255, 69, 109, 0.85));
+  filter: drop-shadow(0 0 6px rgba(192, 132, 252, 0.85));
   animation: ecgDraw 2.1s ease-in-out infinite;
 }
 
