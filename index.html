@@ -946,7 +946,8 @@ body {
 .bubble-row {
   display: flex;
   flex-direction: column;
-  max-width: 80%;
+  max-width: 78%;
+  min-width: 0;
 }
 
 .bubble-row.mine {
@@ -965,6 +966,7 @@ body {
   background: var(--wa-other);
   border: 1px solid #2b3e5e;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  overflow-wrap: anywhere;
 }
 
 .bubble-row.mine .bubble {
@@ -1001,6 +1003,27 @@ body {
 .bubble-check {
   color: #52e0d0;
   font-weight: 800;
+}
+
+@media (max-width: 800px) {
+  .bubble-row {
+    max-width: 85%;
+  }
+
+  .bubble {
+    padding: 7px 11px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    border-radius: 12px;
+  }
+
+  .bubble-sender {
+    font-size: 10.5px;
+  }
+
+  .bubble-footer {
+    font-size: 10px;
+  }
 }
 
 .chat-compose {
