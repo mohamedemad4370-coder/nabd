@@ -2909,6 +2909,7 @@ function getLiveRoomState() {
     viewers: Array.isArray(lr.viewers) ? lr.viewers : Object.values(lr.viewers || {}),
     messages: Array.isArray(lr.messages) ? lr.messages : Object.values(lr.messages || {})
   };
+}
 
 function renderLiveStage() {
   const user = getActiveUser();
@@ -3029,8 +3030,6 @@ async function postLiveMessage(customText = null) {
       text,
       time: nowTime()
     }
-  ];
-}
   ].slice(-80);
 
   if (customText === null) liveChatInput.value = "";
@@ -3103,6 +3102,7 @@ function renderStudySection() {
       renderStudySection();
     });
   });
+}
 
   const tasks = Array.isArray(rec.tasksBySubject[subj]) ? rec.tasksBySubject[subj] : [];
   if (!tasks.length) {
