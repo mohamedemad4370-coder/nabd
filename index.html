@@ -2820,27 +2820,12 @@ function findAuthorizedMember(candidateName) {
   const canonical = aliases.get(clean) || raw;
   return MEMBERS.find((m) => m.name.trim().toLowerCase() === String(canonical).trim().toLowerCase()) || null;
 }
-
 async function completeLogin() {
   const typed = (customNameInput.value || "").trim();
-  const enteredPass = (loginPassInput.value || "").trim();
   const chosenMember = findAuthorizedMember(typed) || findAuthorizedMember(draftLoginName);
 
   if (!chosenMember) {
     setLoginError("اختر اسم صحيح من أعضاء الشلة أو اكتبه بشكل مطابق.");
-    return;
-  }
-
-  if (!enteredPass) {
-    setLoginError("من فضلك أدخل كلمة السر الخاصة بحسابك.");
-    loginPassInput.focus();
-    return;
-  }
-
-  if (enteredPass !== String(chosenMember.pass)) {
-    setLoginError("كلمة السر غير صحيحة لهذا الحساب.");
-    loginPassInput.value = "";
-    loginPassInput.focus();
     return;
   }
 
@@ -2862,7 +2847,7 @@ async function completeLogin() {
 
 enterAppBtn.addEventListener("click", (event) => { event.preventDefault(); completeLogin(); });
 customNameInput.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") loginPassInput.focus();
+  if (e.key === "Enter") completeLogin();
 });
 loginPassInput.addEventListener("keydown", (e) => {
   if (e.key === "Enter") completeLogin();
