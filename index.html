@@ -2822,10 +2822,24 @@ function findAuthorizedMember(candidateName) {
 }
 async function completeLogin() {
   const typed = (customNameInput.value || "").trim();
+  const enteredPass = (loginPassInput.value || "").trim();
   const chosenMember = findAuthorizedMember(typed) || findAuthorizedMember(draftLoginName);
 
   if (!chosenMember) {
     setLoginError("اختر اسم صحيح من أعضاء الشلة أو اكتبه بشكل مطابق.");
+    return;
+  }
+
+  if (!enteredPass) {
+    setLoginError("من فضلك أدخل كلمة السر الخاصة بحسابك.");
+    loginPassInput.focus();
+    return;
+  }
+
+  if (enteredPass !== String(chosenMember.pass)) {
+    setLoginError("كلمة السر غير صحيحة لهذا الحساب.");
+    loginPassInput.value = "";
+    loginPassInput.focus();
     return;
   }
 
@@ -2847,7 +2861,7 @@ async function completeLogin() {
 
 enterAppBtn.addEventListener("click", (event) => { event.preventDefault(); completeLogin(); });
 customNameInput.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") completeLogin();
+  if (e.key === "Enter") loginPassInput.focus();
 });
 loginPassInput.addEventListener("keydown", (e) => {
   if (e.key === "Enter") completeLogin();
@@ -2872,7 +2886,6 @@ function getLiveRoomState() {
     viewers: Array.isArray(lr.viewers) ? lr.viewers : Object.values(lr.viewers || {}),
     messages: Array.isArray(lr.messages) ? lr.messages : Object.values(lr.messages || {})
   };
-}
 
 function renderLiveStage() {
   const user = getActiveUser();
